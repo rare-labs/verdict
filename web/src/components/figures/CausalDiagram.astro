@@ -1,0 +1,119 @@
+---
+/**
+ * The causal diagram for a question. Drawn whole at build time; "Build it step by step"
+ * redraws it one step at a time with captions. The steps and arrows are also listed as text.
+ */
+import diagrams from "../../data/legacy/diagrams.json";
+import { type DEdge, type Diagram, drawDiagram, ESTYLE } from "../../draw/diagram";
+import { renderFigure, seedOf } from "../../draw/server";
+import type { Lang } from "../../i18n/routes";
+import { useT } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  id: string;
+  diagram: string;
+}
+const { lang, id, diagram } = Astro.props;
+const { t } = useT(lang);
+const D = (diagrams as unknown as Record<string, Diagram>)[diagram];
+if (!D) throw new Error(`No diagram "${diagram}" for question ${id}`);
+const seed = seedOf(`${id}:diagram`);
+const tested = t("dg.tested");
+const svg = renderFigure(seed, (host) => drawDiagram(host, D, tested));
+const name = new Map(D.nodes.map((n) => [n.id, n.l.join(" ")]));
+// Diagram labels are English until the content is translated.
+const contentLang = lang === "en" ? undefined : "en";
+const keys: [DEdge["type"], string][] = [
+  ["tested", t("dg.keyTested")],
+  ["other", t("dg.keyOther")],
+  ...(D.edges.some((e) => e.type === "tied") ? [["tied", t("dg.keyTied")] as [DEdge["type"], string]] : []),
+];
+const json = JSON.stringify({ D, tested, again: t("dg.again") }).replaceAll("<", "\\u003c");
+---
+<section class="wrap dgm" aria-labelledby={`${id}-dg-h`}>
+  <div class="sec-h">
+    <h2 id={`${id}-dg-h`}>{t("dg.title")}</h2>
+    <p>{t("dg.intro")}</p>
+  </div>
+  <figure class="fig diagram" data-fig="diagram" data-seed={seed}>
+    <div class="canvas" role="region" tabindex="0" aria-label={t("dg.title")} set:html={svg} />
+    <div class="dcap">
+      <button class="play" type="button" hidden>▶ {t("dg.play")}</button>
+      <p class="cap" aria-live="polite" lang={contentLang}><span class="stepn"></span><span class="captext"></span></p>
+    </div>
+    <ul class="key">
+      {
+        keys.map(([k, label]) => {
+          const st = ESTYLE[k];
+          return (
+            <li>
+              <svg width="46" height="14" viewBox="0 0 46 14" aria-hidden="true">
+                <path
+                  d="M2,8 C14,5 30,10 44,6"
+                  stroke={st.c}
+                  stroke-width={st.w}
+                  stroke-dasharray={st.d ?? ""}
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+              {label}
+            </li>
+          );
+        })
+      }
+    </ul>
+    <details class="astext">
+      <summary>{t("dg.asText")}</summary>
+      <ol lang={contentLang}>{D.steps.map((s) => <li>{s.cap}</li>)}</ol>
+      <h3>{t("dg.arrows")}</h3>
+      <ul lang={contentLang}>
+        {
+          D.edges.map((e) => (
+            <li>
+              {name.get(e.f)} → {name.get(e.t)}
+              {e.type === "tested" && <em lang={lang}> ({tested})</em>}
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+    <script type="application/json" class="fig-data" set:html={json} />
+  </figure>
+</section>
+
+<script>
+  import { beginFigure, reducedMotion, sleep, startBoil } from "../../draw/core";
+  import { type Diagram, drawDiagram } from "../../draw/diagram";
+
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-fig='diagram']")) {
+    const raw = fig.querySelector("script.fig-data")?.textContent;
+    const canvas = fig.querySelector(".canvas");
+    const btn = fig.querySelector<HTMLButtonElement>(".play");
+    const stepn = fig.querySelector(".stepn");
+    const cap = fig.querySelector(".captext");
+    if (!raw || !canvas || !btn || !stepn || !cap) continue;
+    const { D, tested, again } = JSON.parse(raw) as { D: Diagram; tested: string; again: string };
+    const seed = Number(fig.dataset.seed);
+    const motion = !reducedMotion();
+    if (motion) startBoil();
+    btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      canvas.replaceChildren();
+      beginFigure(seed);
+      const h = drawDiagram(canvas, D, tested);
+      h.reset();
+      const n = D.steps.length;
+      for (let i = 0; i < n; i++) {
+        h.step(i, motion);
+        stepn.textContent = `${i + 1}/${n}`;
+        cap.textContent = D.steps[i]?.cap ?? "";
+        await sleep(motion ? 2300 : 1800);
+      }
+      btn.disabled = false;
+      btn.textContent = `▶ ${again}`;
+    });
+  }
+</script>

@@ -1,0 +1,151 @@
+/* Hand-drawn figures (src/draw). The SVG is decoration for sighted readers: every figure has
+   its content in text next to it (the log, the steps list). */
+svg.dd {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fig {
+  position: relative;
+  margin: 0;
+}
+/* On phones the figures keep a readable size and scroll sideways inside their own box. */
+.fig .canvas {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.fig .canvas:focus-visible {
+  outline: var(--focus);
+}
+@media (max-width: 760px) {
+  .fig.estimate svg.dd {
+    min-width: 720px;
+  }
+  .fig.diagram svg.dd {
+    min-width: 640px;
+  }
+}
+.fig figcaption,
+.fig .note {
+  font-size: var(--step--1);
+  color: var(--muted-2);
+  margin: 0.4rem 0 0;
+}
+.fig .ev {
+  cursor: pointer;
+}
+.fig .tip {
+  position: absolute;
+  max-width: 300px;
+  background: var(--paper);
+  border: 1.8px solid var(--ink);
+  border-radius: 4px 8px 5px 7px;
+  padding: 10px 13px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 5;
+  box-shadow: 4px 4px 0 rgba(31, 79, 216, 0.12);
+}
+.fig .tip.on {
+  opacity: 1;
+}
+.fig .tip b {
+  display: block;
+  font-family: var(--font-label);
+  font-weight: 650;
+  color: var(--blue);
+  margin-bottom: 3px;
+}
+.fig .replay,
+.fig .play {
+  font: inherit;
+  font-family: var(--font-label);
+  font-weight: 600;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fig .replay:disabled,
+.fig .play:disabled {
+  color: var(--muted-2);
+  cursor: default;
+}
+/* Diagram states while it builds step by step. */
+.dd .dn,
+.dd .de {
+  transition: opacity 0.4s;
+}
+.dd .hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.dd .dim {
+  opacity: 0.16;
+}
+.dd .de.glow path {
+  filter: drop-shadow(0 0 5px rgba(31, 79, 216, 0.45));
+}
+.dcap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  min-height: 3.2rem;
+  margin-top: 0.4rem;
+}
+.dcap .cap {
+  margin: 0;
+  font-size: var(--step-0);
+  color: var(--navy);
+  max-width: 60ch;
+}
+.dcap .stepn {
+  font-family: var(--font-label);
+  color: var(--blue);
+  font-weight: 650;
+  margin-right: 0.6rem;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.astext {
+  margin-top: 0.8rem;
+  font-size: var(--step--1);
+}
+.astext summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-family: var(--font-label);
+  font-weight: 600;
+}
+.astext h3 {
+  font-size: var(--step-0);
+  margin: 0.8rem 0 0.3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd .dn,
+  .dd .de,
+  .fig .tip {
+    transition: none;
+  }
+}

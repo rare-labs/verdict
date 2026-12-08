@@ -234,6 +234,15 @@
       "school": 14,
       "economy": 12,
       "other": 10
-    }
+    },
+    "call": {
+      "x": 0.9966,
+      "text": {
+        "en": "Cheap daycare helped. Less than the speech says.",
+        "fr": "Les garderies pas chères ont aidé. Moins que ce que dit le discours."
+      }
+    },
+    "yearFrom": 1997,
+    "yearTo": 2026.5
   }
 }
