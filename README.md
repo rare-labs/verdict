@@ -39,15 +39,39 @@ Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Pla
 - A Cloudflare rate limit allows 12 vote requests per minute per IP, so a script can't mint a new cookie per vote.
 - Limits, plainly: someone can vote again from another browser or a private window. That's fine for "guess first", which is labelled as not a poll. Stronger options if needed: Cloudflare Turnstile on the vote, or sign-in.
 
-## Deploy (Cloudflare)
+## Environments
+
+| | Worker | Database | Deployed from | Split shown from |
+| --- | --- | --- | --- | --- |
+| Local | `pnpm dev` | local SQLite in `.wrangler/` | your machine | 20 votes |
+| Dev | `verdict-dev` | D1 `verdict-dev` | every pull request (preview URL) and `main` | 3 votes |
+| Prod | `verdict` | D1 `verdict` | `main` only | 20 votes |
+
+Both Workers come from `web/wrangler.jsonc`: the top level is prod, `env.dev` is dev. The build picks one with `CLOUDFLARE_ENV` (`pnpm build:dev` locally). Votes cast on a preview never touch the prod database.
+
+### One-time setup
 
 ```sh
 cd web
-npx wrangler d1 create verdict        # put the id in wrangler.jsonc
-npx wrangler secret put VOTE_SECRET   # any long random string
-pnpm db:migrate:remote
-pnpm build && npx wrangler deploy
+npx wrangler d1 create verdict          # paste the id into wrangler.jsonc (top level)
+npx wrangler d1 create verdict-dev      # paste the id into wrangler.jsonc (env.dev)
+pnpm db:migrate:prod
+pnpm db:migrate:dev
 ```
+
+In Cloudflare, under Workers & Pages, choose Create, then Import a repository, and select `rare-labs/verdict`. Do it twice:
+
+| Setting | `verdict` | `verdict-dev` |
+| --- | --- | --- |
+| Root directory | `web` | `web` |
+| Build command | `pnpm build` | `pnpm build` |
+| Deploy command | `npx wrangler deploy` | `npx wrangler deploy` |
+| Build variable | none | `CLOUDFLARE_ENV` = `dev` |
+| Production branch | `main` | `main` |
+| Non-production branch builds | off | on, command `npx wrangler versions upload` |
+| Secret `VOTE_SECRET` | a long random string | a different long random string |
+
+Set the secret under the Worker's Settings, then Variables and Secrets. Previews post their URL on each pull request. New database migrations: add a file to `web/migrations/`, then run `pnpm db:migrate:dev` before merging and `pnpm db:migrate:prod` after.
 
 ## Port status
 

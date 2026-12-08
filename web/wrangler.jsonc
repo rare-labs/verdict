@@ -1,5 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Two Workers from one config:
+  //   verdict      production, deployed from main, prod database
+  //   verdict-dev  env "dev": pull request previews and main, dev database
+  // Pick the environment at build time with CLOUDFLARE_ENV=dev (see README).
   "name": "verdict",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -8,8 +12,8 @@
     {
       "binding": "DB",
       "database_name": "verdict",
-      // Set after `wrangler d1 create verdict`. Local dev ignores it.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // From `npx wrangler d1 create verdict`. Local dev ignores it.
+      "database_id": "5005f6d6-03ae-47d9-87f8-4d1755f594be",
       "migrations_dir": "migrations"
     }
   ],
@@ -18,6 +22,25 @@
   "vars": {
     // Below this many votes, the ballot shows the count but not the split.
     "VOTE_MIN_TO_SHOW": "20"
+  },
+  // Secret, not in this file: VOTE_SECRET, set on each Worker (README). Locally: .dev.vars
+  "env": {
+    "dev": {
+      // Bindings and vars are not inherited by environments, so all three are repeated.
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "verdict-dev",
+          // From `npx wrangler d1 create verdict-dev`.
+          "database_id": "03c57824-2b1f-4bb7-8330-0eb378f9a830",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "ratelimits": [
+        { "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
+      ],
+      // Show the split from 3 votes so testers see results on previews.
+      "vars": { "VOTE_MIN_TO_SHOW": "3" }
+    }
   }
-  // Secret, not in this file: VOTE_SECRET (wrangler secret put VOTE_SECRET; .dev.vars locally)
 }
