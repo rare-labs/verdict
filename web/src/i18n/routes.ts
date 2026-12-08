@@ -15,6 +15,8 @@ const SECTIONS = {
   causes: { en: "causes", fr: "causes" },
   who: { en: "who-said-it", fr: "qui-l-a-dit" },
   corrections: { en: "corrections", fr: "corrections" },
+  map: { en: "map", fr: "carte" },
+  search: { en: "search", fr: "recherche" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof SECTIONS;

@@ -1,0 +1,193 @@
+---
+import { drawMap, type MapEdge, type MapNode } from "../draw/map";
+import { renderFigure } from "../draw/server";
+import { href, type Lang, other } from "../i18n/routes";
+import { pick, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+// Status colours, as on the rest of the site: called green (red if called no), leaning blue, open grey.
+const color = (status: string, est: number | undefined) =>
+  status === "called"
+    ? (est ?? 50) <= 10
+      ? "#C2410C"
+      : "#0a7a3c"
+    : status === "leaning"
+      ? "#1F4FD8"
+      : status === "checked"
+        ? "#1B2333"
+        : "#5f677d";
+const nodes: MapNode[] = [];
+const edges: MapEdge[] = [];
+for (const th of g.themes) {
+  const name = tx(th.data.name, lang);
+  nodes.push({
+    id: `t:${th.id}`,
+    kind: "theme",
+    label: name,
+    title: name,
+    href: href(lang, "themes", th.id),
+    near: [],
+  });
+}
+for (const s of g.stories) {
+  const name = tx(s.data.name, lang);
+  const themes = g.themesOfStory(s).map((th) => `t:${th.id}`);
+  nodes.push({
+    id: `s:${s.id}`,
+    kind: "story",
+    label: name,
+    title: name,
+    href: href(lang, "stories", s.id),
+    near: themes,
+  });
+  for (const th of themes) edges.push([`s:${s.id}`, th, "belongs"]);
+}
+for (const q of g.questions) {
+  const d = q.data;
+  const title = pick(d.title, lang).text;
+  const short = d.short ? pick(d.short, lang).text : title;
+  const story = `s:${g.storyOf(q).id}`;
+  nodes.push({
+    id: `q:${q.id}`,
+    kind: "q",
+    label: short,
+    title,
+    href: href(lang, "questions", q.id),
+    value: d.estimate === undefined ? "✓" : `${d.estimate}%`,
+    color: color(d.status, d.estimate),
+    near: [story],
+  });
+  edges.push([`q:${q.id}`, story, "belongs"]);
+  for (const c of g.causesOf(q)) edges.push([`q:${q.id}`, `c:${c.id}`, "involves"]);
+}
+for (const c of g.causes) {
+  const name = tx(c.data.name, lang);
+  const qs = g.questionsOfCause(c).map((q) => `q:${q.id}`);
+  nodes.push({
+    id: `c:${c.id}`,
+    kind: "cause",
+    label: name,
+    title: name,
+    href: href(lang, "causes", c.id),
+    near: qs,
+  });
+}
+for (const w of g.claimants) {
+  const qs = g.claimsOfClaimant(w).map((c) => `q:${g.questionOf(c).id}`);
+  nodes.push({
+    id: `w:${w.id}`,
+    kind: "claimant",
+    label: w.data.name,
+    title: w.data.name,
+    href: href(lang, "who", w.id),
+    near: qs,
+  });
+  for (const q of new Set(qs)) edges.push([`w:${w.id}`, q, "claimed"]);
+}
+const svg = await renderFigure(11, (host) => drawMap(host, nodes, edges));
+const kinds = ["theme", "story", "q", "cause", "claimant"] as const;
+---
+<Base lang={lang} title={t("map.title")} alt={href(other(lang), "map")} section="map" crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: t("map.title") }]}>
+  <section class="wrap mp">
+    <h1>{t("map.title")}</h1>
+    <p class="lede">{t("map.lede")}</p>
+    <fieldset class="mp-tog">
+      <legend class="kick">{t("map.show")}</legend>
+      {
+        kinds.map((k) => (
+          <label class={`k-${k}`}>
+            <input type="checkbox" checked data-k={k} /> {t(`map.k.${k}`)}
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="fig gmap" data-map>
+      <div class="canvas" role="region" tabindex="0" aria-label={t("map.title")} set:html={svg} />
+    </div>
+    <details class="astext">
+      <summary>{t("map.asList")}</summary>
+      <ul>
+        {
+          g.themes.map((th) => (
+            <li>
+              <a href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a>
+              <ul>
+                {g.storiesOfTheme(th).map((s) => (
+                  <li>
+                    <a href={href(lang, "stories", s.id)}>{tx(s.data.name, lang)}</a>
+                    <ul>
+                      {g.questionsOfStory(s).map((q) => (
+                        <li>
+                          <a href={href(lang, "questions", q.id)}>{pick(q.data.title, lang).text}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </section>
+</Base>
+
+<script>
+  import { drawOn, onSeen, pop, reducedMotion } from "../draw/core";
+
+  const box = document.querySelector<HTMLElement>("[data-map]");
+  const svg = box?.querySelector("svg");
+  if (box && svg) {
+    const edges = [...svg.querySelectorAll<SVGPathElement>("path[data-a]")];
+    const nodes = [...svg.querySelectorAll<SVGAElement>(".gn")];
+    const kindOf = (id: string) => ({ t: "theme", s: "story", q: "q", c: "cause", w: "claimant" })[id[0] as "t"];
+    // Show or hide each kind of shape, with the lines that touch it.
+    const boxes = [...document.querySelectorAll<HTMLInputElement>(".mp-tog input")];
+    const apply = () => {
+      const off = new Set(boxes.filter((b) => !b.checked).map((b) => b.dataset.k));
+      for (const n of nodes) n.style.display = off.has(kindOf(n.dataset.id ?? "")) ? "none" : "";
+      for (const e of edges)
+        e.style.display = off.has(kindOf(e.dataset.a ?? "")) || off.has(kindOf(e.dataset.b ?? "")) ? "none" : "";
+    };
+    for (const b of boxes) b.addEventListener("change", apply);
+    // Hover or focus a shape: light up it and its neighbours.
+    const light = (id: string | null) => {
+      svg.classList.toggle("hl", !!id);
+      if (!id) return;
+      const near = new Set([id]);
+      for (const e of edges) {
+        const on = e.dataset.a === id || e.dataset.b === id;
+        e.classList.toggle("on", on);
+        if (on) {
+          near.add(e.dataset.a ?? "");
+          near.add(e.dataset.b ?? "");
+        }
+      }
+      for (const n of nodes) n.classList.toggle("on", near.has(n.dataset.id ?? ""));
+    };
+    for (const n of nodes) {
+      n.addEventListener("mouseenter", () => light(n.dataset.id ?? null));
+      n.addEventListener("focus", () => light(n.dataset.id ?? null));
+      n.addEventListener("mouseleave", () => light(null));
+      n.addEventListener("blur", () => light(null));
+    }
+    if (!reducedMotion())
+      onSeen(box, () => {
+        edges.forEach((p, i) => {
+          drawOn(p, 700, 200 + i * 14);
+        });
+        nodes.forEach((g, i) => {
+          pop(g, i * 30, 420);
+        });
+      }, 0.15);
+  }
+</script>
