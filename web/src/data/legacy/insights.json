@@ -1,0 +1,36 @@
+{
+  "families": [
+    {
+      "cls": "ins-price",
+      "draw": "price",
+      "before": "<div class=\"itx\"><div class=\"kick\">The biggest number in that choice</div><h3>A house, not a tax bill.</h3><p>A typical house on the island costs <b>$811,000</b>. In Laval it costs <b>$630,000</b>. That is <b class=\"w\">$181,000</b> less.</p><p>The hike is <b>$341 a year</b> for the average home. That is 0.2% of the gap.</p><p class=\"small\">Bars are drawn to scale. At this scale the $341 would be less than one pixel tall, so we draw it as a coin.</p></div>",
+      "after": ""
+    },
+    {
+      "cls": "ins-jar",
+      "draw": "dots",
+      "before": "",
+      "after": "<div class=\"itx\"><div class=\"kick\">Picture it as one jar of people</div><h3>About 1 in 100 leaves, every year.</h3><p>Fill a jar with everyone living in Montréal. Each year, a little more than 1 in 100 more people leave for another region than arrive. That has gone on for 25 years, long before the hike.</p><p><b>How many of those does the hike add?</b> We see none yet. So we draw none, rather than guess.</p><p class=\"small\">Institut de la statistique du Québec, 2024-25: net rate -1.28% (50,922 left, 27,158 arrived). People, not households, and all ages. Jar filled to scale.</p></div>"
+    }
+  ],
+  "daycare": [
+    {
+      "cls": "ins-moms",
+      "draw": "dots",
+      "before": "<div class=\"kick\">Picture it as 20 moms</div>",
+      "after": "<div class=\"cols\"><p>Take Québec moms with a child under 6. Here 20 moms stand for 100. <b>One lights up: about 5 extra moms in 100 had a job</b>, because of the plan. Our best count. Fair range: 3 to 7.</p><p>The other 19 are not part of the effect. Some had a job, some did not. That would be the same without $5 daycare. Full-day kindergarten came in the same year, so it shares the credit.</p><p class=\"small\">Source: our comparison of Québec with the rest of Canada, Statistics Canada table 14-10-0120-01. Moms whose youngest child is under 6. About 5 is the simple count, 2 to 5 when we check harder.</p></div>"
+    },
+    {
+      "cls": "ins-ghost",
+      "draw": "ghost",
+      "before": "<div class=\"ihd\"><div class=\"kick\">What would have happened?</div><h3>The gap between the two lines is the effect.</h3><p>The grey dotted line is Québec if it had moved like the rest of Canada.</p></div>",
+      "after": "<p class=\"chartnote\">Share of moms with a child under 6 who have a job. Grey dotted: the rest of Canada's line, moved down by 2.3 points, the average gap before 1997. Hatched: the gap between what happened and what the grey line says would have happened. Faint hatching after 2005: the gap keeps growing, but other changes muddy it. Source: Statistics Canada, Labour Force Survey, table 14-10-0120-01.</p>"
+    },
+    {
+      "cls": "ins-lineup",
+      "draw": "lineup",
+      "before": "",
+      "after": "<div class=\"itx\"><div class=\"kick\">A fair test: the lineup</div><h3>Does Québec stand out?</h3><p>We pretended every other province got $5 daycare in 1997 and measured its \"effect\" the same way. If Québec is special, it should stand out.</p><p class=\"lineupnote\">It does not stand out much. Québec is 4th of 10. New Brunswick, Prince Edward Island and Nova Scotia jumped more with no such program, and Newfoundland and Labrador was close. Part of Québec's gain may be catching up. That is why we say \"fairly sure, not totally sure.\"</p><p class=\"small\">Each line is a pretend test: how much a province's gap with the other provinces (leaving out Québec) grew, comparing 1985 to 1996 with 2000 to 2005. Only Québec really got $5 daycare. Source: our calculation from Statistics Canada table 14-10-0120-01.</p></div>"
+    }
+  ]
+}

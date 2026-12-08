@@ -2,9 +2,12 @@
 import BallotBlock from "../components/BallotBlock.astro";
 import EstimateMeter from "../components/EstimateMeter.astro";
 import CausalDiagram from "../components/figures/CausalDiagram.astro";
+import Drawing from "../components/figures/Drawing.astro";
 import EstimateChart from "../components/figures/EstimateChart.astro";
 import QuestionList from "../components/QuestionList.astro";
 import T from "../components/T.astro";
+import insightsByQ from "../data/legacy/insights.json";
+import { legacyQ } from "../draw/adapt";
 import { href, type Lang, other } from "../i18n/routes";
 import { pick, tx } from "../i18n/text";
 import { useT } from "../i18n/ui";
@@ -46,6 +49,25 @@ const sources = [...srcIds].map((s) => g.source(s)).filter((s) => s !== undefine
 const tracker = d.tracker as unknown as
   | (import("../draw/estimate").Tracker & { diagram?: string })
   | undefined;
+const strip = (d.tracker as { strip?: { title: string } } | undefined)?.strip;
+const lq = legacyQ(q);
+// The prototype's infographic panels for this question, with their drawing.
+const INS_DRAW: Record<string, string> = {
+  "families:price": "price",
+  "families:dots": "jar",
+  "daycare:dots": "moms",
+  "daycare:ghost": "ghost",
+  "daycare:lineup": "lineup",
+};
+const h2 = (html: string) => html.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>");
+const insights = (
+  (insightsByQ as Record<string, { cls: string; draw?: string; before: string; after: string }[]>)[q.id] ?? []
+).map((i) => ({
+  ...i,
+  before: h2(i.before),
+  after: h2(i.after),
+  name: i.draw && INS_DRAW[`${q.id}:${i.draw}`],
+}));
 const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace("-", "−"));
 ---
 <Base
@@ -160,6 +182,26 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
       }
     </div>
   </section>
+  {
+    strip && (
+      <section class="wrap stripsec" aria-labelledby="strip-h">
+        <div class="sec-h">
+          <p class="kick">{t("strip.data")}</p>
+          <h2 id="strip-h" lang={logLang}>{strip.title.replace(/^What the data looks like: /, "")}</h2>
+        </div>
+        <Drawing name="strip" seed={q.id} data={{ q: lq }} animate label={strip.title} labelLang={logLang} />
+      </section>
+    )
+  }
+  {
+    insights.map((ins) => (
+      <section class:list={["wrap ins", ins.cls]} lang={logLang}>
+        <Fragment set:html={ins.before} />
+        {ins.name && <Drawing name={ins.name} seed={q.id} data={{ q: lq }} animate class="iart" />}
+        <Fragment set:html={ins.after} />
+      </section>
+    ))
+  }
   {tracker?.diagram && <CausalDiagram lang={lang} id={q.id} diagram={tracker.diagram} />}
   </>
     )

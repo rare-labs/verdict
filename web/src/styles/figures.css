@@ -11,11 +11,13 @@ svg.dd {
   margin: 0;
 }
 /* On phones the figures keep a readable size and scroll sideways inside their own box. */
-.fig .canvas {
+.fig .canvas,
+.drawing.scroll .canvas {
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-.fig .canvas:focus-visible {
+.fig .canvas:focus-visible,
+.drawing .canvas:focus-visible {
   outline: var(--focus);
 }
 @media (max-width: 760px) {
@@ -147,5 +149,98 @@ svg.dd {
   .dd .de,
   .fig .tip {
     transition: none;
+  }
+}
+
+/* Drawings from the prototype (Drawing.astro). Wide data charts scroll sideways on phones. */
+.sart {
+  max-width: 240px;
+}
+.sart.big {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.scard .sart {
+  max-width: 180px;
+  margin-bottom: 0.4rem;
+}
+.env .envgrid.two {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.env .note {
+  font-size: var(--step--1);
+  color: var(--muted-2);
+  margin: 0.4rem 0 0;
+  max-width: 75ch;
+}
+@media (max-width: 760px) {
+  .env .envgrid.two {
+    grid-template-columns: 1fr;
+  }
+  .drawing.scroll svg.dd {
+    min-width: 640px;
+  }
+}
+
+/* Infographic panels on question pages (text from the prototype). */
+.ins h2 {
+  font-size: var(--step-3);
+  line-height: 1.1;
+  margin: 0.4rem 0 0.8rem;
+}
+.ins p {
+  margin: 0 0 0.75rem;
+  max-width: 62ch;
+}
+.ins .small,
+.ins .chartnote {
+  font-size: var(--step--1);
+  color: var(--muted-2);
+}
+.ins b.w {
+  color: var(--red);
+}
+.ins-price,
+.ins-jar,
+.ins-lineup {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.ins-price {
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+}
+.ins-jar {
+  grid-template-columns: 1.25fr 1fr;
+}
+.ins-lineup {
+  grid-template-columns: 1.3fr 1fr;
+}
+.ins-moms .cols {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 2rem;
+  margin-top: 0.4rem;
+}
+.ins-ghost .ihd {
+  max-width: 70ch;
+}
+.lineupnote {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--navy);
+  border-left: 3px solid var(--red);
+  padding-left: 0.9rem;
+}
+@media (max-width: 900px) {
+  .ins-price,
+  .ins-jar,
+  .ins-lineup,
+  .ins-moms .cols {
+    grid-template-columns: 1fr;
   }
 }

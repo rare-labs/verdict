@@ -1,0 +1,57 @@
+---
+/** The data charts a theme or story page had in the prototype (src/data/legacy/datafigs.json). */
+import blocksByPage from "../../data/legacy/datafigs.json";
+import { legacyQ } from "../../draw/adapt";
+import type { Lang } from "../../i18n/routes";
+import { pick } from "../../i18n/text";
+import { useT } from "../../i18n/ui";
+import type { Question } from "../../lib/graph";
+import T from "../T.astro";
+import Drawing from "./Drawing.astro";
+
+type Text = { en: string; fr?: string };
+type Block = { draws: string[]; kick?: Text; title?: Text; intro?: Text; note?: Text };
+interface Props {
+  lang: Lang;
+  page: string;
+  q?: Question | undefined;
+}
+const { lang, page, q } = Astro.props;
+const blocks = ((blocksByPage as Record<string, Block[]>)[page] ?? []) as Block[];
+const data = q ? { q: legacyQ(q) } : {};
+const { t } = useT(lang);
+const heading = (t: Text) => {
+  const p = pick(t, lang);
+  return { text: p.text, lang: p.lang !== lang ? p.lang : undefined };
+};
+---
+{
+  blocks.map((b, i) => (
+    <section class="wrap env" aria-labelledby={b.title ? `${page}-fig-${i}` : undefined}>
+      {(b.kick || b.title || b.intro) && (
+        <div class="sec-h">
+          {b.kick && <T as="p" class="kick" t={b.kick} lang={lang} />}
+          {b.title && (
+            <h2 id={`${page}-fig-${i}`} lang={heading(b.title).lang}>
+              {heading(b.title).text}
+            </h2>
+          )}
+          {b.intro && <T as="p" t={b.intro} lang={lang} />}
+        </div>
+      )}
+      <div class:list={["envgrid", b.draws.length > 1 && "two"]}>
+        {b.draws.map((name) => (
+          <Drawing
+            name={name}
+            seed={page}
+            data={data}
+            animate
+            label={b.title ? heading(b.title).text : t("strip.data")}
+            labelLang={b.title ? heading(b.title).lang : undefined}
+          />
+        ))}
+      </div>
+      {b.note && <T as="p" class="note" t={b.note} lang={lang} />}
+    </section>
+  ))
+}

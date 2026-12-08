@@ -1,0 +1,114 @@
+{
+  "theme:environment": [
+    {
+      "draws": [
+        "dist"
+      ],
+      "kick": {
+        "en": "A. Climate goals"
+      },
+      "title": {
+        "en": "Every province against the goal it set for itself."
+      },
+      "intro": {
+        "en": "We draw a straight path from each province's starting year to its goal. Where does that path say it should be in 2024, and where is it really? The path is our yardstick, not an official one."
+      },
+      "note": {
+        "en": "Emissions in 2024 as a share of each province's own starting year (100). Source: National Inventory Report 2026, all provinces measured the same way. Provinces publish their own counts too, and those can differ. Québec moved its goal from 2030 to 2035 in January 2026. Alberta, Saskatchewan and Manitoba: we found no province-wide 2030 goal in law or plan. The full story →"
+      }
+    },
+    {
+      "draws": [
+        "evLine",
+        "evProv"
+      ],
+      "kick": {
+        "en": "B. What people buy"
+      },
+      "title": {
+        "en": "In 2024, Québec had the highest share of electric cars in Canada. Then the rebates shrank."
+      },
+      "note": {
+        "en": "Electric means battery electric plus plug-in hybrid, as a share of all new vehicles registered. Newfoundland and Labrador and Alberta: Statistics Canada does not publish these numbers, so we leave them blank. Source: Statistics Canada, table 20-10-0025-01, latest quarter April to June 2026."
+      }
+    },
+    {
+      "draws": [
+        "heatPumps"
+      ],
+      "title": {
+        "en": "Heat pumps: the Maritimes lead."
+      },
+      "intro": {
+        "en": "Share of homes where a heat pump is the main heating, 2023."
+      },
+      "note": {
+        "en": "* Use with caution (Statistics Canada flag). Manitoba, Saskatchewan and Alberta: too unreliable to publish. In 2023 the survey started counting mini-split heat pumps as their own type, so 2023 is not fully comparable with earlier years. Source: Statistics Canada, table 38-10-0286-01. Solar: no province-by-province count of home panels that we could fetch, so we left it out."
+      }
+    }
+  ],
+  "story:climate-targets": [
+    {
+      "draws": [
+        "dist"
+      ],
+      "note": {
+        "en": "Source: National Inventory Report 2026. The straight path is our yardstick. Québec goal year: 2035 since January 2026."
+      }
+    }
+  ],
+  "story:electric-cars": [
+    {
+      "draws": [
+        "evLine",
+        "evProv"
+      ],
+      "note": {
+        "en": "Source: Statistics Canada, table 20-10-0025-01. Rebate amounts: Gouvernement du Québec, Roulez vert page. Federal pause: Transport Canada, January 2025."
+      }
+    }
+  ],
+  "story:heat-pumps": [
+    {
+      "draws": [
+        "heatPumps"
+      ],
+      "note": {
+        "en": "* Use with caution. Source: Statistics Canada, table 38-10-0286-01."
+      }
+    }
+  ],
+  "story:daycare": [
+    {
+      "draws": [
+        "moms"
+      ],
+      "kick": {
+        "en": "Picture it as 20 moms"
+      },
+      "title": {
+        "en": "One lights up: about 5 extra moms in 100 had a job."
+      },
+      "intro": {
+        "en": "Our best count. Fair range: 3 to 7. Full-day kindergarten came the same year, so it shares the credit."
+      }
+    },
+    {
+      "draws": [
+        "lineup"
+      ],
+      "kick": {
+        "en": "A fair test: the lineup"
+      },
+      "title": {
+        "en": "Does Québec stand out?"
+      },
+      "intro": {
+        "en": "We pretended every other province got $5 daycare in 1997 and measured it the same way. Québec is 4th of 10."
+      },
+      "note": {
+        "en": "Source: our comparison using Statistics Canada, table 14-10-0120-01. Full method on the question page."
+      }
+    }
+  ]
+}
