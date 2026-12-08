@@ -16,7 +16,7 @@ Bilingual (French and English), works on phones and desktops, readers can vote b
 ```sh
 cd web
 corepack enable && pnpm install
-cp .dev.vars.example .dev.vars        # local secret for vote hashing
+cp .dev.vars.example .dev.vars        # local secret for vote hashing (before building: the build copies it)
 pnpm db:migrate:local                 # creates the local votes table
 pnpm dev                              # http://localhost:4321
 ```
