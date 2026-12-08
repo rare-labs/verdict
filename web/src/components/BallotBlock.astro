@@ -1,0 +1,51 @@
+---
+import type { Lang } from "../i18n/routes";
+import { pick } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import type { Question } from "../lib/graph";
+import Ballot from "./Ballot.svelte";
+
+interface Props {
+  lang: Lang;
+  q: Question;
+}
+const { lang, q } = Astro.props;
+const { t } = useT(lang);
+const b = q.data.ballot;
+const ask = b && pick(b.ask, lang);
+const verdict = b && pick(b.verdict, lang);
+const keys = [
+  "legend",
+  "hint",
+  "skip",
+  "yourGuess",
+  "dataSays",
+  "results",
+  "notPoll",
+  "voteOne",
+  "voteMany",
+  "tooFew",
+  "error",
+  "sending",
+  "thanks",
+  "already",
+] as const;
+const s = Object.fromEntries(keys.map((k) => [k, t(`ballot.${k}`)])) as Record<(typeof keys)[number], string>;
+---
+{
+  b && ask && verdict && (
+    <Ballot
+      client:visible
+      question={q.id}
+      lang={lang}
+      ask={ask.text}
+      askLang={ask.lang}
+      options={b.options.map((o) => ({ id: o.id, ...pick(o.label, lang), label: pick(o.label, lang).text }))}
+      supported={b.supported}
+      badge={pick(b.badge, lang).text}
+      verdict={verdict.text}
+      verdictLang={verdict.lang}
+      s={s}
+    />
+  )
+}

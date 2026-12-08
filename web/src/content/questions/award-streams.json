@@ -1,0 +1,71 @@
+{
+  "id": "award-streams",
+  "story": "music-awards",
+  "place": "Canada",
+  "title": {
+    "en": "Does winning a music award boost an artist's streams?",
+    "fr": "Gagner un prix de musique (Félix, Juno) fait-il augmenter les écoutes d'un artiste?"
+  },
+  "short": {
+    "en": "Awards boost streams"
+  },
+  "keywords": "music award awards prize prizes felix félix adisq juno trophy winner winners nominee nominees streams streaming spotify listeners artist artists attention gala musique prix gala écoutes écoute gagnant gagnants nominé nominés artiste artistes",
+  "status": "leaning",
+  "statusText": {
+    "en": "Leaning no",
+    "fr": "Penche vers non"
+  },
+  "estimate": 25,
+  "standalone": true,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "rising-fame",
+    "label-push",
+    "album-timing",
+    "tv-slot",
+    "tv-moment",
+    "streaming-changes"
+  ],
+  "tileWho": {
+    "en": "Check #5 · Félix and Juno"
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "why": "The question opens. We start at 50: we don't know yet."
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 25,
+        "band": 26,
+        "why": "Winners get a quick spike, but six months later they are only about 5% ahead of nominees who lost, and that could be zero."
+      }
+    ],
+    "crowdNow": 0
+  }
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "jdm",
+    "title": "Journal de Montréal, Nov 25, 2026 (the claim)",
+    "url": "https://www.journaldemontreal.com/2026/11/26/a-partir-dun-certain-seuil-taxer-cest-voler"
+  },
+  {
+    "id": "rc4",
+    "title": "Radio-Canada, Dec 4, 2026",
+    "url": "https://ici.radio-canada.ca/article/info/2305110/vote-budget-augmentation-taxes-montreal"
+  },
+  {
+    "id": "ld4",
+    "title": "Le Devoir, Dec 4, 2026",
+    "url": "https://www.ledevoir.com/politique/montreal/1030322/on-est-pas-face-mur-on-est-dedans-mairesse-continue-defendre-budget"
+  },
+  {
+    "id": "rc24",
+    "title": "Radio-Canada, Nov 24, 2026",
+    "url": "https://ici.radio-canada.ca/article/info/2302576/budget-montreal-forte-hausse-taxes-2010"
+  },
+  {
+    "id": "isq",
+    "title": "Institut de la statistique du Québec, moves between regions 2024-25",
+    "url": "https://statistique.quebec.ca/fr/fichier/migration-interregionale-quebec-2024-2025.pdf"
+  },
+  {
+    "id": "isq10",
+    "title": "Institut de la statistique du Québec, 2010-11",
+    "url": "https://statistique.quebec.ca/fr/fichier/la-migration-interregionale-au-quebec-en-2010-2011.pdf"
+  },
+  {
+    "id": "lp25",
+    "title": "La Presse, Sep 27, 2025 (who leaves and why)",
+    "url": "https://www.lapresse.ca/actualites/elections-municipales/2025-09-27/montreal-ville-inaccessible.php"
+  },
+  {
+    "id": "qpareb",
+    "title": "Québec real estate brokers' barometer, Q3 2026",
+    "url": "https://comapciqca-152af.kxcdn.com/sam/pdf/bar/2026/202603-bar-mtl-en.pdf"
+  },
+  {
+    "id": "b2010",
+    "title": "Montréal budget 2010",
+    "url": "https://newswire.ca/fr/news-releases/2010-montreal-budget---montreal-presents-a-responsible-2010-budgetaddressing-future-needs-539192611.html"
+  },
+  {
+    "id": "ptax",
+    "title": "Ptax.ca hike history (copies City figures, to be spot checked)",
+    "url": "https://ptax.ca/quebec/montreal/"
+  },
+  {
+    "id": "islam",
+    "title": "Islam 1989",
+    "url": "https://ideas.repec.org/a/pfi/pubfin/v44y1989i3p406-18.html"
+  },
+  {
+    "id": "islam91",
+    "title": "Islam and Rafiquzzaman 1991",
+    "url": "https://www.tandfonline.com/doi/abs/10.1080/00036849108841017"
+  },
+  {
+    "id": "noovo",
+    "title": "Noovo, Nov 24, 2026 (Peter Sergakis)",
+    "url": "https://www.noovo.info/nouvelles/economie/article/assez-cest-assez-des-citoyens-veulent-voir-montreal-sous-tutelle/"
+  },
+  {
+    "id": "city24",
+    "title": "City of Montréal news release, Nov 24, 2026",
+    "url": "https://presse.refmedia.ca/montreal-budget-responsable-preparer-avenir/"
+  },
+  {
+    "id": "city4",
+    "title": "City of Montréal news release, Dec 4, 2026",
+    "url": "https://presse.refmedia.ca/montreal-necessite-fonds-maintien-infrastructures/"
+  },
+  {
+    "id": "lpplus",
+    "title": "La Presse+, \"Une hausse qui passe mal\" (Ericka Alneus, inflation 3.4%)",
+    "url": "https://plus.lapresse.ca/screens/5bd6f0ef-4d59-4083-afbb-ba26d5e90c19|_0.html"
+  },
+  {
+    "id": "muni",
+    "title": "Municipalis, \"Le mur de Montréal\", Nov 24, 2026",
+    "url": "https://municipalis.ca/analyses/Montreal_budget2027"
+  },
+  {
+    "id": "vdm",
+    "title": "City of Montréal open data, shop spaces and whether they are rented",
+    "url": "https://donnees.montreal.ca/"
+  },
+  {
+    "id": "statcan",
+    "title": "Statistics Canada, table 14-10-0120-01",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410012001"
+  },
+  {
+    "id": "budget21",
+    "title": "Federal Budget 2021, chapter 3 (the claim)",
+    "url": "https://budget.canada.ca/2021/report-rapport/p2-en.html"
+  },
+  {
+    "id": "bgm",
+    "title": "Baker, Gruber, Milligan 2008",
+    "url": "https://www.journals.uchicago.edu/doi/10.1086/591908"
+  },
+  {
+    "id": "lm",
+    "title": "Lefebvre, Merrigan 2008",
+    "url": "https://www.journals.uchicago.edu/doi/10.1086/587760"
+  },
+  {
+    "id": "fortin",
+    "title": "Fortin, Inroads 2017",
+    "url": "https://inroadsjournal.ca/quebecs-childcare-program-20-2/"
+  },
+  {
+    "id": "rv",
+    "title": "Gouvernement du Québec, About the Roulez vert program (updated Oct 22, 2026)",
+    "url": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/about-roulez-vert-program"
+  },
+  {
+    "id": "izev",
+    "title": "Transport Canada, Pause of the iZEV program, January 2025",
+    "url": "https://www.canada.ca/en/transport-canada/news/2025/01/pause-of-the-incentives-for-zero-emission-vehicles-program.html"
+  },
+  {
+    "id": "zev",
+    "title": "Statistics Canada, table 20-10-0025-01, new vehicle registrations",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501"
+  },
+  {
+    "id": "nir",
+    "title": "Environment and Climate Change Canada, greenhouse gas emissions indicator (National Inventory Report 2026, years 1990 to 2024)",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/environmental-indicators/greenhouse-gas-emissions.html"
+  },
+  {
+    "id": "nirdata",
+    "title": "National Inventory Report 2026, data file by province and sector",
+    "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fcanada-s-official-greenhouse-gas-inventory%2FB-Economic-Sector%2FGHG_Econ_Can_Prov_Terr.csv"
+  },
+  {
+    "id": "murray",
+    "title": "Murray and Rivers 2015, Energy Policy 86: 674-683 (review of studies on BC's carbon tax)",
+    "url": "https://doi.org/10.1016/j.enpol.2015.08.011"
+  },
+  {
+    "id": "bcend",
+    "title": "Government of BC, Carbon tax elimination (April 1, 2025)",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/carbon-tax-elimination"
+  },
+  {
+    "id": "bclaw",
+    "title": "BC Climate Change Accountability Act (40% below 2007 by 2030)",
+    "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/07042_01"
+  },
+  {
+    "id": "qc2035",
+    "title": "Gouvernement du Québec, Jan 22, 2026: target of 37.5% below 1990 moved to 2035",
+    "url": "https://www.quebec.ca/nouvelles/actualites/details/cible-de-reduction-des-ges-quebec-maintient-une-cible-ambitieuse-mais-realiste-68116"
+  },
+  {
+    "id": "onplan",
+    "title": "Made-in-Ontario Environment Plan, 2018 (30% below 2005 by 2030)",
+    "url": "https://ero.ontario.ca/public/2018-11/EnvironmentPlan.pdf"
+  },
+  {
+    "id": "nsact",
+    "title": "Nova Scotia Environmental Goals and Climate Change Reduction Act (at least 53% below 2005 by 2030)",
+    "url": "https://nslegislature.ca/sites/default/files/legc/statutes/environmental%20goals%20and%20climate%20change%20reduction.pdf"
+  },
+  {
+    "id": "nbact",
+    "title": "New Brunswick Climate Change Act (10.7 million tonnes by 2030)",
+    "url": "https://laws.gnb.ca/en/document/cs/2018-c.11/"
+  },
+  {
+    "id": "peiact",
+    "title": "PEI Net-zero Carbon Act, SPEI 2020 c 90 (under 1.2 million tonnes by 2030)",
+    "url": "https://www.canlii.org/en/pe/laws/stat/spei-2020-c-90/latest/spei-2020-c-90.html"
+  },
+  {
+    "id": "nlplan",
+    "title": "Government of Newfoundland and Labrador, June 30, 2025: climate plans 2025-2030 (30% below 2005 by 2030)",
+    "url": "https://www.gov.nl.ca/releases/2025/ecc-en/0630n03/"
+  },
+  {
+    "id": "canplan",
+    "title": "Government of Canada, 2030 Emissions Reduction Plan (40% to 45% below 2005)",
+    "url": "https://www.canada.ca/en/services/environment/weather/climatechange/climate-plan/climate-plan-overview/emissions-reduction-2030.html"
+  },
+  {
+    "id": "hp",
+    "title": "Statistics Canada, table 38-10-0286-01, main heating system of households",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810028601"
+  }
+]

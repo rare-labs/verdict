@@ -1,0 +1,239 @@
+{
+  "id": "daycare",
+  "story": "daycare",
+  "place": "Québec",
+  "title": {
+    "en": "Did $5-a-day daycare get more Québec moms into jobs?",
+    "fr": "Les garderies à 5 $ ont-elles fait travailler plus de mères au Québec?"
+  },
+  "short": {
+    "en": "Daycare worked"
+  },
+  "keywords": "daycare childcare moms mothers women jobs work employment cpe garderie garderies mères femmes emploi travail",
+  "status": "called",
+  "statusText": {
+    "en": "Called: yes",
+    "fr": "Tranchée : oui"
+  },
+  "estimate": 91,
+  "standalone": false,
+  "fact": false,
+  "replay": true,
+  "causes": [
+    "economy"
+  ],
+  "tileWho": {
+    "en": "Replay · Federal Budget 2021 claim"
+  },
+  "quote": {
+    "en": "\"At the time the Québec Educational Childcare Act was instituted in 1997, women's labour force participation rate in Quebec was four percentage points lower than the rest of Canada. Today it is four points higher.\"",
+    "source": "Federal Budget 2021, Chrystia Freeland",
+    "sourceId": "budget21"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before the replay: what got more Québec moms into jobs after 1997?"
+    },
+    "options": [
+      {
+        "id": "daycare",
+        "label": {
+          "en": "Cheap daycare"
+        }
+      },
+      {
+        "id": "kinder",
+        "label": {
+          "en": "Full-day kindergarten"
+        }
+      },
+      {
+        "id": "school",
+        "label": {
+          "en": "More women finishing school"
+        }
+      },
+      {
+        "id": "economy",
+        "label": {
+          "en": "A good economy"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [
+      "daycare"
+    ],
+    "badge": {
+      "en": "LIKELY CAUSAL",
+      "fr": "PROBABLEMENT CAUSAL"
+    },
+    "verdict": {
+      "en": "Cheap daycare helped: about 5 extra moms out of 100 had a job. But full-day kindergarten came in the same 1997 plan, so it shares the credit. Like two pills taken the same morning."
+    },
+    "shareYes": {
+      "en": "You were with the {pct}% who said cheap daycare. The data agrees, with a catch."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. The data points to cheap daycare, sharing credit with kindergarten."
+    }
+  },
+  "tracker": {
+    "today": 0.995,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "1997"
+      },
+      {
+        "x": 0.1016949152542373,
+        "l": "2000"
+      },
+      {
+        "x": 0.2711864406779661,
+        "l": "2005"
+      },
+      {
+        "x": 0.4406779661016949,
+        "l": "2010"
+      },
+      {
+        "x": 0.6101694915254238,
+        "l": "2015"
+      },
+      {
+        "x": 0.7796610169491526,
+        "l": "2020"
+      },
+      {
+        "x": 0.9830508474576272,
+        "l": "2026"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "1997",
+        "est": 50,
+        "band": 34,
+        "crowd": 60,
+        "why": "Québec makes daycare $5 a day. Before this, Québec was 2 or 3 moms out of 100 behind the rest of Canada. We start at 50.",
+        "src": "statcan"
+      },
+      {
+        "x": 0.1016949152542373,
+        "when": "2000",
+        "est": 57,
+        "band": 30,
+        "crowd": 66,
+        "why": "Québec catches up. The gap with the rest of Canada closes.",
+        "src": "statcan"
+      },
+      {
+        "x": 0.1694915254237288,
+        "when": "2002",
+        "est": 65,
+        "band": 26,
+        "crowd": 72,
+        "why": "Québec pulls ahead: about 3 more moms out of 100 have a job than in the rest of Canada.",
+        "src": "statcan"
+      },
+      {
+        "x": 0.2711864406779661,
+        "when": "2005",
+        "est": 71,
+        "band": 22,
+        "crowd": 77,
+        "why": "Daycare has reached most young kids. Québec is about 5 moms out of 100 ahead.",
+        "src": "statcan"
+      },
+      {
+        "x": 0.3728813559322034,
+        "when": "2008",
+        "est": 83,
+        "band": 15,
+        "crowd": 81,
+        "why": "Two careful studies, using detail on real families, find more Québec moms working because of the program.",
+        "src": "bgm"
+      },
+      {
+        "x": 0.6779661016949152,
+        "when": "2017",
+        "est": 88,
+        "band": 11,
+        "crowd": 84,
+        "why": "An economist finds the program explains about 60% of the rise in work for Québec women aged 20 to 44. Real, but not all of it.",
+        "src": "fortin"
+      },
+      {
+        "x": 0.8135593220338984,
+        "when": "2021",
+        "est": 88,
+        "band": 11,
+        "crowd": 87,
+        "why": "The federal budget gives daycare all the credit. A claim is not evidence. The line does not move.",
+        "src": "budget21"
+      },
+      {
+        "x": 0.9966101694915285,
+        "when": "Dec 2026",
+        "est": 91,
+        "band": 7,
+        "crowd": 88,
+        "why": "Our own check: about 5 extra moms out of 100 had a job, compared with other provinces in the same years. Moms of older kids did not jump the same way. Line crosses 90%.",
+        "src": "statcan"
+      }
+    ],
+    "future": [],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "1997: $5 daycare starts",
+        "a": "start",
+        "y": 34
+      },
+      {
+        "i": 4,
+        "t": "2008: careful studies agree",
+        "a": "start",
+        "y": 64
+      },
+      {
+        "i": 5,
+        "t": "2017: about 60% of the rise",
+        "a": "end",
+        "y": 74
+      },
+      {
+        "i": 6,
+        "t": "2021: speech only",
+        "a": "start",
+        "y": 74
+      }
+    ],
+    "yLabel": "How sure we are cheap daycare helped",
+    "axisNote": "Replay: the line we would have drawn, year by year, set with hindsight.",
+    "strip": {
+      "title": "What the data looks like: extra Québec moms with a job, out of 100, compared with the rest of Canada",
+      "kind": "gap"
+    },
+    "diagram": "daycare",
+    "follow": {
+      "t": "Called: yes, cheap daycare helped",
+      "b": "Example: the line crossed 90% after our own check. Here is the one sentence to share."
+    },
+    "crowdNow": 88,
+    "exampleVotes": {
+      "daycare": 58,
+      "kinder": 6,
+      "school": 14,
+      "economy": 12,
+      "other": 10
+    }
+  }
+}

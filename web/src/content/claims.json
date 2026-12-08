@@ -1,0 +1,129 @@
+[
+  {
+    "id": "c-families",
+    "claimant": "bock-cote",
+    "question": "families",
+    "lang": "fr",
+    "quote": "« Évidemment, les familles fuiront vers les banlieues. »",
+    "translation": {
+      "en": "\"Obviously, families will flee to the suburbs.\""
+    },
+    "source": "Journal de Montréal",
+    "url": "https://www.journaldemontreal.com/2026/11/26/a-partir-dun-certain-seuil-taxer-cest-voler",
+    "date": "2026-11-25",
+    "verdict": {
+      "en": "Unclear, leaning no (our estimate: 27%)"
+    },
+    "outcome": "open"
+  },
+  {
+    "id": "c-shops",
+    "claimant": "sergakis",
+    "question": "shops",
+    "lang": "fr",
+    "quote": "« Les commerçants déjà fragilisés pourraient être contraints de réduire leurs activités ou de fermer. »",
+    "translation": {
+      "en": "\"Shops that are already struggling could be forced to cut back or close.\""
+    },
+    "source": "Noovo",
+    "url": "https://www.noovo.info/nouvelles/economie/article/assez-cest-assez-des-citoyens-veulent-voir-montreal-sous-tutelle/",
+    "date": "2026-11-24",
+    "verdict": {
+      "en": "Open, not tested yet (our estimate: 50%)"
+    },
+    "outcome": "open"
+  },
+  {
+    "id": "c-repairs",
+    "claimant": "martinez-ferrada",
+    "question": "repairs",
+    "lang": "fr",
+    "quote": "« Les années de retard dans l'entretien de nos infrastructures nous rattrapent. »",
+    "translation": {
+      "en": "\"Years of delay in maintaining our roads and pipes are catching up with us.\""
+    },
+    "source": "City of Montréal news release",
+    "url": "https://presse.refmedia.ca/montreal-budget-responsable-preparer-avenir/",
+    "date": "2026-11-24",
+    "verdict": {
+      "en": "Open (our estimate: 48%)"
+    },
+    "outcome": "open"
+  },
+  {
+    "id": "c-inflation",
+    "claimant": "alneus",
+    "question": "inflation",
+    "lang": "fr",
+    "quote": "« Trois fois l'inflation, c'est trois fois une promesse brisée. »",
+    "translation": {
+      "en": "\"Three times inflation is three times a broken promise.\""
+    },
+    "source": "La Presse+",
+    "url": "https://plus.lapresse.ca/screens/5bd6f0ef-4d59-4083-afbb-ba26d5e90c19|_0.html",
+    "date": "2026-11-01",
+    "verdict": {
+      "en": "Checked as a fact: close to true for the first plan (about 2.9 times), about twice after the cut"
+    },
+    "outcome": "mixed"
+  },
+  {
+    "id": "c-daycare",
+    "claimant": "freeland",
+    "question": "daycare",
+    "lang": "en",
+    "quote": "\"At the time the Québec Educational Childcare Act was instituted in 1997, women's labour force participation rate in Quebec was four percentage points lower than the rest of Canada. Today it is four points higher.\"",
+    "source": "Federal Budget 2021",
+    "url": "https://budget.canada.ca/2021/report-rapport/p2-en.html",
+    "date": "2021-04-19",
+    "verdict": {
+      "en": "Called: yes (our estimate: 91%, a replay of a finished question)"
+    },
+    "outcome": "held"
+  },
+  {
+    "id": "c-award-streams",
+    "claimant": "darveau",
+    "question": "award-streams",
+    "lang": "fr",
+    "quote": "« L'impact est significatif. »",
+    "translation": {
+      "en": "\"The impact is significant.\""
+    },
+    "source": "Journal de Québec",
+    "url": "https://www.journaldequebec.com/2025/11/20/impact-significatif--plus-de-25-000-nouveaux-auditeurs-pour-lou-adriane-cassidy-sur-spotify-apres-ses-12-felix-a-ladisq",
+    "date": "2025-11-20",
+    "verdict": {
+      "en": "Unclear, leaning no (our estimate: 25%)"
+    },
+    "outcome": "open"
+  },
+  {
+    "id": "c-pwhl-girls",
+    "claimant": "cbc-news",
+    "question": "pwhl-girls",
+    "lang": "en",
+    "quote": "\"Girls hockey in Ontario is at an all-time high, and the PWHL is helping.\"",
+    "source": "CBC News headline",
+    "url": "https://www.cbc.ca/news/canada/windsor/girls-hockey-ontario-popularity-pwhl-windsor-essex-women-9.7064148",
+    "date": "2026-01-29",
+    "verdict": {
+      "en": "Unclear, leaning a little yes (our estimate: 55%)"
+    },
+    "outcome": "open"
+  },
+  {
+    "id": "c-streamact",
+    "claimant": "canadian-heritage",
+    "question": "streamact",
+    "lang": "en",
+    "quote": "\"The Online Streaming Act helps ensure that Canadian stories and music are supported by and showcased on major streaming platforms operating in Canada.\"",
+    "source": "Canadian Heritage briefing note for the minister",
+    "url": "https://www.canada.ca/en/canadian-heritage/corporate/transparency/open-government/standing-committee/appearance-miller-pch-fina-feb2026/hot-items.html",
+    "date": "2025-12-01",
+    "verdict": {
+      "en": "Unclear: too early to tell (our estimate: 5%)"
+    },
+    "outcome": "open"
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "id": "shops",
+  "story": "tax-hike",
+  "place": "Montréal",
+  "title": {
+    "en": "Will the hike force shops to cut back or close?",
+    "fr": "La hausse forcera-t-elle des commerces à réduire leurs activités ou à fermer?"
+  },
+  "short": {
+    "en": "Shops close"
+  },
+  "keywords": "shops shop stores store close closing business retail commercial tax commerces commerce fermer fermeture magasins boutiques taxe",
+  "status": "open",
+  "statusText": {
+    "en": "Open, not tested yet",
+    "fr": "Ouverte, pas encore testée"
+  },
+  "estimate": 50,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "online",
+    "rent",
+    "pandemic",
+    "remote-work",
+    "inflation-c"
+  ],
+  "tileWho": {
+    "en": "Peter Sergakis, property owners' group, Noovo"
+  },
+  "quote": {
+    "fr": "« Les commerçants déjà fragilisés pourraient être contraints de réduire leurs activités ou de fermer. »",
+    "en": "\"Shops that are already struggling could be forced to cut back or close.\"",
+    "source": "Peter Sergakis, Union des payeurs de taxes foncières, Noovo, Nov 24, 2026",
+    "sourceId": "noovo"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: what closes shops on a Montréal street?"
+    },
+    "options": [
+      {
+        "id": "tax",
+        "label": {
+          "en": "The tax hike"
+        }
+      },
+      {
+        "id": "online",
+        "label": {
+          "en": "Online shopping"
+        }
+      },
+      {
+        "id": "rent",
+        "label": {
+          "en": "Rent"
+        }
+      },
+      {
+        "id": "traffic",
+        "label": {
+          "en": "Fewer people walking by"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "We have not tested this one yet. The shop tax goes up 5.4%. Whether that closes shops is still an open question. Your vote helps us pick what to test first."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. We test it next."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Nov 24"
+      },
+      {
+        "x": 0.1,
+        "l": "Dec 4"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Nov 24",
+        "est": 50,
+        "band": 34,
+        "crowd": 66,
+        "why": "The question opens. Shop and office taxes would rise 6.2%. We start at 50: we don't know yet.",
+        "src": "noovo"
+      },
+      {
+        "x": 0.1,
+        "when": "Dec 4",
+        "est": 50,
+        "band": 34,
+        "crowd": 65,
+        "why": "Shop and office taxes cut to +5.4%. This changes the push, not what we know about shops. The line stays put.",
+        "src": "rc4"
+      },
+      {
+        "x": 0.41,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 64,
+        "why": "Not tested yet. We need counts of empty shops by street and year.",
+        "src": "vdm"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.4647141041931385,
+        "when": "Dec 14, 2026",
+        "what": "Council votes on the budget.",
+        "sure": "real date",
+        "src": "ld4"
+      },
+      {
+        "x": 0.6404828462515884,
+        "when": "2027",
+        "what": "City's shop-by-shop survey of empty spaces (yearly since 2021). Lets us compare streets before and after.",
+        "sure": "expected, date not announced",
+        "src": "vdm"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Nov 24: question opens",
+        "a": "start",
+        "y": 34
+      },
+      {
+        "i": 1,
+        "t": "Dec 4: shop tax cut to 5.4%",
+        "a": "start",
+        "y": 64
+      },
+      {
+        "i": 2,
+        "t": "Dec 6: not tested yet",
+        "a": "end",
+        "y": 34
+      }
+    ],
+    "yLabel": "How sure we are the hike closes shops",
+    "axisNote": "Flat line: we have not weighed any evidence on shops yet.",
+    "diagram": "shops",
+    "follow": {
+      "t": "We started testing: do shop taxes close shops?",
+      "b": "Example: we now compare empty shops on streets across Montréal, year by year. First dot coming soon."
+    },
+    "crowdNow": 64,
+    "exampleVotes": {
+      "tax": 31,
+      "online": 24,
+      "rent": 29,
+      "traffic": 11,
+      "other": 5
+    }
+  }
+}

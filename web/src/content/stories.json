@@ -1,0 +1,135 @@
+[
+  {
+    "id": "tax-hike",
+    "name": {
+      "en": "Montréal's 2027 tax hike",
+      "fr": "La hausse de taxes 2027 à Montréal"
+    },
+    "place": "Montréal",
+    "themes": [
+      "money",
+      "housing"
+    ],
+    "blurb": {
+      "en": "Four claims about the hike, followed like an election night tracker."
+    }
+  },
+  {
+    "id": "daycare",
+    "name": {
+      "en": "$5 daycare, replayed",
+      "fr": "Les garderies à 5 $, en reprise"
+    },
+    "place": "Québec",
+    "themes": [
+      "family",
+      "money"
+    ],
+    "blurb": {
+      "en": "A finished question: how the line would have moved from 1997 to today."
+    }
+  },
+  {
+    "id": "bike-lanes",
+    "name": {
+      "en": "Bike lanes and shops",
+      "fr": "Pistes cyclables et commerces"
+    },
+    "place": "Montréal",
+    "themes": [
+      "transport",
+      "money"
+    ],
+    "blurb": {
+      "en": "Do new lanes hurt the shops on the street? Not tested yet."
+    }
+  },
+  {
+    "id": "climate-targets",
+    "name": {
+      "en": "Provinces vs their climate targets",
+      "fr": "Les provinces face à leurs cibles climatiques"
+    },
+    "place": "Canada",
+    "themes": [
+      "environment"
+    ],
+    "blurb": {
+      "en": "Each province against the goal it set for itself, using the latest national inventory."
+    }
+  },
+  {
+    "id": "electric-cars",
+    "name": {
+      "en": "Québec's electric car boom",
+      "fr": "Le boom des voitures électriques au Québec"
+    },
+    "place": "Québec",
+    "themes": [
+      "environment",
+      "transport",
+      "money"
+    ],
+    "blurb": {
+      "en": "Electric cars went from under 2% to 31% of new vehicles in Québec. Then the rebates shrank."
+    }
+  },
+  {
+    "id": "heat-pumps",
+    "name": {
+      "en": "Heat pumps in the Maritimes",
+      "fr": "Les thermopompes dans les Maritimes"
+    },
+    "place": "Atlantic Canada",
+    "themes": [
+      "environment",
+      "housing"
+    ],
+    "blurb": {
+      "en": "Prince Edward Island heats more homes with heat pumps than any other province."
+    }
+  },
+  {
+    "id": "pwhl-girls",
+    "name": {
+      "en": "Women's pro hockey and girls' hockey",
+      "fr": "Le hockey pro féminin et le hockey des filles"
+    },
+    "place": "Canada",
+    "themes": [
+      "sports",
+      "family"
+    ],
+    "blurb": {
+      "en": "Did the PWHL get more girls into hockey? Girls were already signing up faster before the league began."
+    }
+  },
+  {
+    "id": "music-awards",
+    "name": {
+      "en": "Do music awards work?",
+      "fr": "Les prix de musique, ça marche?"
+    },
+    "place": "Canada",
+    "themes": [
+      "music"
+    ],
+    "blurb": {
+      "en": "Félix and Juno wins against nominees who lost. A short spike is real. A lasting boost is not shown."
+    }
+  },
+  {
+    "id": "streaming-law",
+    "name": {
+      "en": "Canada's streaming law and Canadian music",
+      "fr": "La loi sur le streaming et la musique canadienne"
+    },
+    "place": "Canada",
+    "themes": [
+      "music"
+    ],
+    "blurb": {
+      "en": "Did the 2023 Online Streaming Act help Canadian artists? Too early to say: no music rule has started."
+    }
+  }
+]

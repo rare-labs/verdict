@@ -1,0 +1,157 @@
+{
+  "id": "bikeshops",
+  "story": "bike-lanes",
+  "place": "Montréal",
+  "title": {
+    "en": "Do new bike lanes hurt shops on the street?",
+    "fr": "Les nouvelles pistes cyclables nuisent-elles aux commerces de la rue?"
+  },
+  "short": {
+    "en": "Bike lanes hurt shops"
+  },
+  "keywords": "bike lanes bikes cycling bicycle rev saint-denis shops parking street vélo vélos piste pistes cyclables commerces stationnement rue",
+  "status": "open",
+  "statusText": {
+    "en": "Open",
+    "fr": "Ouverte"
+  },
+  "estimate": 50,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "rent",
+    "online",
+    "pandemic"
+  ],
+  "tileWho": {
+    "en": "Our question · Montréal streets"
+  },
+  "whyAsk": {
+    "text": {
+      "en": "When a street gets a bike lane, some shop owners worry about losing parking and customers. Others say more people walk and bike by. We want to test it street by street."
+    },
+    "source": "vdm"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: what empties shops on a Montréal street?"
+    },
+    "options": [
+      {
+        "id": "lane",
+        "label": {
+          "en": "The bike lane"
+        }
+      },
+      {
+        "id": "rent",
+        "label": {
+          "en": "Rent"
+        }
+      },
+      {
+        "id": "online",
+        "label": {
+          "en": "Online shopping"
+        }
+      },
+      {
+        "id": "works",
+        "label": {
+          "en": "Road work"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "We have not tested this one yet. Your vote helps us pick what to test first."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. We test it next."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 62,
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "src": "vdm"
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 61,
+        "why": "Not tested yet. We need empty shop counts by street and year, before and after each lane.",
+        "src": "vdm"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.6404828462515884,
+        "when": "2027",
+        "what": "City's survey of empty shop spaces (yearly since 2021). Lets us compare streets with and without a new lane.",
+        "sure": "expected, date not announced",
+        "src": "vdm"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Dec 6: question opens",
+        "a": "start",
+        "y": 34
+      }
+    ],
+    "yLabel": "How sure we are new lanes close shops",
+    "axisNote": "Flat line: not tested yet.",
+    "diagram": "bike",
+    "follow": {
+      "t": "We started testing: do bike lanes empty shops?",
+      "b": "Example: we now compare empty shops on streets with and without new lanes."
+    },
+    "crowdNow": 61,
+    "exampleVotes": {
+      "lane": 30,
+      "rent": 28,
+      "online": 20,
+      "works": 12,
+      "other": 10
+    }
+  }
+}

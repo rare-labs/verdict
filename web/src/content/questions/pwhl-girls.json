@@ -1,0 +1,71 @@
+{
+  "id": "pwhl-girls",
+  "story": "pwhl-girls",
+  "place": "Canada",
+  "title": {
+    "en": "Did the women's pro hockey league get more girls playing hockey?",
+    "fr": "La LPHF a-t-elle fait jouer plus de filles au hockey?"
+  },
+  "short": {
+    "en": "Pro league, more girls"
+  },
+  "keywords": "pwhl lphf women hockey league girls registration hockey canada inscriptions filles hockey féminin ligue professionnelle victoire montréal toronto ottawa sports participation",
+  "status": "open",
+  "statusText": {
+    "en": "Unclear, leans a little yes",
+    "fr": "Incertaine, penche un peu vers oui"
+  },
+  "estimate": 55,
+  "standalone": true,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "girls-hockey-boom",
+    "big-hockey-cities",
+    "olympics",
+    "hockey-costs",
+    "girls-teams-programs",
+    "pandemic"
+  ],
+  "tileWho": {
+    "en": "Check #4 · Women's pro hockey"
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "why": "The question opens. We start at 50: we don't know yet."
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 55,
+        "band": 30,
+        "why": "Girls' sign-ups grew faster in the provinces with a team after the league began, but they were already rising before it."
+      }
+    ],
+    "crowdNow": 0
+  }
+}

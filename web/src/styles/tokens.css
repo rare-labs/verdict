@@ -1,0 +1,60 @@
+/* Design tokens, taken from the Dec 6 prototype. Change the look here, not in components. */
+:root {
+  /* ink */
+  --navy: #0f1b3d;
+  --ink: #1b2333;
+  --muted: #5d6680;
+  --muted-2: #5f677d; /* prototype #7A8299, darkened to pass 4.5:1 on every tint we use */
+  --line: #e4e7ee;
+  --soft: #f5f7fb;
+  --paper: #fff;
+
+  /* meaning */
+  --blue: #1f4fd8; /* our estimate, links, themes */
+  --blue-tint: #eef2fc;
+  --green: #0a7a3c; /* called yes (prototype #12A150, darkened to pass 4.5:1) */
+  --green-tint: #eaf8f0;
+  --red: #d22f25; /* called no, warnings (prototype #E0362C) */
+  --crowd: #c4521b; /* readers' votes (prototype #E0662B) */
+  --crowd-tint: rgb(224 102 43 / 0.16);
+  --cause: #7a4a00;
+  --cause-line: #c07a10;
+  --cause-tint: #fff6e8;
+  --who: #9c2f26;
+  --who-line: #b3392f;
+  --who-tint: #fff3f1;
+
+  /* type */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: "Oswald Variable", "Arial Narrow", sans-serif;
+
+  --step--1: 0.84rem;
+  --step-0: 1.0625rem; /* 17px body */
+  --step-1: clamp(1.15rem, 1.05rem + 0.4vw, 1.25rem);
+  --step-2: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
+  --step-3: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --step-4: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --step-5: clamp(2.3rem, 1.5rem + 3.6vw, 4.75rem);
+
+  /* space */
+  --gutter: clamp(1rem, 0.3rem + 3.6vw, 3.5rem);
+  --page-max: 87.5rem;
+  --read-max: 42rem;
+  --gap: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --section-gap: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+
+  /* hand-drawn shapes: uneven radii are part of the look */
+  --wobble-sm: 14px 10px 13px 9px;
+  --wobble-md: 12px 16px 11px 15px;
+  --wobble-lg: 16px 12px 18px 12px;
+  --stroke: 1.8px;
+
+  --focus: 3px solid var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0;
+  }
+}

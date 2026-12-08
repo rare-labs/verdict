@@ -1,0 +1,175 @@
+{
+  "id": "heatpump",
+  "story": "heat-pumps",
+  "place": "Atlantic Canada",
+  "title": {
+    "en": "Did rebates make the Maritimes lead on heat pumps?",
+    "fr": "Les subventions expliquent-elles l'avance des Maritimes en thermopompes?"
+  },
+  "short": {
+    "en": "Rebates drove heat pumps"
+  },
+  "keywords": "heat pump heat pumps heating maritimes pei nova scotia new brunswick rebate thermopompe thermopompes chauffage maritimes subvention",
+  "status": "open",
+  "statusText": {
+    "en": "Open",
+    "fr": "Ouverte"
+  },
+  "estimate": 50,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "rebates",
+    "fuel-prices"
+  ],
+  "tileWho": {
+    "en": "Our question · 36% of PEI homes heat with one"
+  },
+  "whyAsk": {
+    "text": {
+      "en": "In 2023, a heat pump was the main heating in 36% of homes in Prince Edward Island, 27% in New Brunswick and 25% in Nova Scotia. For Canada as a whole it was 8%. Was it the rebates, or something else?"
+    },
+    "source": "hp"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: why do the Maritimes lead on heat pumps?"
+    },
+    "options": [
+      {
+        "id": "rebates",
+        "label": {
+          "en": "Rebates"
+        }
+      },
+      {
+        "id": "oil",
+        "label": {
+          "en": "Getting off heating oil"
+        }
+      },
+      {
+        "id": "power",
+        "label": {
+          "en": "Electricity prices"
+        }
+      },
+      {
+        "id": "winter",
+        "label": {
+          "en": "Milder winters"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "We have not tested this one yet. The lead is real and large. What caused it is open."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. We test it next."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 56,
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "src": "hp"
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 55,
+        "why": "Not tested yet. We need each province's rebate start dates next to the survey, which runs every two years. Other things may matter as much, like how homes were heated before.",
+        "src": "hp"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.6404828462515884,
+        "when": "2027",
+        "what": "Next results of the household survey behind these numbers (it runs every two years).",
+        "sure": "expected, date not announced",
+        "src": "hp"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Dec 6: question opens",
+        "a": "start",
+        "y": 34
+      }
+    ],
+    "yLabel": "How sure we are rebates explain the lead",
+    "axisNote": "Flat line: not tested yet.",
+    "strip": {
+      "title": "What the data looks like: homes in Prince Edward Island where a heat pump is the main heating",
+      "kind": "bars",
+      "unit": "%",
+      "data": {
+        "2013": 8,
+        "2015": 11,
+        "2017": 9,
+        "2019": 21,
+        "2021": 27,
+        "2023": 36
+      },
+      "faint": [
+        2013,
+        2015,
+        2017
+      ],
+      "note": "Faint bars: Statistics Canada says use with caution. From 2023 the survey also counts mini-split heat pumps separately (another 5% in PEI, not added here). Source: Statistics Canada, table 38-10-0286-01."
+    },
+    "diagram": "hp",
+    "follow": {
+      "t": "New heat pump numbers by province",
+      "b": "Example: the next survey lands. We line up each province's rebate dates with the jump."
+    },
+    "crowdNow": 55,
+    "exampleVotes": {
+      "rebates": 37,
+      "oil": 25,
+      "power": 16,
+      "winter": 11,
+      "other": 11
+    }
+  }
+}

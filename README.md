@@ -1,29 +1,76 @@
-# Verdict — "Did it work?"
+# Verdict
 
-Causal fact-checking site: claims people make ("X caused Y") become questions, each tracked like an election-night race. An estimate starts at 50%, moves as evidence lands, and gets called at 90% (yes) or 10% (no). Questions belong to stories, stories to themes, and shared causes link them across themes.
+Claims about cause and effect, tested in the open. Someone says "X caused Y". We turn it into a question, start at 50% ("we don't know"), move the estimate as evidence lands, and call it at 90% (yes) or 10% (no). Questions sit in stories, stories in themes, and shared causes link them across themes.
 
-## What is in this repo
+Bilingual (French and English), works on phones and desktops, readers can vote before they see what we found.
 
-`prototype/` is the Dec 6, 2026 prototype, reassembled from the Claude Project "Verdict" so it runs again. It is the visual reference for the rebuild.
+## Layout
 
-- Open `prototype/index.html` in a browser, or serve the folder: `cd prototype && python3 -m http.server 8000`.
-- 68 pages: home, themes index, 7 themes, 9 stories, 12 questions, 26 causes, "Who said it" index + 8 claimants, search, map, corrections.
-- `prototype/assets/` holds the built bundles the pages load. `prototype/src/` holds the site-side sources that were in the project. `graph.json` is the content graph (themes, stories, questions, causes, claimants, claims).
-- `prototype/screenshots/` shows how key pages render (1440 px wide).
+| Folder | What it is |
+| --- | --- |
+| `web/` | The site: Astro 7, Svelte 5 islands, TypeScript, deployed to Cloudflare Workers |
+| `prototype/` | The Dec 6, 2026 prototype, reassembled from the Claude Project. The visual reference while porting. |
 
-## Gaps in the recovered source
+## Run it
 
-The project held the built output, not the full source tree. Missing, but folded into the built bundles:
+```sh
+cd web
+corepack enable && pnpm install
+cp .dev.vars.example .dev.vars        # local secret for vote hashing (before building: the build copies it)
+pnpm db:migrate:local                 # creates the local votes table
+pnpm dev                              # http://localhost:4321
+```
+
+Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Playwright + axe, desktop and phone; needs a build and `pnpm preview`).
+
+## How it is built
+
+- **Pages are static.** Every page is prerendered for `/fr/...` and `/en/...`. Only votes and the language redirect at `/` run on a Worker.
+- **Content is typed data** in `web/src/content/` (themes, stories, questions, causes, claimants, claims, sources, corrections). Schemas in `web/src/content.config.ts` fail the build when, for example, a claim has no source link or date, or a ballot names an option that does not exist.
+- **Two languages.** Every text field is `{ en, fr? }`. A page shows French when it exists and otherwise English marked `lang="en"`, so screen readers switch voice. Interface strings are in `web/src/i18n/ui.ts`; URLs per language in `web/src/i18n/routes.ts` (`/en/who-said-it/` ↔ `/fr/qui-l-a-dit/`).
+- **Design tokens** in `web/src/styles/tokens.css`, taken from the prototype. Greys and greens were darkened slightly to pass WCAG AA contrast.
+- **Accessibility:** skip link, labelled landmarks, `aria-current` in nav and breadcrumbs, a keyboard-operable mobile menu (Escape closes it), the ballot as a fieldset with a live status region, focus moved to results after voting, every chart value also in text. Tests run axe on each page type in both languages.
+
+## Votes
+
+- Readers vote once per question per browser. The browser gets a random id in an httpOnly cookie; the database stores only an HMAC of it (`VOTE_SECRET`), never the cookie, an IP or an account.
+- One table in Cloudflare D1 (`web/migrations/0001_votes.sql`). A second vote from the same browser is ignored.
+- The split is hidden until a question has 20 votes (`VOTE_MIN_TO_SHOW`), in the page and in the API response.
+- A Cloudflare rate limit allows 12 vote requests per minute per IP, so a script can't mint a new cookie per vote.
+- Limits, plainly: someone can vote again from another browser or a private window. That's fine for "guess first", which is labelled as not a poll. Stronger options if needed: Cloudflare Turnstile on the vote, or sign-in.
+
+## Deploy (Cloudflare)
+
+```sh
+cd web
+npx wrangler d1 create verdict        # put the id in wrangler.jsonc
+npx wrangler secret put VOTE_SECRET   # any long random string
+pnpm db:migrate:remote
+pnpm build && npx wrangler deploy
+```
+
+## Port status
+
+Done: page shell, themes, stories, questions (header, quote, ballot, estimate, log, what's next, connected, sources), causes, who said it, corrections, votes.
+
+Next:
+1. Port the hand-drawn renderer (`prototype/assets/doodle.js`) and the tracker chart, causal diagram and story art (`tracker.js`, `site.js`).
+2. Search (English and French keywords) and the map of everything.
+3. The three long-form checks (PWHL, music awards, streaming law) as MDX.
+4. French translations of content. Short labels are done; blurbs, questions' text and verdicts are English for now.
+5. Move the analysis code for each check into `research/` once found.
+
+## Prototype gaps
+
+The project held built output, not the full source tree. Missing sources and where their code lives now:
 
 | Missing source | Where its code lives now |
 | --- | --- |
-| `tracker/src/app.js`, `ins.js` (question pages, chart, diagram) | `assets/tracker.js` |
-| `tracker/src/data.js`, `data2.js`, `src/env.js` (question data) | `assets/data.js` |
-| `tracker/src/doodle.js` (hand-drawn SVG renderer) | `assets/doodle.js` |
-| `tracker/src/style.css` | top half of `assets/site.css` |
-| `src/site-charts.js` | middle of `assets/site.js` |
-| `checks/*/` (standalone check pages, analysis code, data) | `assets/chk-*.js|css`, `notes/*.md` |
+| `tracker/src/app.js`, `ins.js` (question pages, chart, diagram) | `prototype/assets/tracker.js` |
+| `tracker/src/data.js`, `data2.js`, `src/env.js` (question data) | `prototype/assets/data.js`, now imported into `web/src/content/` |
+| `tracker/src/doodle.js` (hand-drawn SVG renderer) | `prototype/assets/doodle.js` |
+| `tracker/src/style.css` | top half of `prototype/assets/site.css` |
+| `src/site-charts.js` | middle of `prototype/assets/site.js` |
+| `checks/*/` (standalone checks, analysis code, data) | `prototype/assets/chk-*`, `prototype/notes/*.md` |
 
-So `build.py` cannot be rerun as is. The rebuild should treat the bundles as the source to port.
-
-Note: the project has two docs named `site.css`. Reading by name returns the small source file; the full built stylesheet was restored from the project index and checked by rendering.
+`web/scripts/import-prototype.mjs` converted the prototype data into `web/src/content/` and `web/src/data/legacy/` (chart datasets for the port). Rerunning it overwrites those files.

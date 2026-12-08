@@ -1,0 +1,60 @@
+---
+import Hero from "../components/Hero.astro";
+import QuestionList from "../components/QuestionList.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { pick, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const s = g.story(id);
+const name = pick(s.data.name, lang);
+const blurb = pick(s.data.blurb, lang);
+const themes = g.themesOfStory(s);
+const qs = g.questionsOfStory(s);
+const causes = g.causesOfStory(s);
+const [t0] = themes;
+---
+<Base
+  lang={lang}
+  title={name.text}
+  description={blurb.text}
+  alt={href(other(lang), "stories", id)}
+  section="themes"
+  crumbs={[
+    { label: t("crumbs.home"), href: href(lang, "home") },
+    ...(t0 ? [{ label: tx(t0.data.name, lang), href: href(lang, "themes", t0.id) }] : []),
+    { label: name.text, lang: name.lang },
+  ]}
+>
+  <Hero kick={`${t("kick.story")} · ${s.data.place}`} title={name.text} titleLang={name.lang} lede={blurb.text} ledeLang={blurb.lang} pageLang={lang}>
+    <h2 class="sm-h">{t("story.partOf")}</h2>
+    <ul class="chips plain">
+      {themes.map((th) => <li><a class="chip theme" href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a></li>)}
+    </ul>
+    {
+      causes.length > 0 && (
+        <>
+          <h2 class="sm-h">{t("story.causes")}</h2>
+          <ul class="chips plain">
+            {causes.map((c) => <li><a class="chip cause" href={href(lang, "causes", c.id)}>{tx(c.data.name, lang)}</a></li>)}
+          </ul>
+        </>
+      )
+    }
+  </Hero>
+  <section class="wrap" aria-labelledby="sq-h">
+    <div class="sec-h"><h2 id="sq-h">{qs.length === 1 ? t("story.question") : t("story.questions")}</h2><p>{t("estimate.explain")}</p></div>
+    <QuestionList lang={lang} g={g} qs={qs} />
+  </section>
+</Base>
+<style>
+  .plain { list-style: none; margin: 0; padding: 0; }
+</style>

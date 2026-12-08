@@ -1,0 +1,201 @@
+---
+import { href, type Lang, other, type RouteKey } from "../i18n/routes";
+import { SITE, useT } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  alt: string;
+  current?: RouteKey | undefined;
+}
+const { lang, alt, current } = Astro.props;
+const { t } = useT(lang);
+const links: { key: RouteKey; label: string }[] = [
+  { key: "themes", label: t("nav.themes") },
+  { key: "who", label: t("nav.who") },
+  { key: "corrections", label: t("nav.corrections") },
+];
+const otherLang = other(lang);
+---
+<header class="site-header">
+  <div class="bar wrap">
+    <a class="brand" href={href(lang, "home")}><i aria-hidden="true"></i>{SITE.name}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+      <span class="bars" aria-hidden="true"></span>{t("nav.menu")}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label={t("nav.label")} data-menu>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={href(lang, l.key)} aria-current={current === l.key ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="lang" href={alt} hreflang={otherLang} lang={otherLang} aria-label={t("lang.switchLabel")}>
+        {t("lang.switch")}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu: a disclosure button. Without JS the nav simply stays open.
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const nav = document.querySelector<HTMLElement>("[data-menu]");
+  if (btn && nav) {
+    document.documentElement.classList.add("js");
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      nav.toggleAttribute("data-open", open);
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 2px solid var(--navy);
+    background: var(--paper);
+    position: relative;
+    z-index: 20;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem 2rem;
+    min-height: 4rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--font-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  .brand i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    flex: 1;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.94rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav a[aria-current="page"],
+  .site-nav a:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .site-nav .lang {
+    margin-left: auto;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1.6px solid var(--ink);
+    border-radius: var(--wobble-sm);
+    padding: 0.3rem 0.8rem;
+  }
+  .menu-btn {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: auto;
+      font: 600 0.95rem var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      border: 1.6px solid var(--ink);
+      border-radius: var(--wobble-sm);
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .bars,
+    .bars::before,
+    .bars::after {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: currentColor;
+      position: relative;
+    }
+    .bars::before,
+    .bars::after {
+      content: "";
+      position: absolute;
+    }
+    .bars::before {
+      top: -5px;
+    }
+    .bars::after {
+      top: 5px;
+    }
+    .site-nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 0.75rem;
+    }
+    :global(.js) .site-nav:not([data-open]) {
+      display: none;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .site-nav li a {
+      display: block;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav .lang {
+      margin: 0.85rem 0 0;
+      align-self: flex-start;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+// Our estimate on a 0–100 track, with the 10% and 90% call lines. Text first, picture second.
+import type { Lang } from "../i18n/routes";
+import { pct } from "../i18n/text";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  value: number;
+  tone: "open" | "yes" | "no" | "fact";
+}
+const { lang, value, tone } = Astro.props;
+const { t } = useT(lang);
+---
+<div class="meter">
+  <p class="read"><span class={`num big tone-${tone}`}>{pct(value, lang)}</span> <span class="kick">{t("estimate.ours")}</span></p>
+  <div class="track" role="img" aria-label={t("estimate.meter", { pct: pct(value, lang) })}>
+    <span class="zone no"></span><span class="zone yes"></span>
+    <span class="mark m10"></span><span class="mark m50"></span><span class="mark m90"></span>
+    <span class={`dot tone-${tone}`} style={`--v:${value}%`}></span>
+  </div>
+  <div class="scale" aria-hidden="true"><span>0</span><span>10</span><span>50</span><span>90</span><span>100</span></div>
+  <p class="small">{t("estimate.explain")}</p>
+</div>
+<style>
+  .meter {
+    max-width: 30rem;
+  }
+  .read {
+    margin: 0 0 0.6rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .big {
+    font-size: clamp(2.6rem, 2rem + 2.5vw, 3.6rem);
+  }
+  .track {
+    position: relative;
+    height: 14px;
+    border: 1.8px solid var(--ink);
+    border-radius: 3px 7px 4px 6px;
+    background: var(--soft);
+  }
+  .zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10%;
+  }
+  .zone.no {
+    left: 0;
+    background: repeating-linear-gradient(45deg, rgb(210 47 37 / 0.25) 0 1.5px, transparent 1.5px 6px);
+  }
+  .zone.yes {
+    right: 0;
+    background: repeating-linear-gradient(45deg, rgb(15 138 68 / 0.28) 0 1.5px, transparent 1.5px 6px);
+  }
+  .mark {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    width: 1.5px;
+    background: var(--muted-2);
+  }
+  .m10 {
+    left: 10%;
+  }
+  .m50 {
+    left: 50%;
+    background: var(--line);
+  }
+  .m90 {
+    left: 90%;
+  }
+  .dot {
+    position: absolute;
+    top: 50%;
+    left: var(--v);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: currentColor;
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1.5px currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .scale {
+    position: relative;
+    height: 1.2rem;
+    font: 500 0.75rem var(--font-label);
+    color: var(--muted-2);
+  }
+  .scale span {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 0.2rem;
+  }
+  .scale span:nth-child(1) { left: 0; transform: none; }
+  .scale span:nth-child(2) { left: 10%; }
+  .scale span:nth-child(3) { left: 50%; }
+  .scale span:nth-child(4) { left: 90%; }
+  .scale span:nth-child(5) { left: auto; right: 0; transform: none; }
+  .small {
+    margin: 0.5rem 0 0;
+  }
+</style>

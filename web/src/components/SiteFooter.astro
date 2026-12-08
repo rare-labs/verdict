@@ -1,0 +1,42 @@
+---
+import { href, type Lang } from "../i18n/routes";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p class="motto">{t("footer.motto")}</p>
+    <p class="small">
+      <a href={href(lang, "corrections")}>{t("corrections.title")}</a> · {t("footer.note")}
+    </p>
+  </div>
+</footer>
+<style>
+  .site-footer {
+    margin-top: 4.5rem;
+    border-top: 2px solid var(--navy);
+  }
+  .inner {
+    display: flex;
+    gap: 0.5rem 2.5rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    padding-top: 1.6rem;
+    padding-bottom: 3rem;
+  }
+  .motto {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-2);
+    color: var(--navy);
+    margin: 0;
+  }
+  .small {
+    margin: 0;
+  }
+</style>

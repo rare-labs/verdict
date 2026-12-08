@@ -1,0 +1,316 @@
+---
+import BallotBlock from "../components/BallotBlock.astro";
+import EstimateMeter from "../components/EstimateMeter.astro";
+import QuestionList from "../components/QuestionList.astro";
+import T from "../components/T.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { pick, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { estimateTone, loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const q = g.question(id);
+const d = q.data;
+const story = g.storyOf(q);
+const themes = g.themesOfStory(story);
+const [t0] = themes;
+const title = pick(d.title, lang);
+const claims = g.claimsOfQuestion(q);
+const related = g.related(q);
+const tone = estimateTone(q);
+
+// The tracker log is English-only for now; mark it so screen readers read it in English.
+const logLang = lang === "en" ? undefined : "en";
+const events = (d.tracker?.events ?? []).map((e, i, all) => ({
+  ...e,
+  delta: i === 0 ? null : e.est - (all[i - 1]?.est ?? e.est),
+}));
+const srcIds = new Set<string>();
+const addSrc = (s: unknown) => {
+  for (const x of Array.isArray(s) ? s : [s]) if (typeof x === "string") srcIds.add(x);
+};
+addSrc(d.whyAsk?.source?.id);
+addSrc(d.quote?.sourceId?.id);
+for (const e of d.tracker?.events ?? []) addSrc(e.src);
+for (const f of d.tracker?.future ?? []) addSrc((f as { src?: unknown }).src);
+const sources = [...srcIds].map((s) => g.source(s)).filter((s) => s !== undefined);
+const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace("-", "−"));
+---
+<Base
+  lang={lang}
+  title={title.text}
+  alt={href(other(lang), "questions", id)}
+  section="themes"
+  crumbs={[
+    { label: t("crumbs.home"), href: href(lang, "home") },
+    ...(t0 ? [{ label: tx(t0.data.name, lang), href: href(lang, "themes", t0.id) }] : []),
+    { label: tx(story.data.name, lang), href: href(lang, "stories", story.id) },
+    { label: t("kick.question") },
+  ]}
+>
+  <div class="wrap">
+    <div class="ctx">
+      <span class="kick">{t("kick.story")}</span>
+      <a class="chip" href={href(lang, "stories", story.id)}>{tx(story.data.name, lang)}</a>
+      <span class="kick">{t("kick.themes")}</span>
+      {themes.map((th) => <a class="chip theme" href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a>)}
+      <span class="kick">{t("kick.place")}</span>
+      <span class="chip plain">{d.place}</span>
+      {
+        claims.map((c) => (
+          <>
+            <span class="kick">{t("kick.claimBy")}</span>
+            <a class="chip who" href={href(lang, "who", c.data.claimant.id)}>{g.claimantOf(c).data.name}</a>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="head wrap">
+    <div>
+      <p class={`kick status tone-${tone}`}><T t={d.statusText} lang={lang} /></p>
+      <h1 lang={title.lang !== lang ? title.lang : undefined}>{title.text}</h1>
+    </div>
+    {
+      d.quote ? (
+        <figure class="said">
+          <figcaption class="kick">{t("q.said")}</figcaption>
+          {d.quote.fr && <blockquote lang="fr" class="fr"><p>{d.quote.fr}</p></blockquote>}
+          <blockquote lang={d.quote.fr ? "en" : undefined} class="en"><p>{d.quote.en}</p></blockquote>
+          <p class="src">{d.quote.source}</p>
+        </figure>
+      ) : d.whyAsk ? (
+        <div class="said">
+          <p class="kick">{t("q.whyAsk")}</p>
+          <T as="p" class="why" t={d.whyAsk.text} lang={lang} />
+        </div>
+      ) : null
+    }
+  </section>
+
+  {
+    d.ballot && (
+      <section class="wrap" aria-label={t("ballot.legend")}>
+        <BallotBlock lang={lang} q={q} />
+      </section>
+    )
+  }
+
+  {
+    d.estimate === undefined ? (
+      <section class="wrap" aria-labelledby="find-h">
+        <div class="sec-h"><h2 id="find-h">{t("who.verdict")}</h2></div>
+        {claims.map((c) => <T as="p" class="finding" t={c.data.verdict} lang={lang} />)}
+      </section>
+    ) : (
+  <section class="wrap found" aria-labelledby="log-h">
+    <EstimateMeter lang={lang} value={d.estimate} tone={tone} />
+    <div>
+      <h2 id="log-h">{t("q.log")}</h2>
+      <p class="small">{t("q.chartSoon")}</p>
+      <ol class="log" lang={logLang}>
+        {
+          events.map((e) => (
+            <li>
+              <span class="when">{e.when}</span>
+              <span class="move num tone-open">{e.delta === null ? `${e.est}` : signed(e.delta)}</span>
+              <span class="why">{e.why}</span>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        d.tracker?.future && d.tracker.future.length > 0 && (
+          <>
+            <h3 class="next-h">{t("q.next")}</h3>
+            <ul class="log next" lang={logLang}>
+              {d.tracker.future.map((f) => (
+                <li>
+                  <span class="when">{f.when}</span>
+                  <span class="why">
+                    {f.what}
+                    {f.sure && <span class="tag"> · {f.sure}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </div>
+  </section>
+    )
+  }
+
+  <section class="wrap" aria-labelledby="rel-h">
+    <div class="sec-h"><h2 id="rel-h">{t("q.connected")}</h2><p>{t("q.connectedNote")}</p></div>
+    <ul class="chips plain">
+      {g.causesOf(q).map((c) => <li><a class="chip cause" href={href(lang, "causes", c.id)}>{tx(c.data.name, lang)}</a></li>)}
+    </ul>
+    {
+      related.length > 0 && (
+        <QuestionList
+          lang={lang}
+          g={g}
+          qs={related.map((r) => r.q)}
+          notes={Object.fromEntries(
+            related.map((r) => [r.q.id, t("q.shares", { list: r.shared.map((c) => tx(c.data.name, lang).toLowerCase()).join(", ") })]),
+          )}
+        />
+      )
+    }
+  </section>
+
+  {
+    sources.length > 0 && (
+      <section class="wrap" aria-labelledby="src-h">
+        <h2 id="src-h" class="kick">{t("q.sources")}</h2>
+        <ul class="srcs">
+          {sources.map((s) => (
+            <li>{s.data.url ? <a href={s.data.url} rel="noopener">{s.data.title}</a> : s.data.title}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+<style>
+  .ctx {
+    padding-top: 0.9rem;
+  }
+  .head {
+    display: grid;
+    gap: var(--gap);
+    padding-top: 1.25rem;
+  }
+  @media (min-width: 60rem) {
+    .head {
+      grid-template-columns: 1.25fr 0.9fr;
+      align-items: end;
+    }
+  }
+  .status {
+    font-weight: 600;
+    border-bottom: 2px solid currentColor;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+  .head h1 {
+    font-size: var(--step-4);
+    margin-top: 0.6rem;
+  }
+  .said {
+    margin: 0;
+    border-left: 4px solid var(--blue);
+    padding: 0.25rem 0 0.25rem 1.1rem;
+  }
+  .said blockquote {
+    margin: 0.4rem 0 0;
+  }
+  .said blockquote p {
+    margin: 0;
+  }
+  .said .fr {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  .said .en p,
+  .why {
+    font-size: var(--step-1);
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 0.4rem 0 0;
+  }
+  .src {
+    font-size: 0.84rem;
+    color: var(--muted-2);
+    margin: 0.5rem 0 0;
+  }
+  .found {
+    display: grid;
+    gap: var(--section-gap) var(--gap);
+  }
+  @media (min-width: 60rem) {
+    .found {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+  .found h2 {
+    font-size: var(--step-2);
+  }
+  .log {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+  .log li {
+    display: grid;
+    grid-template-columns: 5.5rem 3rem 1fr;
+    gap: 0.75rem;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.94rem;
+  }
+  .next li {
+    grid-template-columns: 5.5rem 1fr;
+  }
+  .when {
+    font: 500 0.84rem var(--font-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .move {
+    font-size: 1.1rem;
+  }
+  .tag {
+    font: 500 0.75rem var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-2);
+  }
+  .next-h {
+    font-size: var(--step-1);
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 30rem) {
+    .log li {
+      grid-template-columns: 1fr auto;
+    }
+    .log .why {
+      grid-column: 1 / -1;
+    }
+  }
+  .finding {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: var(--navy);
+    max-width: 44rem;
+    margin: 0;
+  }
+  .plain {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .srcs {
+    font-size: 0.84rem;
+    color: var(--muted-2);
+    padding-left: 1.1rem;
+    line-height: 1.7;
+  }
+  .srcs a {
+    color: var(--muted);
+  }
+</style>

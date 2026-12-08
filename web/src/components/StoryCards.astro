@@ -1,0 +1,83 @@
+---
+import { href, type Lang } from "../i18n/routes";
+import { pct, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import { estimateTone, type Graph, type Story } from "../lib/graph";
+import T from "./T.astro";
+
+interface Props {
+  lang: Lang;
+  g: Graph;
+  stories: Story[];
+  /** The theme we are on, left out of "Also in". */
+  from?: string;
+}
+const { lang, g, stories, from } = Astro.props;
+const { t } = useT(lang);
+---
+<ul class="scards">
+  {
+    stories.map((s) => {
+      const also = g.themesOfStory(s).filter((x) => x.id !== from);
+      return (
+        <li class="scard">
+          <p class="kick">{s.data.place}</p>
+          <h3><a href={href(lang, "stories", s.id)}><T t={s.data.name} lang={lang} /></a></h3>
+          <T as="p" class="blurb" t={s.data.blurb} lang={lang} />
+          <ul class="qs">
+            {g.questionsOfStory(s).map((q) => (
+              <li>
+                <span class={`num tone-${estimateTone(q)}`}>{q.data.estimate === undefined ? "✓" : pct(q.data.estimate, lang)}</span>{" "}
+                <T t={q.data.short} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          {also.length > 0 && <p class="also">{t("theme.alsoIn")} {also.map((x) => tx(x.data.name, lang)).join(", ")}</p>}
+        </li>
+      );
+    })
+  }
+</ul>
+<style>
+  .scards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+  .scard {
+    border-top: 1.5px solid var(--line);
+    padding-top: 0.9rem;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+  .blurb {
+    margin: 0.3rem 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  .qs {
+    list-style: none;
+    margin: 0.4rem 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  .qs .num {
+    font-size: 1.05rem;
+    display: inline-block;
+    min-width: 3rem;
+  }
+  .also {
+    font-size: 0.8rem;
+    color: var(--blue);
+    margin: 0.3rem 0 0;
+  }
+</style>
