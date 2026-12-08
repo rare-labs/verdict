@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "verdict",
       // From `npx wrangler d1 create verdict`. Local dev ignores it.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "5005f6d6-03ae-47d9-87f8-4d1755f594be",
       "migrations_dir": "migrations"
     }
   ],
@@ -32,7 +32,7 @@
           "binding": "DB",
           "database_name": "verdict-dev",
           // From `npx wrangler d1 create verdict-dev`.
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "03c57824-2b1f-4bb7-8330-0eb378f9a830",
           "migrations_dir": "migrations"
         }
       ],
