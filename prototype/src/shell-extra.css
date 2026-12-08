@@ -1,0 +1,13 @@
+/* extra frame rules for pages that keep a merged check's own look */
+.chkw{max-width:1160px;margin:0 auto;padding:0 56px 30px}
+.chkw .qctx{max-width:none;padding-left:0;padding-right:0;margin:18px 0 6px}
+.chkw .qrel{max-width:none;padding-left:0;padding-right:0;margin-top:50px}
+.chkw .qrel .sec-h{display:flex;align-items:baseline;gap:30px;border-top:2px solid var(--navy);padding-top:14px;margin-bottom:20px;flex-wrap:wrap}
+.chkw .qrel .sec-h h2{font-size:32px}.chkw .qrel .sec-h p{margin:0;color:var(--muted);font-size:15.5px;max-width:640px}
+.chkw .qrel #related{margin-top:16px}
+.chip.who{border-color:#B3392F;color:#7B1F18;background:#FFF3F1}
+.chip.theme{border-color:var(--blue);color:var(--blue);background:#EEF2FC}
+.crumbs.narrow{max-width:1160px}
+.chk-foot{margin-top:40px;font-size:13.5px;color:var(--muted2);border-top:1px solid var(--line);padding-top:14px}
+.chkw .qctx .kick{font-size:12.5px;margin-left:10px}.chkw .qctx .kick:first-child{margin-left:0}
+.sfoot{margin-top:40px}

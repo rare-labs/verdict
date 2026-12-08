@@ -1,0 +1,72 @@
+.chk-pwhl-girls{--navy:#0F1B3D;--ink:#1B2333;--body:#141A2E;--muted:#5D6680;--muted2:#7A8299;--blue:#1F4FD8;--green:#12A150;--warm:#E0362C;--amber:#E07B00;--line:#E4E7EE;--soft:#F5F7FB;--gold:#C07A10}
+.chk-pwhl-girls *{box-sizing:border-box}
+.chk-pwhl-girls{margin:0;background:#fff;color:var(--body);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.chk-pwhl-girls h1,.chk-pwhl-girls h2,.chk-pwhl-girls h3{font-family:Fraunces,Georgia,serif;color:var(--navy);margin:0;font-weight:700;letter-spacing:-.015em}
+.chk-pwhl-girls a{color:var(--blue)}
+.chk-pwhl-girls svg.dd{display:block;width:100%;height:auto;overflow:visible}
+.chk-pwhl-girls .kick{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted2);font-weight:500}
+.chk-pwhl-girls .qctx{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:18px 0 6px}
+.chk-pwhl-girls .chip{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--navy);text-decoration:none;border:1px solid var(--line)}
+.chk-pwhl-girls .chip.theme{background:#EEF3FF;border-color:#D5E0FF}
+.chk-pwhl-girls .chip.story{background:#FFF6E8;border-color:#F3E2C6}
+.chk-pwhl-girls .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;margin-top:10px}
+.chk-pwhl-girls .hero h1{font-size:52px;line-height:1.05;font-weight:800;margin:10px 0 18px}
+.chk-pwhl-girls .claim{border-left:5px solid #FFB547;padding:4px 0 4px 20px;margin:0 0 12px;font-size:19px;line-height:1.45;font-style:italic}
+.chk-pwhl-girls .claim small{display:block;font-style:normal;font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.chk-pwhl-girls .verdict{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:#FFF6EA;border:1px solid #F3E2C6;border-radius:18px;padding:26px 30px;margin:26px 0 8px}
+.chk-pwhl-girls .badge{background:var(--amber);color:#fff;font-weight:900;font-size:30px;letter-spacing:.05em;padding:18px 26px;border-radius:14px;text-align:center;line-height:1.1}
+.chk-pwhl-girls .badge small{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;margin-top:6px;opacity:.95}
+.chk-pwhl-girls .vtext strong{display:block;font-size:24px;line-height:1.3;margin-bottom:6px;font-family:Fraunces,serif;color:var(--navy)}
+.chk-pwhl-girls .vtext p{margin:0;font-size:18.5px}
+.chk-pwhl-girls .meter{margin:6px 0 0;padding:18px 26px 10px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.chk-pwhl-girls .meter .t{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chk-pwhl-girls .meter .n{font-family:Oswald,sans-serif;font-weight:600;font-size:46px;color:var(--navy);line-height:1}
+.chk-pwhl-girls .meter .l{font-size:16.5px;color:var(--muted);max-width:640px}
+.chk-pwhl-girls section{margin-top:44px}
+.chk-pwhl-girls .sec-h{border-top:2px solid var(--navy);padding-top:14px;margin-bottom:18px}
+.chk-pwhl-girls .sec-h h2{font-size:32px}
+.chk-pwhl-girls .sec-h p{margin:6px 0 0;color:var(--muted);font-size:16.5px}
+.chk-pwhl-girls .steps{list-style:none;counter-reset:s;padding:0;margin:0;max-width:820px}
+.chk-pwhl-girls .steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;font-size:20px;line-height:1.5;padding:9px 0}
+.chk-pwhl-girls .steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.chk-pwhl-girls .steps li.q:before{background:var(--warm)}
+.chk-pwhl-girls .steps b{color:var(--blue)}
+.chk-pwhl-girls .steps li.q b{color:var(--warm)}
+.chk-pwhl-girls .num{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.01em}
+.chk-pwhl-girls .chartbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px 12px;margin:20px 0 10px}
+.chk-pwhl-girls .chartbox h3{font-size:24px;margin-bottom:2px}
+.chk-pwhl-girls .chartbox .sub{color:var(--muted);font-size:16px;margin:0 0 6px}
+.chk-pwhl-girls .src{font-size:13.5px;color:var(--muted2);line-height:1.5;margin-top:4px}
+.chk-pwhl-girls .src a{color:#5B6FB8}
+.chk-pwhl-girls .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 6px}
+.chk-pwhl-girls .stat{background:var(--soft);border-radius:14px;padding:18px 20px}
+.chk-pwhl-girls .stat .n{font-family:Oswald,sans-serif;font-weight:600;font-size:44px;line-height:1;color:var(--blue)}
+.chk-pwhl-girls .stat .n.grey{color:#5B6478}
+.chk-pwhl-girls .stat .l{font-size:16px;line-height:1.4;color:#4A5268;margin-top:8px}
+.chk-pwhl-girls .say{max-width:820px;font-size:19.5px}
+.chk-pwhl-girls .say p{margin:0 0 14px}
+.chk-pwhl-girls .note{background:#FFF6E8;border-radius:12px;padding:14px 18px;font-size:17px;max-width:820px;margin:12px 0}
+.chk-pwhl-girls .note b{color:#9A5B00}
+.chk-pwhl-girls .legend{display:flex;flex-wrap:wrap;gap:10px 30px;margin:8px 0 6px;font-size:16px;color:#2C3348}
+.chk-pwhl-girls .legend span{display:flex;align-items:center;gap:10px}
+.chk-pwhl-girls .legend svg{width:56px;height:14px;overflow:visible}
+.chk-pwhl-girls .walk{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:14px}
+.chk-pwhl-girls .walk div{border-radius:12px;padding:13px 16px;font-size:16.5px;line-height:1.5;background:var(--soft)}
+.chk-pwhl-girls .walk b{display:block;font-size:17px;color:var(--navy);margin-bottom:2px}
+.chk-pwhl-girls .walk .t{background:#EEF3FF}
+.chk-pwhl-girls .walk .o{background:#EAF8F0}
+.chk-pwhl-girls .walk .p{background:#FFF0D6}
+.chk-pwhl-girls .walk .w{background:#FFF6E8}
+.chk-pwhl-girls .flags{list-style:none;padding:0;margin:0;max-width:860px}
+.chk-pwhl-girls .flags li{font-size:18px;line-height:1.5;padding:12px 16px;background:#FFF6E8;border-radius:12px;margin-bottom:10px}
+.chk-pwhl-girls .flags li b{color:#9A5B00}
+.chk-pwhl-girls .research{background:#EEF3FF;border-radius:14px;padding:18px 22px;font-size:18px;line-height:1.5;max-width:860px}
+.chk-pwhl-girls .research p{margin:0 0 10px}
+.chk-pwhl-girls .research p:last-child{margin:0}
+.chk-pwhl-girls .share{background:var(--navy);color:#fff;border-radius:18px;padding:26px 32px;font-family:Fraunces,serif;font-size:29px;line-height:1.3;font-weight:700;margin-top:44px}
+.chk-pwhl-girls .share small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:15px;color:#9FB4FF;margin-top:8px}
+.chk-pwhl-girls .how{font-size:15.5px;color:#3B4460;line-height:1.55;max-width:900px}
+.chk-pwhl-girls .how li{margin-bottom:6px}
+.chk-pwhl-girls .srcl{font-size:14.5px;line-height:1.5;color:#3B4460;padding-left:20px;max-width:960px}
+.chk-pwhl-girls .srcl li{margin-bottom:5px}
+.chk-pwhl-girls{max-width:none}

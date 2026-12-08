@@ -1,0 +1,734 @@
+{
+ "themes": [
+  {
+   "id": "environment",
+   "name": "Environment",
+   "fr": "Environnement",
+   "page": "environment.html",
+   "blurb": "Emissions, electric cars, heat pumps, and the climate targets provinces set for themselves."
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "fr": "Argent",
+   "page": "money.html",
+   "blurb": "Taxes, prices and public programs. What they really do to people and shops."
+  },
+  {
+   "id": "housing",
+   "name": "Housing",
+   "fr": "Logement",
+   "page": "housing.html",
+   "blurb": "Where people live, what homes cost, and how they are heated."
+  },
+  {
+   "id": "transport",
+   "name": "Transport",
+   "fr": "Transport",
+   "page": "transport.html",
+   "blurb": "Cars, bikes and streets."
+  },
+  {
+   "id": "family",
+   "name": "Family and work",
+   "fr": "Famille et travail",
+   "page": "family.html",
+   "blurb": "Childcare, jobs and the programs in between."
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "fr": "Sports",
+   "page": "sports.html",
+   "blurb": "Leagues, teams and rules. What they really do to who plays and who watches.",
+   "hub": true
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "fr": "Musique",
+   "page": "music.html",
+   "blurb": "Awards, streams and laws. What really moves an artist's audience, and who gets played and paid.",
+   "hub": true
+  }
+ ],
+ "stories": [
+  {
+   "id": "tax-hike",
+   "name": "Montréal's 2027 tax hike",
+   "fr": "La hausse de taxes 2027 à Montréal",
+   "page": "story-tax-hike.html",
+   "themes": [
+    "money",
+    "housing"
+   ],
+   "place": "Montréal",
+   "blurb": "Four claims about the hike, followed like an election night tracker."
+  },
+  {
+   "id": "daycare",
+   "name": "$5 daycare, replayed",
+   "fr": "Les garderies à 5 $, en reprise",
+   "page": "story-daycare.html",
+   "themes": [
+    "family",
+    "money"
+   ],
+   "place": "Québec",
+   "blurb": "A finished question: how the line would have moved from 1997 to today."
+  },
+  {
+   "id": "bike-lanes",
+   "name": "Bike lanes and shops",
+   "fr": "Pistes cyclables et commerces",
+   "page": "story-bike-lanes.html",
+   "themes": [
+    "transport",
+    "money"
+   ],
+   "place": "Montréal",
+   "blurb": "Do new lanes hurt the shops on the street? Not tested yet."
+  },
+  {
+   "id": "climate-targets",
+   "name": "Provinces vs their climate targets",
+   "fr": "Les provinces face à leurs cibles climatiques",
+   "page": "story-climate-targets.html",
+   "themes": [
+    "environment"
+   ],
+   "place": "Canada",
+   "blurb": "Each province against the goal it set for itself, using the latest national inventory."
+  },
+  {
+   "id": "electric-cars",
+   "name": "Québec's electric car boom",
+   "fr": "Le boom des voitures électriques au Québec",
+   "page": "story-electric-cars.html",
+   "themes": [
+    "environment",
+    "transport",
+    "money"
+   ],
+   "place": "Québec",
+   "blurb": "Electric cars went from under 2% to 31% of new vehicles in Québec. Then the rebates shrank."
+  },
+  {
+   "id": "heat-pumps",
+   "name": "Heat pumps in the Maritimes",
+   "fr": "Les thermopompes dans les Maritimes",
+   "page": "story-heat-pumps.html",
+   "themes": [
+    "environment",
+    "housing"
+   ],
+   "place": "Atlantic Canada",
+   "blurb": "Prince Edward Island heats more homes with heat pumps than any other province."
+  },
+  {
+   "id": "pwhl-girls",
+   "name": "Women's pro hockey and girls' hockey",
+   "fr": "Le hockey pro féminin et le hockey des filles",
+   "page": "story-pwhl-girls.html",
+   "themes": [
+    "sports",
+    "family"
+   ],
+   "place": "Canada",
+   "blurb": "Did the PWHL get more girls into hockey? Girls were already signing up faster before the league began."
+  },
+  {
+   "id": "music-awards",
+   "name": "Do music awards work?",
+   "fr": "Les prix de musique, ça marche?",
+   "page": "story-music-awards.html",
+   "themes": [
+    "music"
+   ],
+   "place": "Canada",
+   "blurb": "Félix and Juno wins against nominees who lost. A short spike is real. A lasting boost is not shown."
+  },
+  {
+   "id": "streaming-law",
+   "name": "Canada's streaming law and Canadian music",
+   "fr": "La loi sur le streaming et la musique canadienne",
+   "page": "story-streaming-law.html",
+   "themes": [
+    "music"
+   ],
+   "place": "Canada",
+   "blurb": "Did the 2023 Online Streaming Act help Canadian artists? Too early to say: no music rule has started."
+  }
+ ],
+ "questions": [
+  {
+   "id": "families",
+   "story": "tax-hike",
+   "place": "Montréal",
+   "fr": "La hausse de taxes poussera-t-elle les familles vers les banlieues?",
+   "kw": "families family leave flee suburbs suburb move moving exodus laval tax hike familles fuir quitter banlieue banlieues déménager exode taxes foncières"
+  },
+  {
+   "id": "shops",
+   "story": "tax-hike",
+   "place": "Montréal",
+   "fr": "La hausse forcera-t-elle des commerces à réduire leurs activités ou à fermer?",
+   "kw": "shops shop stores store close closing business retail commercial tax commerces commerce fermer fermeture magasins boutiques taxe"
+  },
+  {
+   "id": "repairs",
+   "story": "tax-hike",
+   "place": "Montréal",
+   "fr": "Le retard d'entretien des infrastructures explique-t-il la hausse?",
+   "kw": "repairs repair backlog infrastructure pipes roads maintenance budget entretien infrastructures retard tuyaux routes réparations budget"
+  },
+  {
+   "id": "inflation",
+   "story": "tax-hike",
+   "place": "Montréal",
+   "fr": "La hausse vaut-elle trois fois l'inflation?",
+   "kw": "inflation three times prices broken promise trois fois prix promesse"
+  },
+  {
+   "id": "daycare",
+   "story": "daycare",
+   "place": "Québec",
+   "fr": "Les garderies à 5 $ ont-elles fait travailler plus de mères au Québec?",
+   "kw": "daycare childcare moms mothers women jobs work employment cpe garderie garderies mères femmes emploi travail"
+  },
+  {
+   "id": "bikeshops",
+   "story": "bike-lanes",
+   "place": "Montréal",
+   "fr": "Les nouvelles pistes cyclables nuisent-elles aux commerces de la rue?",
+   "kw": "bike lanes bikes cycling bicycle rev saint-denis shops parking street vélo vélos piste pistes cyclables commerces stationnement rue"
+  },
+  {
+   "id": "bctax",
+   "story": "climate-targets",
+   "place": "British Columbia",
+   "fr": "La taxe carbone de la Colombie-Britannique a-t-elle réduit les émissions?",
+   "kw": "carbon tax bc british columbia emissions greenhouse ghg climate taxe carbone colombie-britannique émissions ges climat"
+  },
+  {
+   "id": "evrebate",
+   "story": "electric-cars",
+   "place": "Québec",
+   "fr": "La subvention Roulez vert a-t-elle causé le boom des voitures électriques au Québec?",
+   "kw": "electric car cars ev evs vehicle vehicles rebate subsidy roulez vert izev voiture voitures électrique électriques véhicule subvention rabais"
+  },
+  {
+   "id": "heatpump",
+   "story": "heat-pumps",
+   "place": "Atlantic Canada",
+   "fr": "Les subventions expliquent-elles l'avance des Maritimes en thermopompes?",
+   "kw": "heat pump heat pumps heating maritimes pei nova scotia new brunswick rebate thermopompe thermopompes chauffage maritimes subvention"
+  },
+  {
+   "id": "pwhl-girls",
+   "story": "pwhl-girls",
+   "place": "Canada",
+   "fr": "La LPHF a-t-elle fait jouer plus de filles au hockey?",
+   "kw": "pwhl lphf women hockey league girls registration hockey canada inscriptions filles hockey féminin ligue professionnelle victoire montréal toronto ottawa sports participation"
+  },
+  {
+   "id": "award-streams",
+   "story": "music-awards",
+   "place": "Canada",
+   "fr": "Gagner un prix de musique (Félix, Juno) fait-il augmenter les écoutes d'un artiste?",
+   "kw": "music award awards prize prizes felix félix adisq juno trophy winner winners nominee nominees streams streaming spotify listeners artist artists attention gala musique prix gala écoutes écoute gagnant gagnants nominé nominés artiste artistes"
+  },
+  {
+   "id": "streamact",
+   "story": "streaming-law",
+   "place": "Canada",
+   "fr": "La loi canadienne sur la diffusion continue en ligne a-t-elle aidé les artistes canadiens?",
+   "kw": "streaming law online streaming act bill c-11 c11 crtc canadian content cancon music artists spotify streams share royalties base contribution netflix tax discoverability radio quota french loi diffusion continue en ligne musique artistes canadiens québec adisq spotify redevances quota radio contenu canadien"
+  }
+ ],
+ "causes": [
+  {
+   "id": "house-prices",
+   "name": "House prices",
+   "fr": "Prix des maisons",
+   "blurb": "What homes cost, and how that differs between the city and the suburbs."
+  },
+  {
+   "id": "pandemic",
+   "name": "The pandemic",
+   "fr": "La pandémie",
+   "blurb": "A shock big enough to move almost any number, which is why it gets its own node."
+  },
+  {
+   "id": "remote-work",
+   "name": "Remote work",
+   "fr": "Le télétravail",
+   "blurb": "Fewer trips downtown, more freedom to live farther away."
+  },
+  {
+   "id": "inflation-c",
+   "name": "Inflation",
+   "fr": "L'inflation",
+   "blurb": "Rising prices for everything, including what cities pay."
+  },
+  {
+   "id": "online",
+   "name": "Online shopping",
+   "fr": "Achats en ligne",
+   "blurb": "Sales moving from the street to the screen."
+  },
+  {
+   "id": "rent",
+   "name": "Rent",
+   "fr": "Le loyer",
+   "blurb": "What shops and families pay for space."
+  },
+  {
+   "id": "rebates",
+   "name": "Government rebates",
+   "fr": "Subventions publiques",
+   "blurb": "Money back for buying the cleaner option."
+  },
+  {
+   "id": "fuel-prices",
+   "name": "Fuel prices",
+   "fr": "Prix de l'énergie",
+   "blurb": "What gas, oil and electricity cost."
+  },
+  {
+   "id": "economy",
+   "name": "The economy",
+   "fr": "L'économie",
+   "blurb": "Good years and bad years push many things at once."
+  },
+  {
+   "id": "unpaid-repairs",
+   "name": "Unpaid repairs",
+   "fr": "Retard d'entretien",
+   "blurb": "Roads and pipes the city put off fixing."
+  },
+  {
+   "id": "girls-hockey-boom",
+   "name": "Girls' hockey boom already under way",
+   "fr": "L'engouement des filles pour le hockey, déjà en cours",
+   "blurb": "Girls sign-ups grew 9% in 2022-23, before the league existed."
+  },
+  {
+   "id": "big-hockey-cities",
+   "name": "Big hockey cities",
+   "fr": "Les grandes villes de hockey",
+   "blurb": "The league put teams where many hockey families already live, so team places are not a random pick."
+  },
+  {
+   "id": "olympics",
+   "name": "Olympic hockey",
+   "fr": "Le hockey olympique",
+   "blurb": "Canada's gold in February 2022 and the 2026 Games lift interest in every province."
+  },
+  {
+   "id": "hockey-costs",
+   "name": "Cost of hockey",
+   "fr": "Le coût du hockey",
+   "blurb": "Fees, ice time and gear can keep girls out, in every province."
+  },
+  {
+   "id": "girls-teams-programs",
+   "name": "More girls-only teams and starter programs",
+   "fr": "Plus d'équipes féminines et de programmes d'initiation",
+   "blurb": "Girls teams in Québec went from 114 to 242 in four seasons. Started alongside the league, so hard to separate."
+  },
+  {
+   "id": "rising-fame",
+   "name": "Already rising fame",
+   "fr": "Une notoriété déjà en hausse",
+   "blurb": "Artists who win are usually having a big year. Fame pushes both the vote and later streams."
+  },
+  {
+   "id": "label-push",
+   "name": "Label money and push",
+   "fr": "Le soutien financier de la maison de disques",
+   "blurb": "Big labels pay for nomination campaigns and plan ads and releases around the gala."
+  },
+  {
+   "id": "album-timing",
+   "name": "Album out at the right time",
+   "fr": "Un album sorti au bon moment",
+   "blurb": "A release in the voting year can win. New music after the gala lifts streams by itself."
+  },
+  {
+   "id": "tv-slot",
+   "name": "A slot to perform on TV",
+   "fr": "Une place pour jouer à la télé",
+   "blurb": "Performers get a TV moment whether or not they win, and hot artists get the slots."
+  },
+  {
+   "id": "tv-moment",
+   "name": "Speech, TV clip and headlines",
+   "fr": "Discours, extrait télé et manchettes",
+   "blurb": "The TV and news moment that comes with a win. Tied to the trophy, so we cannot split them."
+  },
+  {
+   "id": "streaming-changes",
+   "name": "Streaming app changes",
+   "fr": "Les changements des applis d'écoute",
+   "blurb": "Playlists, recommendations and features change what people hear, for everyone at once."
+  },
+  {
+   "id": "streaming-growth",
+   "name": "Streaming keeps growing",
+   "fr": "La croissance du streaming",
+   "blurb": "More people play more songs every year, which moves every share and every payout."
+  },
+  {
+   "id": "app-recs",
+   "name": "App recommendations",
+   "fr": "Les recommandations des applis",
+   "blurb": "What an app suggests next. They lean toward old and already popular songs."
+  },
+  {
+   "id": "star-years",
+   "name": "Star release years",
+   "fr": "Les années de gros albums",
+   "blurb": "A few big names (Drake, The Weeknd, Tate McRae) can swing a country's share in one year."
+  },
+  {
+   "id": "american-hits",
+   "name": "American hit songs",
+   "fr": "Les succès américains",
+   "blurb": "US stars top the charts almost everywhere, which squeezes home-country artists."
+  },
+  {
+   "id": "us-pressure",
+   "name": "Pressure from the United States",
+   "fr": "La pression des États-Unis",
+   "blurb": "Trade talks that change what Canada's laws on streaming will be."
+  }
+ ],
+ "involves": [
+  [
+   "families",
+   "house-prices"
+  ],
+  [
+   "families",
+   "pandemic"
+  ],
+  [
+   "families",
+   "remote-work"
+  ],
+  [
+   "families",
+   "economy"
+  ],
+  [
+   "families",
+   "unpaid-repairs"
+  ],
+  [
+   "shops",
+   "online"
+  ],
+  [
+   "shops",
+   "rent"
+  ],
+  [
+   "shops",
+   "pandemic"
+  ],
+  [
+   "shops",
+   "remote-work"
+  ],
+  [
+   "shops",
+   "inflation-c"
+  ],
+  [
+   "repairs",
+   "unpaid-repairs"
+  ],
+  [
+   "repairs",
+   "inflation-c"
+  ],
+  [
+   "inflation",
+   "inflation-c"
+  ],
+  [
+   "daycare",
+   "economy"
+  ],
+  [
+   "bikeshops",
+   "rent"
+  ],
+  [
+   "bikeshops",
+   "online"
+  ],
+  [
+   "bikeshops",
+   "pandemic"
+  ],
+  [
+   "bctax",
+   "fuel-prices"
+  ],
+  [
+   "bctax",
+   "economy"
+  ],
+  [
+   "evrebate",
+   "rebates"
+  ],
+  [
+   "evrebate",
+   "fuel-prices"
+  ],
+  [
+   "heatpump",
+   "rebates"
+  ],
+  [
+   "heatpump",
+   "fuel-prices"
+  ],
+  [
+   "heatpump",
+   "house-prices"
+  ],
+  [
+   "pwhl-girls",
+   "girls-hockey-boom"
+  ],
+  [
+   "pwhl-girls",
+   "big-hockey-cities"
+  ],
+  [
+   "pwhl-girls",
+   "olympics"
+  ],
+  [
+   "pwhl-girls",
+   "hockey-costs"
+  ],
+  [
+   "pwhl-girls",
+   "girls-teams-programs"
+  ],
+  [
+   "pwhl-girls",
+   "pandemic"
+  ],
+  [
+   "award-streams",
+   "rising-fame"
+  ],
+  [
+   "award-streams",
+   "label-push"
+  ],
+  [
+   "award-streams",
+   "album-timing"
+  ],
+  [
+   "award-streams",
+   "tv-slot"
+  ],
+  [
+   "award-streams",
+   "tv-moment"
+  ],
+  [
+   "award-streams",
+   "streaming-changes"
+  ],
+  [
+   "streamact",
+   "streaming-growth"
+  ],
+  [
+   "streamact",
+   "app-recs"
+  ],
+  [
+   "streamact",
+   "star-years"
+  ],
+  [
+   "streamact",
+   "american-hits"
+  ],
+  [
+   "streamact",
+   "us-pressure"
+  ]
+ ],
+ "claimants": [
+  {
+   "id": "bock-cote",
+   "name": "Mathieu Bock-Côté",
+   "kind": "commentator",
+   "role": "Media commentator, Journal de Montréal",
+   "page": "who-bock-cote.html"
+  },
+  {
+   "id": "sergakis",
+   "name": "Peter Sergakis",
+   "kind": "voice",
+   "role": "Property owners' group (Union des payeurs de taxes foncières), as named by Noovo",
+   "page": "who-sergakis.html"
+  },
+  {
+   "id": "martinez-ferrada",
+   "name": "Soraya Martinez Ferrada",
+   "kind": "politician",
+   "role": "Mayor of Montréal",
+   "page": "who-martinez-ferrada.html"
+  },
+  {
+   "id": "alneus",
+   "name": "Ericka Alneus",
+   "kind": "politician",
+   "role": "Leader of Projet Montréal, as named by La Presse+",
+   "page": "who-alneus.html"
+  },
+  {
+   "id": "freeland",
+   "name": "Chrystia Freeland",
+   "kind": "politician",
+   "role": "Federal finance minister when Budget 2021 was tabled",
+   "page": "who-freeland.html"
+  },
+  {
+   "id": "canadian-heritage",
+   "name": "Canadian Heritage",
+   "kind": "politician",
+   "role": "Federal government department (briefing note for the minister)",
+   "page": "who-canadian-heritage.html"
+  },
+  {
+   "id": "darveau",
+   "name": "Emilie Darveau",
+   "kind": "voice",
+   "role": "Bravo Musique, label of Lou-Adriane Cassidy",
+   "page": "who-darveau.html"
+  },
+  {
+   "id": "cbc-news",
+   "name": "CBC News",
+   "kind": "commentator",
+   "role": "News outlet (a headline, no named author)",
+   "page": "who-cbc-news.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c-families",
+   "claimant": "bock-cote",
+   "question": "families",
+   "lang": "fr",
+   "quote": "« Évidemment, les familles fuiront vers les banlieues. »",
+   "en": "\"Obviously, families will flee to the suburbs.\"",
+   "source": "Journal de Montréal",
+   "date": "Nov 25, 2026",
+   "url": "https://www.journaldemontreal.com/2026/11/26/a-partir-dun-certain-seuil-taxer-cest-voler",
+   "verdict": "Unclear, leaning no (our estimate: 27%)",
+   "outcome": "open"
+  },
+  {
+   "id": "c-shops",
+   "claimant": "sergakis",
+   "question": "shops",
+   "lang": "fr",
+   "quote": "« Les commerçants déjà fragilisés pourraient être contraints de réduire leurs activités ou de fermer. »",
+   "en": "\"Shops that are already struggling could be forced to cut back or close.\"",
+   "source": "Noovo",
+   "date": "Nov 24, 2026",
+   "url": "https://www.noovo.info/nouvelles/economie/article/assez-cest-assez-des-citoyens-veulent-voir-montreal-sous-tutelle/",
+   "verdict": "Open, not tested yet (our estimate: 50%)",
+   "outcome": "open"
+  },
+  {
+   "id": "c-repairs",
+   "claimant": "martinez-ferrada",
+   "question": "repairs",
+   "lang": "fr",
+   "quote": "« Les années de retard dans l'entretien de nos infrastructures nous rattrapent. »",
+   "en": "\"Years of delay in maintaining our roads and pipes are catching up with us.\"",
+   "source": "City of Montréal news release",
+   "date": "Nov 24, 2026",
+   "url": "https://presse.refmedia.ca/montreal-budget-responsable-preparer-avenir/",
+   "verdict": "Open (our estimate: 48%)",
+   "outcome": "open"
+  },
+  {
+   "id": "c-inflation",
+   "claimant": "alneus",
+   "question": "inflation",
+   "lang": "fr",
+   "quote": "« Trois fois l'inflation, c'est trois fois une promesse brisée. »",
+   "en": "\"Three times inflation is three times a broken promise.\"",
+   "source": "La Presse+",
+   "date": "Nov 2026",
+   "url": "https://plus.lapresse.ca/screens/5bd6f0ef-4d59-4083-afbb-ba26d5e90c19|_0.html",
+   "verdict": "Checked as a fact: close to true for the first plan (about 2.9 times), about twice after the cut",
+   "outcome": "mixed"
+  },
+  {
+   "id": "c-daycare",
+   "claimant": "freeland",
+   "question": "daycare",
+   "lang": "en",
+   "quote": "\"At the time the Québec Educational Childcare Act was instituted in 1997, women's labour force participation rate in Quebec was four percentage points lower than the rest of Canada. Today it is four points higher.\"",
+   "source": "Federal Budget 2021",
+   "date": "Apr 19, 2021",
+   "url": "https://budget.canada.ca/2021/report-rapport/p2-en.html",
+   "verdict": "Called: yes (our estimate: 91%, a replay of a finished question)",
+   "outcome": "held"
+  },
+  {
+   "id": "c-award-streams",
+   "claimant": "darveau",
+   "question": "award-streams",
+   "lang": "fr",
+   "quote": "« L'impact est significatif. »",
+   "en": "\"The impact is significant.\"",
+   "source": "Journal de Québec",
+   "date": "Nov 20, 2025",
+   "url": "https://www.journaldequebec.com/2025/11/20/impact-significatif--plus-de-25-000-nouveaux-auditeurs-pour-lou-adriane-cassidy-sur-spotify-apres-ses-12-felix-a-ladisq",
+   "verdict": "Unclear, leaning no (our estimate: 25%)",
+   "outcome": "open"
+  },
+  {
+   "id": "c-pwhl-girls",
+   "claimant": "cbc-news",
+   "question": "pwhl-girls",
+   "lang": "en",
+   "quote": "\"Girls hockey in Ontario is at an all-time high, and the PWHL is helping.\"",
+   "source": "CBC News headline",
+   "date": "Jan 29, 2026",
+   "url": "https://www.cbc.ca/news/canada/windsor/girls-hockey-ontario-popularity-pwhl-windsor-essex-women-9.7064148",
+   "verdict": "Unclear, leaning a little yes (our estimate: 55%)",
+   "outcome": "open"
+  },
+  {
+   "id": "c-streamact",
+   "claimant": "canadian-heritage",
+   "question": "streamact",
+   "lang": "en",
+   "quote": "\"The Online Streaming Act helps ensure that Canadian stories and music are supported by and showcased on major streaming platforms operating in Canada.\"",
+   "source": "Canadian Heritage briefing note for the minister",
+   "date": "Dec 1, 2025",
+   "url": "https://www.canada.ca/en/canadian-heritage/corporate/transparency/open-government/standing-committee/appearance-miller-pch-fina-feb2026/hot-items.html",
+   "verdict": "Unclear: too early to tell (our estimate: 5%)",
+   "outcome": "open"
+  }
+ ]
+}
