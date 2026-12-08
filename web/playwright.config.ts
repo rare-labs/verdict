@@ -19,7 +19,7 @@ export default defineConfig({
     },
     {
       // --ignore-lock keeps preview in the foreground even when Astro detects an AI agent.
-      command: "pnpm db:migrate:local && pnpm exec astro preview --port 4321 --ignore-lock",
+      command: "pnpm exec astro preview --port 4321 --ignore-lock",
       url: "http://localhost:4321/fr/",
       reuseExistingServer: true,
       timeout: 120_000,

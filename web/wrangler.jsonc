@@ -25,7 +25,7 @@
     // Votes that fail the Turnstile check get their own line once there are this many.
     "UNVERIFIED_MIN_TO_SHOW": "20"
   },
-  // Secrets, not in this file: VOTE_SECRET and TURNSTILE_SECRET, set on each Worker (README).
+  // No secrets needed. TURNSTILE_SECRET only once a real Turnstile widget replaces the test keys (README).
   // Locally: .dev.vars
   "env": {
     "dev": {

@@ -2,6 +2,7 @@ import { ActionError } from "astro:actions";
 import { getEntry } from "astro:content";
 import { env } from "cloudflare:workers";
 import type { AstroCookies } from "astro";
+import { ensureSchema } from "./schema";
 import { verifyHuman } from "./turnstile";
 
 const COOKIE = "vid";
@@ -29,8 +30,9 @@ export type Tally = Split & {
 };
 
 /**
- * Anonymous voter key: an HMAC of a random id kept in an httpOnly cookie.
- * The database never sees the cookie, an IP address or an account.
+ * Anonymous voter key: a SHA-256 hash of a random id kept in an httpOnly cookie.
+ * The id is random, so the hash can't be traced back to it. The database never sees
+ * the cookie, an IP address or an account.
  */
 async function voterKey(cookies: AstroCookies, create: boolean): Promise<string | null> {
   let vid = cookies.get(COOKIE)?.value;
@@ -45,16 +47,9 @@ async function voterKey(cookies: AstroCookies, create: boolean): Promise<string 
       maxAge: 60 * 60 * 24 * 400,
     });
   }
-  const secret = env.VOTE_SECRET;
-  if (!secret) throw new ActionError({ code: "INTERNAL_SERVER_ERROR", message: "VOTE_SECRET is not set" });
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
+  const sig = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`verdict-vote:${vid}`)),
   );
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(vid)));
   return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -65,6 +60,7 @@ async function ballotOf(questionId: string) {
 }
 
 async function tally(questionId: string, voter: string | null): Promise<Tally> {
+  await ensureSchema();
   const min = Number(env.VOTE_MIN_TO_SHOW ?? 20);
   const minUnverified = Number(env.UNVERIFIED_MIN_TO_SHOW ?? 20);
   const { results } = await env.DB.prepare(
@@ -127,6 +123,7 @@ export async function castVote(
   if (input.option !== NOT_SURE && !ballot.options.some((o) => o.id === input.option))
     throw new ActionError({ code: "BAD_REQUEST", message: "Unknown option" });
   const verified = await verifyHuman(input.token, request);
+  await ensureSchema();
   const voter = await voterKey(cookies, true);
   if (!voter) throw new ActionError({ code: "INTERNAL_SERVER_ERROR" });
   // One vote per browser per question. A second vote is ignored, not overwritten.

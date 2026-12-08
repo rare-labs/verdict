@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { TURNSTILE_SITE_KEY, TURNSTILE_TEST_SECRET, TURNSTILE_TEST_SITE_KEY } from "../site-config";
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -9,10 +10,16 @@ const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
  */
 export async function verifyHuman(token: string | undefined, request: Request): Promise<boolean> {
   if (!token) return false;
-  const secret = env.TURNSTILE_SECRET;
-  if (!secret) throw new Error("TURNSTILE_SECRET is not set");
+  const vars = env as { TURNSTILE_SECRET?: string; TURNSTILE_VERIFY_URL?: string };
+  // With the test site key, the matching test secret is public and needs no setup.
+  const secret =
+    vars.TURNSTILE_SECRET || (TURNSTILE_SITE_KEY === TURNSTILE_TEST_SITE_KEY ? TURNSTILE_TEST_SECRET : "");
+  if (!secret) {
+    console.error("TURNSTILE_SECRET is not set: votes count as unverified until it is.");
+    return false;
+  }
   // Override only for tests that can't reach Cloudflare (see tests/siteverify-stub.mjs).
-  const url = (env as { TURNSTILE_VERIFY_URL?: string }).TURNSTILE_VERIFY_URL || SITEVERIFY;
+  const url = vars.TURNSTILE_VERIFY_URL || SITEVERIFY;
   const body = new FormData();
   body.set("secret", secret);
   body.set("response", token);

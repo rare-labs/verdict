@@ -16,9 +16,7 @@ Bilingual (French and English), works on phones and desktops, readers can vote b
 ```sh
 cd web
 corepack enable && pnpm install
-cp .dev.vars.example .dev.vars        # local secret for vote hashing (before building: the build copies it)
-pnpm db:migrate:local                 # creates the local votes table
-pnpm dev                              # http://localhost:4321
+pnpm dev                              # http://localhost:4321 (the votes table creates itself)
 ```
 
 Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Playwright + axe, desktop and phone; needs a build and `pnpm preview`).
@@ -34,8 +32,8 @@ Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Pla
 ## Votes
 
 - Guess first: readers see how others voted only after they vote. Every ballot has a "Not sure" choice that unlocks the results but stays out of the split.
-- Readers vote once per question per browser. The browser gets a random id in an httpOnly cookie; the database stores only an HMAC of it (`VOTE_SECRET`), never the cookie, an IP or an account.
-- One table in Cloudflare D1 (`web/migrations/0001_votes.sql`). A second vote from the same browser is ignored.
+- Readers vote once per question per browser. The browser gets a random id in an httpOnly cookie; the database stores only a hash of it, never the cookie, an IP or an account.
+- One table in Cloudflare D1 (`web/migrations/`). The Worker applies new migration files itself on first use after a deploy (`web/src/lib/schema.ts`), recorded where `wrangler d1 migrations` looks, so no one runs a migration by hand. A second vote from the same browser is ignored.
 - The split is hidden until a question has 20 votes (`VOTE_MIN_TO_SHOW`), in the page and in the API response.
 - A Cloudflare rate limit allows 12 vote requests per minute per IP, so a script can't mint a new cookie per vote.
 - Cloudflare Turnstile checks each vote's browser in the background. Votes that fail (no token, a rejected token, or Turnstile unreachable) still count, but in a separate "Votes we couldn't verify" line, shown once there are 20 of them (3 on dev). A lopsided split there usually means someone tried to stuff the ballot.
@@ -46,10 +44,10 @@ Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Pla
 | | Worker | Database | Deployed from | Split shown from |
 | --- | --- | --- | --- | --- |
 | Local | `pnpm dev` | local SQLite in `.wrangler/` | your machine | 20 votes |
-| Dev | `verdict-dev` | D1 `verdict-dev` | every pull request (preview URL) and `main` | 3 votes |
+| Dev | `verdict-dev` | D1 `verdict-dev` | `main` | 3 votes |
 | Prod | `verdict` | D1 `verdict` | `main` only | 20 votes |
 
-Both Workers come from `web/wrangler.jsonc`: the top level is prod, `env.dev` is dev. The build picks one with `CLOUDFLARE_ENV` (`pnpm build:dev` locally). Votes cast on a preview never touch the prod database.
+Both Workers come from `web/wrangler.jsonc`: the top level is prod, `env.dev` is dev. The build picks one with `CLOUDFLARE_ENV` (`pnpm build:dev` locally). Votes on the dev site never touch the prod database.
 
 ### One-time setup
 
@@ -57,9 +55,9 @@ Both Workers come from `web/wrangler.jsonc`: the top level is prod, `env.dev` is
 cd web
 npx wrangler d1 create verdict          # paste the id into wrangler.jsonc (top level)
 npx wrangler d1 create verdict-dev      # paste the id into wrangler.jsonc (env.dev)
-pnpm db:migrate:prod
-pnpm db:migrate:dev
 ```
+
+No secrets and no migrations to run: the Worker creates its tables, and uses Cloudflare's Turnstile test secret until a real widget exists.
 
 In Cloudflare, under Workers & Pages, choose Create, then Import a repository, and select `rare-labs/verdict`. Do it twice:
 
@@ -70,13 +68,9 @@ In Cloudflare, under Workers & Pages, choose Create, then Import a repository, a
 | Deploy command | `npx wrangler deploy` | `npx wrangler deploy` |
 | Build variable | none | `CLOUDFLARE_ENV` = `dev` |
 | Production branch | `main` | `main` |
-| Non-production branch builds | off | on, command `npx wrangler versions upload` |
-| Secret `VOTE_SECRET` | a long random string | a different long random string |
-| Secret `TURNSTILE_SECRET` | the widget's secret key | the same secret key |
+| Non-production branch builds | off | off (CI on GitHub tests every pull request) |
 
-Set the secrets under the Worker's Settings, then Variables and Secrets.
-
-Turnstile: in Cloudflare, open Turnstile, add a widget in Managed mode, and list the site's hostnames (the custom domain and both `workers.dev` addresses). Put its site key in `web/src/site-config.ts` and its secret key as `TURNSTILE_SECRET` on both Workers. Until then the code uses Cloudflare's test keys, which only work together: a real secret with the test site key would mark every vote unverified. Previews post their URL on each pull request. New database migrations: add a file to `web/migrations/`, then run `pnpm db:migrate:dev` before merging and `pnpm db:migrate:prod` after.
+Turnstile: in Cloudflare, open Turnstile, add a widget in Managed mode, and list the site's hostnames (the custom domain and both `workers.dev` addresses). Put its site key in `web/src/site-config.ts` and its secret key as `TURNSTILE_SECRET` on both Workers (Settings, then Variables and Secrets). Until then the code uses Cloudflare's test keys, which only work together. New database migrations: add a file to `web/migrations/`; each Worker applies it after its next deploy.
 
 ## Port status
 
