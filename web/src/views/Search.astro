@@ -1,0 +1,175 @@
+---
+import QuestionRow from "../components/QuestionRow.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+import { toks } from "../lib/search";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const both = (x: { en: string; fr?: string | undefined } | undefined) => (x ? `${x.en} ${x.fr ?? ""}` : "");
+// Each question is indexed in both languages: title, keywords, story, themes, causes and who said it.
+const docs = g.questions.map((q) => {
+  const d = q.data;
+  const story = g.storyOf(q);
+  const themes = g.themesOfStory(story);
+  const text = [
+    both(d.title),
+    both(d.short),
+    d.keywords ?? "",
+    both(story.data.name),
+    d.place,
+    ...themes.map((th) => both(th.data.name)),
+    ...g.causesOf(q).map((c) => both(c.data.name)),
+    ...g.claimsOfQuestion(q).map((c) => g.claimantOf(c).data.name),
+  ].join(" ");
+  return {
+    id: q.id,
+    words: [...new Set(toks(text))],
+    place: d.place,
+    themes: themes.map((th) => th.id),
+    status: d.status,
+  };
+});
+const places = [...new Set(g.questions.map((q) => q.data.place))].sort();
+const statuses = ["open", "leaning", "called", "checked"] as const;
+const json = JSON.stringify(docs).replaceAll("<", "\\u003c");
+const words = {
+  all: t("search.all", { n: "{n}" }),
+  count: t("search.count", { n: "{n}" }),
+  one: t("search.one"),
+};
+---
+<Base lang={lang} title={t("search.title")} alt={href(other(lang), "search")} section="search" crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: t("search.title") }]}>
+  <section class="wrap se">
+    <h1>{t("search.title")}</h1>
+    <form role="search" class="se-bar" data-search data-words={JSON.stringify(words)}>
+      <label class="q">
+        <span class="kick">{t("search.label")}</span>
+        <input type="search" name="q" autocomplete="off" placeholder={t("search.placeholder")} />
+      </label>
+      <label>
+        <span class="kick">{t("search.place")}</span>
+        <select name="place">
+          <option value="">{t("search.any")}</option>
+          {places.map((p) => <option>{p}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="kick">{t("search.theme")}</span>
+        <select name="theme">
+          <option value="">{t("search.any")}</option>
+          {g.themes.map((th) => <option value={th.id}>{tx(th.data.name, lang)}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="kick">{t("search.status")}</span>
+        <select name="status">
+          <option value="">{t("search.any")}</option>
+          {statuses.map((s) => <option value={s}>{t(`status.${s}`)}</option>)}
+        </select>
+      </label>
+    </form>
+    <p class="small count" aria-live="polite" data-count>{t("search.all", { n: String(docs.length) })}</p>
+    <ul class="bare results" data-results>
+      {g.questions.map((q) => <QuestionRow lang={lang} q={q} g={g} />)}
+    </ul>
+    <p class="none" hidden data-none>{t("search.none")}</p>
+    <script type="application/json" data-docs set:html={json} />
+  </section>
+</Base>
+
+<style>
+  .se-bar {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 0.8rem 1rem;
+    align-items: end;
+    margin: 1rem 0 0.5rem;
+  }
+  .se-bar label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .se-bar input,
+  .se-bar select {
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 8px 10px 7px 9px;
+    background: var(--paper);
+  }
+  .se-bar input {
+    font-size: var(--step-1);
+  }
+  .bare {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .none {
+    font-size: var(--step-1);
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .se-bar {
+      grid-template-columns: 1fr 1fr;
+    }
+    .se-bar .q {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import { score, toks } from "../lib/search";
+
+  type Doc = { id: string; words: string[]; place: string; themes: string[]; status: string };
+  const form = document.querySelector<HTMLFormElement>("[data-search]");
+  const results = document.querySelector<HTMLElement>("[data-results]");
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  const none = document.querySelector<HTMLElement>("[data-none]");
+  const raw = document.querySelector("[data-docs]")?.textContent;
+  if (form && results && count && none && raw) {
+    const docs = JSON.parse(raw) as Doc[];
+    const words = JSON.parse(form.dataset.words ?? "{}") as { all: string; count: string; one: string };
+    const rows = new Map([...results.querySelectorAll<HTMLElement>("li[data-id]")].map((li) => [li.dataset.id, li]));
+    const field = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
+    const run = () => {
+      const q = toks(field("q"));
+      const place = field("place");
+      const theme = field("theme");
+      const status = field("status");
+      const hits = docs
+        .map((d) => ({ d, sc: q.length ? score(q, d.words) : 1 }))
+        .filter(({ d, sc }) => sc > 0 && (!place || d.place === place) && (!theme || d.themes.includes(theme)) && (!status || d.status === status))
+        .sort((a, b) => b.sc - a.sc);
+      for (const li of rows.values()) li.hidden = true;
+      for (const { d } of hits) {
+        const li = rows.get(d.id);
+        if (li) {
+          li.hidden = false;
+          results.appendChild(li);
+        }
+      }
+      const filtered = q.length || place || theme || status;
+      count.textContent = (filtered ? (hits.length === 1 ? words.one : words.count) : words.all).replace("{n}", String(hits.length));
+      none.hidden = hits.length > 0;
+    };
+    form.addEventListener("input", run);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run();
+    });
+    const initial = new URLSearchParams(location.search).get("q");
+    if (initial) (form.elements.namedItem("q") as HTMLInputElement).value = initial;
+    run();
+  }
+</script>

@@ -19,7 +19,7 @@ const { t } = useT(lang);
 const tone = estimateTone(q);
 const story = g.storyOf(q);
 ---
-<li class="qrow">
+<li class="qrow" data-id={q.id}>
   <span class={`num est tone-${tone}`} aria-hidden={q.data.fact ? "true" : undefined}>
     {q.data.estimate === undefined ? "✓" : pct(q.data.estimate, lang)}
   </span>

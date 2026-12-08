@@ -25,6 +25,8 @@ const PAGES = [
   "/fr/qui-l-a-dit/",
   "/en/who-said-it/bock-cote/",
   "/fr/corrections/",
+  "/fr/carte/",
+  "/en/search/",
 ];
 
 for (const path of PAGES) {
@@ -174,4 +176,27 @@ test("hovering an evidence dot explains the move and marks it in the log", async
   await page.locator("[data-fig='estimate'] .ev").nth(1).hover();
   await expect(page.locator("[data-fig='estimate'] .tip")).toHaveClass(/on/);
   await expect(page.locator(".log li[data-i='1']")).toHaveClass(/act/);
+});
+
+test("search finds questions from French words and filters", async ({ page }) => {
+  await page.goto("/fr/recherche/");
+  const visible = page.locator("[data-results] li:not([hidden])");
+  const all = await visible.count();
+  await page.fill("input[name=q]", "garderie");
+  await expect(visible).toHaveCount(1);
+  await expect(visible.first()).toContainText("garderies");
+  await page.fill("input[name=q]", "");
+  await page.selectOption("select[name=status]", "called");
+  await expect(visible).not.toHaveCount(all);
+  await page.selectOption("select[name=status]", "");
+  await page.fill("input[name=q]", "xyzzy");
+  await expect(page.locator("[data-none]")).toBeVisible();
+});
+
+test("the map links every theme, story and question", async ({ page }) => {
+  await page.goto("/en/map/");
+  for (const kind of ["theme", "story", "q", "cause", "claimant"])
+    await expect(page.locator(`.gm a.gn-${kind}`).first()).toHaveAttribute("href", /^\/en\//);
+  await page.locator(".mp-tog input[data-k='cause']").uncheck();
+  await expect(page.locator(".gm a.gn-cause").first()).toBeHidden();
 });

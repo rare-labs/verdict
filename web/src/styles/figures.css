@@ -244,3 +244,43 @@ svg.dd {
     grid-template-columns: 1fr;
   }
 }
+
+/* The map */
+.mp-tog {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  border: 0;
+  padding: 0;
+  margin: 0.8rem 0;
+}
+.mp-tog legend {
+  float: left;
+  margin-right: 0.8rem;
+}
+.mp-tog label {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-family: var(--font-label);
+}
+@media (max-width: 760px) {
+  .gmap svg.dd {
+    min-width: 960px;
+  }
+}
+.gm .gn {
+  transition: opacity 0.2s;
+}
+.gm .gn:focus-visible {
+  outline: var(--focus);
+}
+.gm.hl .gn:not(.on) {
+  opacity: 0.18;
+}
+.gm.hl path[data-a] {
+  transition: opacity 0.2s;
+}
+.gm.hl path[data-a]:not(.on) {
+  opacity: 0.08;
+}
