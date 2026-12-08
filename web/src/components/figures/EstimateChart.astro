@@ -1,0 +1,129 @@
+---
+/**
+ * The estimate chart, drawn at build time. In the browser it redraws itself with the
+ * draw-in animation when it scrolls into view (not with reduced motion).
+ */
+import { type ChartData, drawEstimate, type Tracker } from "../../draw/estimate";
+import { renderFigure, seedOf } from "../../draw/server";
+import type { Lang } from "../../i18n/routes";
+import { useT } from "../../i18n/ui";
+
+type RawTracker = Omit<Tracker, "call"> & { call?: { x: number; text: { en: string; fr?: string } } };
+interface Props {
+  lang: Lang;
+  id: string;
+  tracker: RawTracker;
+  replay: boolean;
+}
+const { lang, id, tracker, replay } = Astro.props;
+const { t } = useT(lang);
+const { call, ...rest } = tracker;
+const data: ChartData = {
+  tracker: {
+    ...rest,
+    ...(call ? { call: { x: call.x, text: (lang === "fr" && call.text.fr) || call.text.en } } : {}),
+  },
+  replay,
+  labels: {
+    yes: t("chart.yes"),
+    no: t("chart.no"),
+    dontKnow: t("chart.dontKnow"),
+    today: t("chart.today"),
+    ourEstimate: t("chart.ourEstimate"),
+    called: t("chart.calledYes"),
+    monthly: t("chart.monthly"),
+  },
+};
+const seed = seedOf(id);
+const svg = renderFigure(seed, (host) => drawEstimate(host, data, false));
+const first = tracker.events[0];
+const last = tracker.events.at(-1);
+const hasFuture = (tracker.future ?? []).some((f) => typeof f.x === "number");
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+<figure class="fig estimate" data-fig="estimate" data-seed={seed}>
+  <div class="canvas" role="region" tabindex="0" aria-label={t("chart.title")} set:html={svg} />
+  <div class="tip" aria-hidden="true"></div>
+  <figcaption>
+    {
+      first && last && (
+        <span>{t("chart.summary", { from: String(first.est), to: String(last.est), n: String(tracker.events.length) })} </span>
+      )
+    }
+    <span>{t("chart.note")}</span>
+    {hasFuture && <span> {t("chart.hollow")}</span>}
+  </figcaption>
+  <button class="replay" type="button" hidden>▶ {t("chart.replay")}</button>
+  <script type="application/json" class="fig-data" set:html={json} />
+</figure>
+
+<script>
+  import { beginFigure, onSeen, reducedMotion, startBoil } from "../../draw/core";
+  import { type ChartData, drawEstimate } from "../../draw/estimate";
+
+  /** Highlights the log entry for evidence i (-1 for none). */
+  const mark = (i: number) => {
+    for (const li of document.querySelectorAll<HTMLElement>(".log li[data-i]"))
+      li.classList.toggle("act", Number(li.dataset.i) === i);
+  };
+
+  /** Tooltips on the evidence dots. Called again after each redraw. */
+  function wire(fig: HTMLElement, data: ChartData) {
+    const tip = fig.querySelector<HTMLElement>(".tip");
+    if (!tip) return;
+    for (const g of fig.querySelectorAll<SVGGElement>(".ev")) {
+      const i = Number(g.dataset.i);
+      const e = data.tracker.events[i];
+      if (!e) continue;
+      const prev = data.tracker.events[i - 1];
+      const show = () => {
+        const d = prev ? e.est - prev.est : null;
+        const b = document.createElement("b");
+        b.textContent = `${e.when} · ${d === null ? "" : `${d > 0 ? "+" : ""}${d} → `}${e.est}%`;
+        tip.replaceChildren(b, document.createTextNode(e.why));
+        const fr = fig.getBoundingClientRect();
+        const r = g.getBoundingClientRect();
+        let left = r.left - fr.left + r.width / 2 + 14;
+        if (left + 300 > fr.width) left = r.left - fr.left - 314;
+        tip.style.left = `${Math.max(0, left)}px`;
+        tip.style.top = `${Math.max(0, r.top - fr.top - 20)}px`;
+        tip.classList.add("on");
+        mark(i);
+      };
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("click", show);
+      g.addEventListener("mouseleave", () => {
+        tip.classList.remove("on");
+        mark(-1);
+      });
+    }
+  }
+
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-fig='estimate']")) {
+    const raw = fig.querySelector("script.fig-data")?.textContent;
+    const canvas = fig.querySelector(".canvas");
+    const btn = fig.querySelector<HTMLButtonElement>(".replay");
+    if (!raw || !canvas || !btn) continue;
+    const data = JSON.parse(raw) as ChartData;
+    const seed = Number(fig.dataset.seed);
+    // On phones the chart scrolls sideways: open on the latest estimate.
+    canvas.scrollLeft = canvas.scrollWidth;
+    wire(fig, data);
+    fig.addEventListener("dd:landed", (ev) => mark((ev as CustomEvent<number>).detail));
+    if (reducedMotion()) continue;
+    startBoil();
+    const run = async () => {
+      btn.disabled = true;
+      canvas.replaceChildren();
+      beginFigure(seed);
+      const h = drawEstimate(canvas, data, true);
+      wire(fig, data);
+      await h.play();
+      mark(-1);
+      btn.disabled = false;
+    };
+    btn.hidden = false;
+    btn.addEventListener("click", run);
+    onSeen(fig, run);
+  }
+</script>

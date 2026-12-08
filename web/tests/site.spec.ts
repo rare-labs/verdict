@@ -19,6 +19,7 @@ const PAGES = [
   "/en/themes/money/",
   "/fr/dossiers/tax-hike/",
   "/en/questions/evrebate/",
+  "/fr/questions/daycare/",
   "/fr/questions/inflation/",
   "/en/causes/rebates/",
   "/fr/qui-l-a-dit/",
@@ -140,4 +141,37 @@ test("votes without a valid Turnstile token get their own line", async ({
   const box = page.locator(".unverified");
   await expect(box.getByRole("heading", { name: "Votes we couldn't verify" })).toBeVisible();
   await expect(box).toContainText(/\b(20|[2-9]\d) votes failed/);
+});
+
+test("question pages ship the estimate chart and causal diagram as drawings and as text", async ({
+  page,
+}) => {
+  for (const path of ["/en/questions/families/", "/fr/questions/daycare/"]) {
+    await page.goto(path);
+    // Drawn at build time: present before any script runs.
+    await expect(page.locator("[data-fig='estimate'] svg.dd")).toHaveCount(1);
+    await expect(page.locator("[data-fig='estimate'] .ev")).not.toHaveCount(0);
+    await expect(page.locator("[data-fig='diagram'] svg.dd")).toHaveCount(1);
+    // The diagram's steps and arrows are readable as text.
+    await page.locator(".astext summary").click();
+    await expect(page.locator(".astext ol li").first()).toBeVisible();
+  }
+});
+
+test("the diagram builds step by step with captions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/questions/families/");
+  const play = page.locator("[data-fig='diagram'] .play");
+  await play.click();
+  await expect(page.locator("[data-fig='diagram'] .stepn")).toHaveText(/^1\/\d+$/);
+  await expect(page.locator("[data-fig='diagram'] .captext")).not.toBeEmpty();
+});
+
+test("hovering an evidence dot explains the move and marks it in the log", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en/questions/families/");
+  await page.locator("[data-fig='estimate'] .ev").nth(1).hover();
+  await expect(page.locator("[data-fig='estimate'] .tip")).toHaveClass(/on/);
+  await expect(page.locator(".log li[data-i='1']")).toHaveClass(/act/);
 });

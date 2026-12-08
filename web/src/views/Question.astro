@@ -1,6 +1,8 @@
 ---
 import BallotBlock from "../components/BallotBlock.astro";
 import EstimateMeter from "../components/EstimateMeter.astro";
+import CausalDiagram from "../components/figures/CausalDiagram.astro";
+import EstimateChart from "../components/figures/EstimateChart.astro";
 import QuestionList from "../components/QuestionList.astro";
 import T from "../components/T.astro";
 import { href, type Lang, other } from "../i18n/routes";
@@ -41,6 +43,9 @@ addSrc(d.quote?.sourceId?.id);
 for (const e of d.tracker?.events ?? []) addSrc(e.src);
 for (const f of d.tracker?.future ?? []) addSrc((f as { src?: unknown }).src);
 const sources = [...srcIds].map((s) => g.source(s)).filter((s) => s !== undefined);
+const tracker = d.tracker as unknown as
+  | (import("../draw/estimate").Tracker & { diagram?: string })
+  | undefined;
 const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace("-", "−"));
 ---
 <Base
@@ -111,15 +116,23 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
         {claims.map((c) => <T as="p" class="finding" t={c.data.verdict} lang={lang} />)}
       </section>
     ) : (
+  <>
+  {
+    tracker && (
+      <section class="wrap chartsec" aria-labelledby="chart-h">
+        <div class="sec-h"><h2 id="chart-h">{t("chart.title")}</h2></div>
+        <EstimateChart lang={lang} id={q.id} tracker={tracker as never} replay={d.replay} />
+      </section>
+    )
+  }
   <section class="wrap found" aria-labelledby="log-h">
     <EstimateMeter lang={lang} value={d.estimate} tone={tone} />
     <div>
       <h2 id="log-h">{t("q.log")}</h2>
-      <p class="small">{t("q.chartSoon")}</p>
       <ol class="log" lang={logLang}>
         {
-          events.map((e) => (
-            <li>
+          events.map((e, i) => (
+            <li data-i={i}>
               <span class="when">{e.when}</span>
               <span class="move num tone-open">{e.delta === null ? `${e.est}` : signed(e.delta)}</span>
               <span class="why">{e.why}</span>
@@ -147,6 +160,8 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
       }
     </div>
   </section>
+  {tracker?.diagram && <CausalDiagram lang={lang} id={q.id} diagram={tracker.diagram} />}
+  </>
     )
   }
 
@@ -252,6 +267,9 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
     list-style: none;
     margin: 0.75rem 0 0;
     padding: 0;
+  }
+  .log li.act {
+    background: var(--blue-tint);
   }
   .log li {
     display: grid;

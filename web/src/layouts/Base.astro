@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Breadcrumbs, { type Crumb } from "../components/Breadcrumbs.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { defsMarkup } from "../draw/core";
 import type { Lang, RouteKey } from "../i18n/routes";
 import { other } from "../i18n/routes";
 import { SITE, useT } from "../i18n/ui";
@@ -36,6 +37,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#0F1B3D" />
   </head>
   <body>
+    <svg class="dd-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs set:html={defsMarkup()} />
+    </svg>
     <a class="skip" href="#main">{t("skip")}</a>
     <SiteHeader lang={lang} alt={alt} current={section} />
     {crumbs && crumbs.length > 0 && <Breadcrumbs lang={lang} crumbs={crumbs} />}
