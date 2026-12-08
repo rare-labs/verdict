@@ -1,0 +1,67 @@
+---
+import T from "../components/T.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { formatDate } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+---
+<Base
+  lang={lang}
+  title={t("corrections.title")}
+  description={t("corrections.lede")}
+  alt={href(other(lang), "corrections")}
+  section="corrections"
+  crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: t("corrections.title") }]}
+>
+  <section class="wrap narrow">
+    <h1>{t("corrections.title")}</h1>
+    <p class="lede">{t("corrections.lede")}</p>
+    <ol class="log">
+      {
+        g.corrections.map((c) => (
+          <li>
+            <time datetime={c.data.date}>{formatDate(c.data.date, lang)}</time>
+            <span>
+              <T t={c.data.text} lang={lang} />
+              {c.data.url && (
+                <>
+                  {" "}
+                  <a href={c.data.url} rel="noopener">{t("corrections.source")}</a>
+                </>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+<style>
+  .log {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  li {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+  time {
+    font-weight: 700;
+  }
+</style>

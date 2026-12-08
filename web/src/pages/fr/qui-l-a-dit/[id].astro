@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import View from "../../../views/Claimant.astro";
+
+export async function getStaticPaths() {
+  return (await getCollection("claimants")).map((e) => ({ params: { id: e.id } }));
+}
+const { id } = Astro.params;
+---
+<View lang="fr" id={id} />

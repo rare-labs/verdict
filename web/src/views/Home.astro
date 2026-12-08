@@ -1,0 +1,138 @@
+---
+import BallotBlock from "../components/BallotBlock.astro";
+import QuestionList from "../components/QuestionList.astro";
+import T from "../components/T.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+// Editorial picks. Move to a "home" content file when there is an editor workflow.
+const qotw = g.question("evrebate");
+const called = g.questions.filter((q) => q.data.status === "called" || q.data.status === "checked");
+const featuredWho = ["bock-cote", "martinez-ferrada", "sergakis", "freeland"].map(g.claimant);
+---
+<Base lang={lang} title={t("crumbs.home")} alt={href(other(lang), "home")} section="home">
+  <section class="top wrap">
+    <div class="qotw">
+      <p class="kick">{t("home.qotw")}</p>
+      <h1><a href={href(lang, "questions", qotw.id)}><T t={qotw.data.title} lang={lang} /></a></h1>
+      {qotw.data.whyAsk && <T as="p" class="lede" t={qotw.data.whyAsk.text} lang={lang} />}
+      <div class="ballot"><BallotBlock lang={lang} q={qotw} /></div>
+    </div>
+    <aside class="called" aria-labelledby="called-h">
+      <h2 id="called-h" class="kick">{t("home.called")}</h2>
+      <QuestionList lang={lang} g={g} qs={called} />
+    </aside>
+  </section>
+
+  <section class="wrap" aria-labelledby="themes-h">
+    <div class="sec-h">
+      <h2 id="themes-h">{t("home.themes")}</h2>
+      <p>{t("home.themesNote")}</p>
+    </div>
+    <ul class="themes">
+      {
+        g.themes.map((th) => (
+          <li>
+            <a class="card" href={href(lang, "themes", th.id)}>
+              <span class={`num n tone-${th.id === "environment" ? "yes" : "open"}`}>{g.questionsOfTheme(th).length}</span>
+              <b><T t={th.data.name} lang={lang} /></b>
+              <span class="small">{t("themes.questions", { n: g.questionsOfTheme(th).length })}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="who-h">
+    <div class="sec-h">
+      <h2 id="who-h">{t("home.who")}</h2>
+      <p>
+        {t("home.whoNote")} <a href={href(lang, "who")}>{t("home.whoAll", { n: g.claimants.length })} →</a>
+      </p>
+    </div>
+    <ul class="grid-cards plain">
+      {
+        featuredWho.map((c) => (
+          <li>
+            <a class="card who" href={href(lang, "who", c.id)}>
+              <span class="kick wk">{t(`who.kind.${c.data.kind}`)}</span>
+              <b>{c.data.name}</b>
+              <T class="small" t={c.data.role} lang={lang} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+<style>
+  .top {
+    display: grid;
+    gap: var(--section-gap) var(--gap);
+    padding-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+  @media (min-width: 64rem) {
+    .top {
+      grid-template-columns: 1.55fr 1fr;
+    }
+    .called {
+      border-left: 2px solid var(--navy);
+      padding-left: 1.9rem;
+    }
+  }
+  h1 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+  .qotw h1 {
+    margin: 0.5rem 0 0;
+    max-width: 48rem;
+  }
+  .ballot {
+    margin-top: 1.75rem;
+  }
+  .themes,
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .themes {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  }
+  .themes .n {
+    font-size: 2.75rem;
+  }
+  .card b {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .card:hover b {
+    color: var(--blue);
+  }
+  .card.who:hover {
+    border-color: var(--who-line);
+  }
+  .wk {
+    color: var(--who);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+</style>

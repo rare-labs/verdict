@@ -1,0 +1,82 @@
+---
+import T from "../components/T.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+---
+<Base
+  lang={lang}
+  title={t("themes.title")}
+  alt={href(other(lang), "themes")}
+  section="themes"
+  crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: t("themes.title") }]}
+>
+  <section class="wrap narrow">
+    <h1>{t("themes.title")}</h1>
+    <p class="lede">{t("themes.lede")}</p>
+    <ul class="rows">
+      {
+        g.themes.map((th) => (
+          <li>
+            <a href={href(lang, "themes", th.id)}>
+              <span class="num n tone-open" aria-hidden="true">{g.questionsOfTheme(th).length}</span>
+              <span>
+                <b><T t={th.data.name} lang={lang} /></b>
+                <span class="visually-hidden">, {t("themes.questions", { n: g.questionsOfTheme(th).length })}</span>
+                <T as="span" class="blurb" t={th.data.blurb} lang={lang} />
+                <span class="stories">{g.storiesOfTheme(th).map((s) => tx(s.data.name, lang)).join(" · ")}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+<style>
+  .rows {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: clamp(3.5rem, 2.5rem + 4vw, 7rem) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.1rem 0;
+    border-top: 1.5px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .n {
+    font-size: clamp(2.6rem, 2rem + 2.6vw, 4.5rem);
+  }
+  b {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    color: var(--navy);
+  }
+  a:hover b {
+    color: var(--blue);
+  }
+  .blurb {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--muted-2);
+  }
+  .stories {
+    display: block;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+</style>

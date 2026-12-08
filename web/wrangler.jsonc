@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "verdict",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "verdict",
+      // Set after `wrangler d1 create verdict`. Local dev ignores it.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Per-IP cap on vote requests. Stops scripts from minting a fresh cookie per vote.
+  "ratelimits": [{ "name": "VOTE_LIMITER", "namespace_id": "1001", "simple": { "limit": 12, "period": 60 } }],
+  "vars": {
+    // Below this many votes, the ballot shows the count but not the split.
+    "VOTE_MIN_TO_SHOW": "20"
+  }
+  // Secret, not in this file: VOTE_SECRET (wrangler secret put VOTE_SECRET; .dev.vars locally)
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "house-prices",
+    "name": {
+      "en": "House prices",
+      "fr": "Prix des maisons"
+    },
+    "blurb": {
+      "en": "What homes cost, and how that differs between the city and the suburbs."
+    }
+  },
+  {
+    "id": "pandemic",
+    "name": {
+      "en": "The pandemic",
+      "fr": "La pandémie"
+    },
+    "blurb": {
+      "en": "A shock big enough to move almost any number, which is why it gets its own node."
+    }
+  },
+  {
+    "id": "remote-work",
+    "name": {
+      "en": "Remote work",
+      "fr": "Le télétravail"
+    },
+    "blurb": {
+      "en": "Fewer trips downtown, more freedom to live farther away."
+    }
+  },
+  {
+    "id": "inflation-c",
+    "name": {
+      "en": "Inflation",
+      "fr": "L'inflation"
+    },
+    "blurb": {
+      "en": "Rising prices for everything, including what cities pay."
+    }
+  },
+  {
+    "id": "online",
+    "name": {
+      "en": "Online shopping",
+      "fr": "Achats en ligne"
+    },
+    "blurb": {
+      "en": "Sales moving from the street to the screen."
+    }
+  },
+  {
+    "id": "rent",
+    "name": {
+      "en": "Rent",
+      "fr": "Le loyer"
+    },
+    "blurb": {
+      "en": "What shops and families pay for space."
+    }
+  },
+  {
+    "id": "rebates",
+    "name": {
+      "en": "Government rebates",
+      "fr": "Subventions publiques"
+    },
+    "blurb": {
+      "en": "Money back for buying the cleaner option."
+    }
+  },
+  {
+    "id": "fuel-prices",
+    "name": {
+      "en": "Fuel prices",
+      "fr": "Prix de l'énergie"
+    },
+    "blurb": {
+      "en": "What gas, oil and electricity cost."
+    }
+  },
+  {
+    "id": "economy",
+    "name": {
+      "en": "The economy",
+      "fr": "L'économie"
+    },
+    "blurb": {
+      "en": "Good years and bad years push many things at once."
+    }
+  },
+  {
+    "id": "unpaid-repairs",
+    "name": {
+      "en": "Unpaid repairs",
+      "fr": "Retard d'entretien"
+    },
+    "blurb": {
+      "en": "Roads and pipes the city put off fixing."
+    }
+  },
+  {
+    "id": "girls-hockey-boom",
+    "name": {
+      "en": "Girls' hockey boom already under way",
+      "fr": "L'engouement des filles pour le hockey, déjà en cours"
+    },
+    "blurb": {
+      "en": "Girls sign-ups grew 9% in 2022-23, before the league existed."
+    }
+  },
+  {
+    "id": "big-hockey-cities",
+    "name": {
+      "en": "Big hockey cities",
+      "fr": "Les grandes villes de hockey"
+    },
+    "blurb": {
+      "en": "The league put teams where many hockey families already live, so team places are not a random pick."
+    }
+  },
+  {
+    "id": "olympics",
+    "name": {
+      "en": "Olympic hockey",
+      "fr": "Le hockey olympique"
+    },
+    "blurb": {
+      "en": "Canada's gold in February 2022 and the 2026 Games lift interest in every province."
+    }
+  },
+  {
+    "id": "hockey-costs",
+    "name": {
+      "en": "Cost of hockey",
+      "fr": "Le coût du hockey"
+    },
+    "blurb": {
+      "en": "Fees, ice time and gear can keep girls out, in every province."
+    }
+  },
+  {
+    "id": "girls-teams-programs",
+    "name": {
+      "en": "More girls-only teams and starter programs",
+      "fr": "Plus d'équipes féminines et de programmes d'initiation"
+    },
+    "blurb": {
+      "en": "Girls teams in Québec went from 114 to 242 in four seasons. Started alongside the league, so hard to separate."
+    }
+  },
+  {
+    "id": "rising-fame",
+    "name": {
+      "en": "Already rising fame",
+      "fr": "Une notoriété déjà en hausse"
+    },
+    "blurb": {
+      "en": "Artists who win are usually having a big year. Fame pushes both the vote and later streams."
+    }
+  },
+  {
+    "id": "label-push",
+    "name": {
+      "en": "Label money and push",
+      "fr": "Le soutien financier de la maison de disques"
+    },
+    "blurb": {
+      "en": "Big labels pay for nomination campaigns and plan ads and releases around the gala."
+    }
+  },
+  {
+    "id": "album-timing",
+    "name": {
+      "en": "Album out at the right time",
+      "fr": "Un album sorti au bon moment"
+    },
+    "blurb": {
+      "en": "A release in the voting year can win. New music after the gala lifts streams by itself."
+    }
+  },
+  {
+    "id": "tv-slot",
+    "name": {
+      "en": "A slot to perform on TV",
+      "fr": "Une place pour jouer à la télé"
+    },
+    "blurb": {
+      "en": "Performers get a TV moment whether or not they win, and hot artists get the slots."
+    }
+  },
+  {
+    "id": "tv-moment",
+    "name": {
+      "en": "Speech, TV clip and headlines",
+      "fr": "Discours, extrait télé et manchettes"
+    },
+    "blurb": {
+      "en": "The TV and news moment that comes with a win. Tied to the trophy, so we cannot split them."
+    }
+  },
+  {
+    "id": "streaming-changes",
+    "name": {
+      "en": "Streaming app changes",
+      "fr": "Les changements des applis d'écoute"
+    },
+    "blurb": {
+      "en": "Playlists, recommendations and features change what people hear, for everyone at once."
+    }
+  },
+  {
+    "id": "streaming-growth",
+    "name": {
+      "en": "Streaming keeps growing",
+      "fr": "La croissance du streaming"
+    },
+    "blurb": {
+      "en": "More people play more songs every year, which moves every share and every payout."
+    }
+  },
+  {
+    "id": "app-recs",
+    "name": {
+      "en": "App recommendations",
+      "fr": "Les recommandations des applis"
+    },
+    "blurb": {
+      "en": "What an app suggests next. They lean toward old and already popular songs."
+    }
+  },
+  {
+    "id": "star-years",
+    "name": {
+      "en": "Star release years",
+      "fr": "Les années de gros albums"
+    },
+    "blurb": {
+      "en": "A few big names (Drake, The Weeknd, Tate McRae) can swing a country's share in one year."
+    }
+  },
+  {
+    "id": "american-hits",
+    "name": {
+      "en": "American hit songs",
+      "fr": "Les succès américains"
+    },
+    "blurb": {
+      "en": "US stars top the charts almost everywhere, which squeezes home-country artists."
+    }
+  },
+  {
+    "id": "us-pressure",
+    "name": {
+      "en": "Pressure from the United States",
+      "fr": "La pression des États-Unis"
+    },
+    "blurb": {
+      "en": "Trade talks that change what Canada's laws on streaming will be."
+    }
+  }
+]

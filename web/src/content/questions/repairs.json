@@ -1,0 +1,194 @@
+{
+  "id": "repairs",
+  "story": "tax-hike",
+  "place": "Montréal",
+  "title": {
+    "en": "Is the repair backlog what is driving the hike?",
+    "fr": "Le retard d'entretien des infrastructures explique-t-il la hausse?"
+  },
+  "short": {
+    "en": "Repairs drive it"
+  },
+  "keywords": "repairs repair backlog infrastructure pipes roads maintenance budget entretien infrastructures retard tuyaux routes réparations budget",
+  "status": "open",
+  "statusText": {
+    "en": "Open",
+    "fr": "Ouverte"
+  },
+  "estimate": 48,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "unpaid-repairs",
+    "inflation-c"
+  ],
+  "tileWho": {
+    "en": "Mayor Soraya Martinez Ferrada, City of Montréal"
+  },
+  "quote": {
+    "fr": "« Les années de retard dans l'entretien de nos infrastructures nous rattrapent. »",
+    "en": "\"Years of delay in maintaining our roads and pipes are catching up with us.\"",
+    "source": "Mayor Soraya Martinez Ferrada, City news release, Nov 24, 2026",
+    "sourceId": "city24"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: what is the hike mostly paying for?"
+    },
+    "options": [
+      {
+        "id": "repairs",
+        "label": {
+          "en": "Repairs"
+        }
+      },
+      {
+        "id": "costs",
+        "label": {
+          "en": "Rising costs"
+        }
+      },
+      {
+        "id": "debt",
+        "label": {
+          "en": "Debt"
+        }
+      },
+      {
+        "id": "services",
+        "label": {
+          "en": "New services"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [
+      "repairs",
+      "costs"
+    ],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "Partly repairs. Before the cut, repairs were more than half the hike. After the cut, the repair fund is 1.8 of the 6.5 points. The rest also covers general costs and water."
+    },
+    "shareYes": {
+      "en": "You were with the {pct}% who picked a big part of it. It is partly true."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. The data says repairs and rising costs."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Nov 24"
+      },
+      {
+        "x": 0.1,
+        "l": "Dec 4"
+      },
+      {
+        "x": 0.28,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Nov 24",
+        "est": 50,
+        "band": 32,
+        "crowd": 46,
+        "why": "The question opens. We start at 50.",
+        "src": "city24"
+      },
+      {
+        "x": 0.05,
+        "when": "Nov 24",
+        "est": 62,
+        "band": 27,
+        "crowd": 49,
+        "why": "The City is $11.6 billion behind on repairs. A new repair tax made up 5.1 of the 9.8 points. More than half.",
+        "src": "muni"
+      },
+      {
+        "x": 0.1,
+        "when": "Dec 4",
+        "est": 42,
+        "band": 26,
+        "crowd": 51,
+        "why": "After the cut, only 1.8 of the 6.5 points go to the repair fund. That fund drops from $139 million to $49 million.",
+        "src": "city4"
+      },
+      {
+        "x": 0.28,
+        "when": "Dec 6",
+        "est": 48,
+        "band": 25,
+        "crowd": 52,
+        "why": "Other parts of the bill can also pay for repairs. The City's ten-year plan puts 76.5% of its building money into fixing what exists.",
+        "src": "city24"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.4647141041931385,
+        "when": "Dec 14, 2026",
+        "what": "Council votes. The final split of the hike becomes official.",
+        "sure": "real date",
+        "src": "ld4"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 1,
+        "t": "Nov 24: repair tax is 5.1 of 9.8 points",
+        "a": "start",
+        "y": 80
+      },
+      {
+        "i": 2,
+        "t": "Dec 4: repair fund cut to 1.8 of 6.5",
+        "a": "start",
+        "y": 24
+      }
+    ],
+    "yLabel": "How sure we are repairs are the main reason",
+    "axisNote": "Partly a bookkeeping question. We follow where the new money goes.",
+    "diagram": "repairs",
+    "follow": {
+      "t": "Council voted: the final split of the hike",
+      "b": "Example: the line moves once the official numbers show how much goes to repairs."
+    },
+    "crowdNow": 52,
+    "exampleVotes": {
+      "repairs": 44,
+      "costs": 27,
+      "debt": 13,
+      "services": 9,
+      "other": 7
+    }
+  }
+}

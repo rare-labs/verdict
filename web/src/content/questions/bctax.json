@@ -1,0 +1,204 @@
+{
+  "id": "bctax",
+  "story": "climate-targets",
+  "place": "British Columbia",
+  "title": {
+    "en": "Did BC's carbon tax cut emissions?",
+    "fr": "La taxe carbone de la Colombie-Britannique a-t-elle réduit les émissions?"
+  },
+  "short": {
+    "en": "Carbon tax cut emissions"
+  },
+  "keywords": "carbon tax bc british columbia emissions greenhouse ghg climate taxe carbone colombie-britannique émissions ges climat",
+  "status": "open",
+  "statusText": {
+    "en": "Open",
+    "fr": "Ouverte"
+  },
+  "estimate": 60,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "fuel-prices",
+    "economy"
+  ],
+  "tileWho": {
+    "en": "Our question · BC ended the consumer tax April 1, 2025"
+  },
+  "whyAsk": {
+    "text": {
+      "en": "BC put a tax on carbon in fuel in 2008, one of the first in North America. On April 1, 2025 it set the consumer tax to zero. Did 17 years of it make a difference?"
+    },
+    "source": "bcend"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: what moved BC's emissions most since 2008?"
+    },
+    "options": [
+      {
+        "id": "tax",
+        "label": {
+          "en": "The carbon tax"
+        }
+      },
+      {
+        "id": "economy",
+        "label": {
+          "en": "The economy"
+        }
+      },
+      {
+        "id": "tech",
+        "label": {
+          "en": "Cleaner technology"
+        }
+      },
+      {
+        "id": "hydro",
+        "label": {
+          "en": "Clean electricity"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "Not called. A review of earlier studies says the tax cut emissions by about 5% to 15%. That moves our line to 60%. We have not run our own test yet, and the end of the tax in 2025 gives us a second natural test."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. Still open."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 58,
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "src": "bcend"
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 60,
+        "band": 28,
+        "crowd": 57,
+        "why": "A 2015 review of the studies found BC's emissions were about 5% to 15% lower than they would have been with no tax. Real evidence, but mostly about the first years, and one review. So the line moves up a little, not a lot.",
+        "src": "murray"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.5468742058449809,
+        "when": "Spring 2027",
+        "what": "National Inventory Report with 2025 numbers: the first year after BC ended the consumer tax.",
+        "sure": "expected, date not announced",
+        "src": "nir"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Dec 6: opens at 50",
+        "a": "start",
+        "y": 34
+      },
+      {
+        "i": 1,
+        "t": "2015 review: 5% to 15% lower",
+        "a": "end",
+        "y": 80
+      }
+    ],
+    "yLabel": "How sure we are the tax cut BC's emissions",
+    "axisNote": "The line rose once, on a review of earlier studies. Our own test is not done.",
+    "strip": {
+      "title": "What the data looks like: BC's greenhouse gas emissions each year, in millions of tonnes",
+      "kind": "bars",
+      "unit": "",
+      "dec": 1,
+      "data": {
+        "2000": 63.24,
+        "2001": 64.56,
+        "2002": 61.67,
+        "2003": 61.7,
+        "2004": 63.82,
+        "2005": 62.25,
+        "2006": 60.84,
+        "2007": 61.68,
+        "2008": 62.08,
+        "2009": 58.64,
+        "2010": 59.48,
+        "2011": 58.34,
+        "2012": 58.62,
+        "2013": 59.51,
+        "2014": 58.93,
+        "2015": 58.44,
+        "2016": 60.49,
+        "2017": 61.36,
+        "2018": 63.37,
+        "2019": 61.94,
+        "2020": 57.71,
+        "2021": 58.98,
+        "2022": 60.14,
+        "2023": 57.61,
+        "2024": 56.6
+      },
+      "blueFrom": 2008,
+      "blueTo": 2024,
+      "marks": [
+        [
+          2008,
+          "tax starts"
+        ]
+      ],
+      "note": "Blue: years with the carbon tax (from July 2008). The consumer tax ended April 1, 2025, after these numbers. Source: National Inventory Report 2026."
+    },
+    "diagram": "bc",
+    "follow": {
+      "t": "2025 emissions are out for BC",
+      "b": "Example: the first year after the consumer tax ended. We compare BC with provinces that had no change."
+    },
+    "crowdNow": 57,
+    "exampleVotes": {
+      "tax": 38,
+      "economy": 21,
+      "tech": 19,
+      "hydro": 9,
+      "other": 13
+    }
+  }
+}

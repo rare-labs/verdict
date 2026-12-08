@@ -1,0 +1,78 @@
+---
+import Hero from "../components/Hero.astro";
+import QuestionList from "../components/QuestionList.astro";
+import StoryCards from "../components/StoryCards.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { pick, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const th = g.theme(id);
+const name = pick(th.data.name, lang);
+const blurb = pick(th.data.blurb, lang);
+const causes = g.causesOfTheme(th);
+---
+<Base
+  lang={lang}
+  title={name.text}
+  description={blurb.text}
+  alt={href(other(lang), "themes", id)}
+  section="themes"
+  crumbs={[
+    { label: t("crumbs.home"), href: href(lang, "home") },
+    { label: t("themes.title"), href: href(lang, "themes") },
+    { label: name.text, lang: name.lang },
+  ]}
+>
+  <Hero kick={`${t("kick.theme")} · ${tx(th.data.name, other(lang))}`} title={name.text} titleLang={name.lang} lede={blurb.text} ledeLang={blurb.lang} pageLang={lang}>
+    {th.data.hub && <p class="hubnote">{t("theme.hubNote")}</p>}
+    {
+      causes.length > 0 && (
+        <>
+          <h2 class="sm-h">{t("theme.causes")}</h2>
+          <ul class="chips plain">
+            {causes.map((c) => (
+              <li><a class="chip cause" href={href(lang, "causes", c.id)}>{tx(c.data.name, lang)}</a></li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </Hero>
+
+  {
+    !th.data.hub && (
+      <section class="wrap" aria-labelledby="tq-h">
+        <div class="sec-h"><h2 id="tq-h">{t("theme.questions")}</h2><p>{t("estimate.explain")}</p></div>
+        <QuestionList lang={lang} g={g} qs={g.questionsOfTheme(th)} />
+      </section>
+    )
+  }
+
+  <section class="wrap" aria-labelledby="ts-h">
+    <div class="sec-h"><h2 id="ts-h">{t("theme.stories", { name: name.text })}</h2></div>
+    <StoryCards lang={lang} g={g} stories={g.storiesOfTheme(th)} from={th.id} />
+  </section>
+</Base>
+<style>
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hubnote {
+    font-size: 0.94rem;
+    color: var(--muted);
+    border-left: 3px solid #aeb5c6;
+    padding-left: 0.75rem;
+    max-width: 32rem;
+  }
+</style>

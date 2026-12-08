@@ -1,0 +1,53 @@
+---
+import Hero from "../components/Hero.astro";
+import QuestionList from "../components/QuestionList.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { pick, tx } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const c = g.cause(id);
+const name = pick(c.data.name, lang);
+const blurb = pick(c.data.blurb, lang);
+const qs = g.questionsOfCause(c);
+const stories = [...new Map(qs.map((q) => [q.data.story.id, g.storyOf(q)])).values()];
+const themes = [...new Map(stories.flatMap((s) => g.themesOfStory(s)).map((x) => [x.id, x])).values()].sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Base
+  lang={lang}
+  title={name.text}
+  description={blurb.text}
+  alt={href(other(lang), "causes", id)}
+  section="themes"
+  crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: name.text, lang: name.lang }]}
+>
+  <Hero kick={`${t("kick.cause")} · ${tx(c.data.name, other(lang))}`} title={name.text} titleLang={name.lang} lede={blurb.text} ledeLang={blurb.lang} pageLang={lang}>
+    <p class="count">{t("cause.lede", { q: qs.length, s: stories.length })}</p>
+    <h2 class="sm-h">{t("cause.themes")}</h2>
+    <ul class="chips plain">
+      {themes.map((th) => <li><a class="chip theme" href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a></li>)}
+    </ul>
+    <h2 class="sm-h">{t("cause.stories")}</h2>
+    <ul class="chips plain">
+      {stories.map((s) => <li><a class="chip" href={href(lang, "stories", s.id)}>{tx(s.data.name, lang)}</a></li>)}
+    </ul>
+  </Hero>
+  <section class="wrap" aria-labelledby="cq-h">
+    <div class="sec-h"><h2 id="cq-h">{t("cause.questions")}</h2></div>
+    <QuestionList lang={lang} g={g} qs={qs} />
+  </section>
+</Base>
+<style>
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .count { margin: 0.5rem 0 0; color: var(--muted); }
+</style>

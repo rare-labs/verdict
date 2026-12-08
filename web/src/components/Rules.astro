@@ -1,0 +1,32 @@
+---
+import type { Lang } from "../i18n/routes";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, list } = useT(lang);
+---
+<aside class="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h" class="kick">{t("who.rulesTitle")}</h2>
+  <ul>{list("who.rules").map((r) => <li>{r}</li>)}</ul>
+</aside>
+<style>
+  .rules {
+    background: #f7f8fb;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 1.1rem 1.5rem;
+    max-width: 47rem;
+  }
+  ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+  li {
+    margin-bottom: 0.3rem;
+  }
+</style>

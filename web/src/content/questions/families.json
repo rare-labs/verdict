@@ -1,0 +1,310 @@
+{
+  "id": "families",
+  "story": "tax-hike",
+  "place": "Montréal",
+  "title": {
+    "en": "Will the tax hike push families out to the suburbs?",
+    "fr": "La hausse de taxes poussera-t-elle les familles vers les banlieues?"
+  },
+  "short": {
+    "en": "Families leave"
+  },
+  "keywords": "families family leave flee suburbs suburb move moving exodus laval tax hike familles fuir quitter banlieue banlieues déménager exode taxes foncières",
+  "status": "leaning",
+  "statusText": {
+    "en": "Leaning no",
+    "fr": "Penche vers non"
+  },
+  "estimate": 27,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "house-prices",
+    "pandemic",
+    "remote-work",
+    "economy",
+    "unpaid-repairs"
+  ],
+  "tileWho": {
+    "en": "Mathieu Bock-Côté, Journal de Montréal"
+  },
+  "quote": {
+    "fr": "« Évidemment, les familles fuiront vers les banlieues. »",
+    "en": "\"Obviously, families will flee to the suburbs.\"",
+    "source": "Mathieu Bock-Côté, Journal de Montréal, Nov 25, 2026",
+    "sourceId": "jdm"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: why do you think families leave Montréal?"
+    },
+    "options": [
+      {
+        "id": "taxes",
+        "label": {
+          "en": "Taxes"
+        }
+      },
+      {
+        "id": "housing",
+        "label": {
+          "en": "Housing prices"
+        }
+      },
+      {
+        "id": "space",
+        "label": {
+          "en": "Family-size homes"
+        }
+      },
+      {
+        "id": "jobs",
+        "label": {
+          "en": "Jobs and remote work"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [
+      "housing",
+      "space"
+    ],
+    "badge": {
+      "en": "UNCLEAR, LEANING NO",
+      "fr": "INCERTAINE, PENCHE VERS NON"
+    },
+    "verdict": {
+      "en": "Families leave mostly because homes cost less outside Montréal. They have for 25 years. After past big hikes, fewer people left, not more. We can't rule out a small extra push. We just can't see one yet."
+    },
+    "shareYes": {
+      "en": "You were with the {pct}% who said ${p===50?\"housing prices\":\"bigger homes\"}. The data agrees."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. The data so far points to housing prices."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Nov 25"
+      },
+      {
+        "x": 0.1,
+        "l": "Dec 4"
+      },
+      {
+        "x": 0.28,
+        "l": "Dec 6: our first research pass",
+        "bracket": [
+          0.15,
+          0.41
+        ]
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Nov 25",
+        "est": 50,
+        "band": 32,
+        "crowd": 71,
+        "why": "The question opens. A columnist writes that families will obviously leave. We start at 50: we don't know yet.",
+        "src": "jdm"
+      },
+      {
+        "x": 0.1,
+        "when": "Dec 4",
+        "est": 47,
+        "band": 30,
+        "crowd": 69,
+        "why": "The hike is cut from 9.8% to 6.5%. That is about $341 a year for the average home, or $28 a month. A smaller push.",
+        "src": "rc4"
+      },
+      {
+        "x": 0.16,
+        "when": "Dec 6",
+        "est": 42,
+        "band": 27,
+        "crowd": 67,
+        "why": "Families were already leaving. Montréal loses about 24,000 people a year to other regions. It has for 25 years, long before this hike.",
+        "src": "isq"
+      },
+      {
+        "x": 0.21,
+        "when": "Dec 6",
+        "est": 33,
+        "band": 24,
+        "crowd": 64,
+        "why": "A typical house on the island costs $811,000. In Laval, $630,000. That is $181,000 less. The $341 is 0.2% of that gap.",
+        "src": "qpareb"
+      },
+      {
+        "x": 0.26,
+        "when": "Dec 6",
+        "est": 28,
+        "band": 22,
+        "crowd": 62,
+        "why": "2010 had the biggest hike in 22 years (5.3%). The next year, fewer people left: 22,207, down from 23,640.",
+        "src": "isq10"
+      },
+      {
+        "x": 0.31,
+        "when": "Dec 6",
+        "est": 24,
+        "band": 20,
+        "crowd": 60,
+        "why": "After the 2023 and 2024 hikes (4.1% and 4.9%), fewer people left each next year too.",
+        "src": "isq"
+      },
+      {
+        "x": 0.36,
+        "when": "Dec 6",
+        "est": 23,
+        "band": 20,
+        "crowd": 59,
+        "why": "The worst year ever (48,257 left, 2020 to 2021) came with a small 2.1% hike. That was the pandemic. Other causes can be far bigger than taxes.",
+        "src": "isq"
+      },
+      {
+        "x": 0.41,
+        "when": "Dec 6",
+        "est": 27,
+        "band": 20,
+        "crowd": 58,
+        "why": "Older Canadian studies find people lean a little toward lower-tax places. So a small push is possible. The line ticks back up.",
+        "src": "islam"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.4647141041931385,
+        "when": "Dec 14, 2026",
+        "what": "Council votes on the budget.",
+        "sure": "real date",
+        "src": "ld4"
+      },
+      {
+        "x": 0.4896315120711563,
+        "when": "Jan 2027",
+        "what": "Québec statistics office: moves for July 2025 to June 2026. Before the hike, so it sets the normal level.",
+        "sure": "expected",
+        "src": "isq"
+      },
+      {
+        "x": 0.735438373570521,
+        "when": "Jan 2028",
+        "what": "Moves for July 2026 to June 2027. Includes the first six months of the hike.",
+        "sure": "expected",
+        "src": "isq"
+      },
+      {
+        "x": 0.9819186785260483,
+        "when": "Jan 2029",
+        "what": "Moves for July 2027 to June 2028. The first full year after the hike. The big test.",
+        "sure": "expected",
+        "src": "isq"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Nov 25: question opens",
+        "a": "start",
+        "y": 36
+      },
+      {
+        "i": 1,
+        "t": "Dec 4: hike cut to 6.5%",
+        "a": "start",
+        "y": 55
+      },
+      {
+        "i": 3,
+        "t": "Dec 6: house prices gap",
+        "a": "end",
+        "y": 16
+      },
+      {
+        "i": 6,
+        "t": "2020: pandemic",
+        "a": "end",
+        "y": 12
+      },
+      {
+        "i": 7,
+        "t": "Older studies: a small push",
+        "a": "end",
+        "y": 45
+      }
+    ],
+    "yLabel": "How sure we are the hike pushes families out",
+    "axisNote": "Time is stretched on the left so each step is visible.",
+    "monthly": {
+      "xs": [
+        0.48289707750952987,
+        0.5037738246505719,
+        0.5226302414231259,
+        0.5435069885641678,
+        0.563710292249047,
+        0.5845870393900889,
+        0.6047903430749683,
+        0.6256670902160102,
+        0.6465438373570521,
+        0.6667471410419314,
+        0.6876238881829734,
+        0.7078271918678527,
+        0.7287039390088945,
+        0.7495806861499366,
+        0.7691105463786532,
+        0.789987293519695,
+        0.8101905972045744,
+        0.8310673443456162,
+        0.8512706480304957,
+        0.8721473951715375,
+        0.8930241423125794,
+        0.9132274459974588,
+        0.9341041931385007,
+        0.95430749682338
+      ],
+      "what": "Home sales and prices, every month (Québec real estate brokers)",
+      "sure": "expected monthly"
+    },
+    "strip": {
+      "title": "What the data looks like: people Montréal lost to other regions each year",
+      "kind": "isq"
+    },
+    "diagram": "tax",
+    "follow": {
+      "t": "The line moved: new data on who left Montréal in 2027",
+      "b": "Example: our estimate went from 27% to 22%. Why: fewer people left than the year before. Tap to see the new dot."
+    },
+    "crowdNow": 58,
+    "exampleVotes": {
+      "taxes": 22,
+      "housing": 50,
+      "space": 15,
+      "jobs": 9,
+      "other": 4
+    }
+  }
+}

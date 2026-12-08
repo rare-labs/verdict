@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import Breadcrumbs, { type Crumb } from "../components/Breadcrumbs.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import type { Lang, RouteKey } from "../i18n/routes";
+import { other } from "../i18n/routes";
+import { SITE, useT } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** The same page in the other language. */
+  alt: string;
+  section?: RouteKey;
+  crumbs?: Crumb[];
+}
+const { lang, title, description, alt, section, crumbs } = Astro.props;
+const { t } = useT(lang);
+const fullTitle = section === "home" ? `${SITE.name} · ${t("site.tagline")}` : `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang === "fr" ? "fr-CA" : "en-CA"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t("site.tagline")} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === "fr" ? "fr-CA" : "en-CA"} href={canonical} />
+    <link rel="alternate" hreflang={other(lang) === "fr" ? "fr-CA" : "en-CA"} href={new URL(alt, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:locale" content={lang === "fr" ? "fr_CA" : "en_CA"} />
+    <meta name="theme-color" content="#0F1B3D" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t("skip")}</a>
+    <SiteHeader lang={lang} alt={alt} current={section} />
+    {crumbs && crumbs.length > 0 && <Breadcrumbs lang={lang} crumbs={crumbs} />}
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>

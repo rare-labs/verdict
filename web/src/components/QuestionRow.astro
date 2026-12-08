@@ -1,0 +1,71 @@
+---
+import type { Lang } from "../i18n/routes";
+import { href } from "../i18n/routes";
+import { pct } from "../i18n/text";
+import { useT } from "../i18n/ui";
+import { estimateTone, type Graph, type Question } from "../lib/graph";
+import T from "./T.astro";
+
+interface Props {
+  lang: Lang;
+  q: Question;
+  g: Graph;
+  note?: string | undefined;
+}
+const { lang, q, g, note } = Astro.props;
+const { t } = useT(lang);
+const tone = estimateTone(q);
+const story = g.storyOf(q);
+---
+<li class="qrow">
+  <span class={`num est tone-${tone}`} aria-hidden={q.data.fact ? "true" : undefined}>
+    {q.data.estimate === undefined ? "✓" : pct(q.data.estimate, lang)}
+  </span>
+  <span class="body">
+    <span class={`kick st tone-${tone}`}><T t={q.data.statusText} lang={lang} /></span>
+    <a class="title" href={href(lang, "questions", q.id)}><T t={q.data.title} lang={lang} /></a>
+    <span class="meta">
+      {q.data.place} · <T t={story.data.name} lang={lang} />{note && <> · {note}</>}
+      {q.data.estimate !== undefined && <span class="visually-hidden"> · {t("estimate.ours")} {pct(q.data.estimate, lang)}</span>}
+    </span>
+  </span>
+</li>
+<style>
+  .qrow {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .est {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+    text-align: right;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .st {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    color: var(--navy);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .title:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+  .meta {
+    font-size: 0.84rem;
+    color: var(--muted-2);
+  }
+</style>

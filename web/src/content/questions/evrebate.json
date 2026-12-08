@@ -1,0 +1,199 @@
+{
+  "id": "evrebate",
+  "story": "electric-cars",
+  "place": "Québec",
+  "title": {
+    "en": "Did Québec's rebate cause its electric car boom?",
+    "fr": "La subvention Roulez vert a-t-elle causé le boom des voitures électriques au Québec?"
+  },
+  "short": {
+    "en": "Rebate drove electric cars"
+  },
+  "keywords": "electric car cars ev evs vehicle vehicles rebate subsidy roulez vert izev voiture voitures électrique électriques véhicule subvention rabais",
+  "status": "open",
+  "statusText": {
+    "en": "Open",
+    "fr": "Ouverte"
+  },
+  "estimate": 50,
+  "standalone": false,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "rebates",
+    "fuel-prices"
+  ],
+  "tileWho": {
+    "en": "Our question · Roulez vert ends Dec 31, 2026"
+  },
+  "whyAsk": {
+    "text": {
+      "en": "Québec paid up to $7,000 back on a new electric car in 2024. That fell to $4,000 in 2025 and $2,000 in 2026. On January 1, 2027 it drops to $0. A natural test is coming."
+    },
+    "source": "rv"
+  },
+  "ballot": {
+    "ask": {
+      "en": "Before you see what we found: what got Québec drivers into electric cars?"
+    },
+    "options": [
+      {
+        "id": "rebate",
+        "label": {
+          "en": "The rebates"
+        }
+      },
+      {
+        "id": "power",
+        "label": {
+          "en": "Cheap clean electricity"
+        }
+      },
+      {
+        "id": "gas",
+        "label": {
+          "en": "Gas prices"
+        }
+      },
+      {
+        "id": "rules",
+        "label": {
+          "en": "Rules for carmakers"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other"
+        }
+      }
+    ],
+    "supported": [],
+    "badge": {
+      "en": "OPEN",
+      "fr": "OUVERTE"
+    },
+    "verdict": {
+      "en": "We have not tested this one yet. What we know: when the rebates shrank in 2025, the electric share of new vehicles in Québec fell from 30.9% to 16.8%. Other things changed that year too. The cleanest test comes in 2027, with no Québec rebate at all."
+    },
+    "shareNo": {
+      "en": "You were with the {pct}% who said {label}. We test it in 2027."
+    }
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 64,
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "src": "rv"
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "crowd": 62,
+        "why": "In 2024, 30.9% of new vehicles registered in Québec were electric or plug-in. In 2025 it was 16.8%. That year Québec cut its rebate from $7,000 to $4,000 and paused it for two months, and the federal $5,000 rebate stopped in January. Two rebates changed at once, so this alone does not say which one mattered. The line stays put until we test it.",
+        "src": "zev"
+      }
+    ],
+    "future": [
+      {
+        "x": 0.4768360864040661,
+        "when": "Jan 1, 2027",
+        "what": "Roulez vert is over. No Québec rebate on new electric cars.",
+        "sure": "real date",
+        "src": "rv"
+      },
+      {
+        "x": 0.5879542566709022,
+        "when": "Mid 2027",
+        "what": "Statistics Canada registrations for early 2027: the first months with no Québec rebate.",
+        "sure": "expected, date not announced",
+        "src": "zev"
+      }
+    ],
+    "annotations": [
+      {
+        "i": 0,
+        "t": "Dec 6: question opens",
+        "a": "start",
+        "y": 34
+      },
+      {
+        "i": 1,
+        "t": "Rebate cut in 2025: share fell",
+        "a": "start",
+        "y": 66
+      }
+    ],
+    "yLabel": "How sure we are the rebate caused most of the boom",
+    "axisNote": "Flat line: we have the numbers, but we have not done the fair comparison yet.",
+    "strip": {
+      "title": "What the data looks like: share of new vehicles in Québec that were electric or plug-in, each year",
+      "kind": "bars",
+      "unit": "%",
+      "data": {
+        "2017": 1.6,
+        "2018": 3.8,
+        "2019": 5.9,
+        "2020": 6.8,
+        "2021": 9,
+        "2022": 12.3,
+        "2023": 19.2,
+        "2024": 30.9,
+        "2025": 16.8,
+        "2026": 17.7
+      },
+      "red": [
+        2025
+      ],
+      "part": [
+        2026
+      ],
+      "marks": [
+        [
+          2025,
+          "rebates cut"
+        ]
+      ],
+      "note": "Red: 2025, the year both rebates were cut. Dashed: 2026, January to June only. Source: Statistics Canada, table 20-10-0025-01. Electric means battery electric plus plug-in hybrid."
+    },
+    "diagram": "ev",
+    "follow": {
+      "t": "First numbers with no Québec rebate",
+      "b": "Example: Statistics Canada publishes early 2027 registrations. We line Québec up against provinces whose rules did not change."
+    },
+    "crowdNow": 62,
+    "exampleVotes": {
+      "rebate": 46,
+      "power": 18,
+      "gas": 14,
+      "rules": 9,
+      "other": 13
+    }
+  }
+}

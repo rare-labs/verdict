@@ -1,0 +1,23 @@
+---
+import type { Lang } from "../i18n/routes";
+import type { Graph, Question } from "../lib/graph";
+import QuestionRow from "./QuestionRow.astro";
+
+interface Props {
+  lang: Lang;
+  g: Graph;
+  qs: Question[];
+  notes?: Record<string, string>;
+}
+const { lang, g, qs, notes = {} } = Astro.props;
+---
+<ul class="qlist">
+  {qs.map((q) => <QuestionRow lang={lang} q={q} g={g} note={notes[q.id]} />)}
+</ul>
+<style>
+  .qlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

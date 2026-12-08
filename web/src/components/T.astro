@@ -1,0 +1,17 @@
+---
+// Localized text. Falls back to English and marks it lang="en" so screen readers switch voice.
+import type { LocalText } from "../content.config";
+import type { Lang } from "../i18n/routes";
+import { pick } from "../i18n/text";
+
+interface Props {
+  t: LocalText;
+  lang: Lang;
+  as?: "span" | "p";
+  class?: string;
+}
+const { t, lang, as = "span", class: cls } = Astro.props;
+const p = pick(t, lang);
+const mark = p.lang !== lang ? p.lang : undefined;
+---
+{as === "p" ? <p class={cls} lang={mark}>{p.text}</p> : mark || cls ? <span class={cls} lang={mark}>{p.text}</span> : p.text}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bock-cote",
+    "name": "Mathieu Bock-Côté",
+    "kind": "commentator",
+    "role": {
+      "en": "Media commentator, Journal de Montréal"
+    }
+  },
+  {
+    "id": "sergakis",
+    "name": "Peter Sergakis",
+    "kind": "voice",
+    "role": {
+      "en": "Property owners' group (Union des payeurs de taxes foncières), as named by Noovo"
+    }
+  },
+  {
+    "id": "martinez-ferrada",
+    "name": "Soraya Martinez Ferrada",
+    "kind": "politician",
+    "role": {
+      "en": "Mayor of Montréal"
+    }
+  },
+  {
+    "id": "alneus",
+    "name": "Ericka Alneus",
+    "kind": "politician",
+    "role": {
+      "en": "Leader of Projet Montréal, as named by La Presse+"
+    }
+  },
+  {
+    "id": "freeland",
+    "name": "Chrystia Freeland",
+    "kind": "politician",
+    "role": {
+      "en": "Federal finance minister when Budget 2021 was tabled"
+    }
+  },
+  {
+    "id": "canadian-heritage",
+    "name": "Canadian Heritage",
+    "kind": "politician",
+    "role": {
+      "en": "Federal government department (briefing note for the minister)"
+    }
+  },
+  {
+    "id": "darveau",
+    "name": "Emilie Darveau",
+    "kind": "voice",
+    "role": {
+      "en": "Bravo Musique, label of Lou-Adriane Cassidy"
+    }
+  },
+  {
+    "id": "cbc-news",
+    "name": "CBC News",
+    "kind": "commentator",
+    "role": {
+      "en": "News outlet (a headline, no named author)"
+    }
+  }
+]

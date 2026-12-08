@@ -1,0 +1,17 @@
+---
+// "/" sends readers to the language their browser asks for first. French when neither is listed.
+export const prerender = false;
+
+const header = Astro.request.headers.get("accept-language") ?? "";
+const ranked = header
+  .split(",")
+  .map((part) => {
+    const [tag = "", ...params] = part.trim().toLowerCase().split(";");
+    const q = Number(params.find((p) => p.trim().startsWith("q="))?.split("=")[1] ?? 1);
+    return { base: tag.split("-")[0], q: Number.isFinite(q) ? q : 0 };
+  })
+  .filter((x) => x.base === "fr" || x.base === "en")
+  .sort((a, b) => b.q - a.q);
+const lang = ranked[0]?.base ?? "fr";
+return Astro.redirect(`/${lang}/`, 302);
+---

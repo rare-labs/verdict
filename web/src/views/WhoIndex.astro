@@ -1,0 +1,74 @@
+---
+import Rules from "../components/Rules.astro";
+import T from "../components/T.astro";
+import { href, type Lang, other } from "../i18n/routes";
+import { useT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { loadGraph } from "../lib/graph";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const g = await loadGraph();
+const kinds = ["politician", "commentator", "voice"] as const;
+---
+<Base
+  lang={lang}
+  title={t("who.title")}
+  description={t("who.lede")}
+  alt={href(other(lang), "who")}
+  section="who"
+  crumbs={[{ label: t("crumbs.home"), href: href(lang, "home") }, { label: t("who.title") }]}
+>
+  <section class="wrap">
+    <h1>{t("who.title")}</h1>
+    <p class="lede">{t("who.lede")}</p>
+    <div class="rules-wrap"><Rules lang={lang} /></div>
+  </section>
+  {
+    kinds.map((k) => {
+      const members = g.claimants.filter((c) => c.data.kind === k);
+      return (
+        members.length > 0 && (
+          <section class="wrap" aria-labelledby={`g-${k}`}>
+            <div class="sec-h"><h2 id={`g-${k}`}>{t(`who.group.${k}`)}</h2></div>
+            <ul class="grid-cards plain">
+              {members.map((c) => (
+                <li>
+                  <a class="card who" href={href(lang, "who", c.id)}>
+                    <b>{c.data.name}</b>
+                    <T class="small" t={c.data.role} lang={lang} />
+                    <span class="small n">{t("who.countPending", { n: g.claimsOfClaimant(c).length })}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })
+  }
+</Base>
+<style>
+  .rules-wrap {
+    margin-top: 1.25rem;
+  }
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card b {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--navy);
+  }
+  .card.who:hover {
+    border-color: var(--who-line);
+  }
+  .n {
+    margin-top: 0.4rem;
+  }
+</style>

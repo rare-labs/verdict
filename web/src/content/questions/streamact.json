@@ -1,0 +1,70 @@
+{
+  "id": "streamact",
+  "story": "streaming-law",
+  "place": "Canada",
+  "title": {
+    "en": "Did Canada's streaming law help Canadian artists?",
+    "fr": "La loi canadienne sur la diffusion continue en ligne a-t-elle aidé les artistes canadiens?"
+  },
+  "short": {
+    "en": "Streaming law helped"
+  },
+  "keywords": "streaming law online streaming act bill c-11 c11 crtc canadian content cancon music artists spotify streams share royalties base contribution netflix tax discoverability radio quota french loi diffusion continue en ligne musique artistes canadiens québec adisq spotify redevances quota radio contenu canadien",
+  "status": "open",
+  "statusText": {
+    "en": "Unclear: too early",
+    "fr": "Incertaine : trop tôt"
+  },
+  "estimate": 5,
+  "standalone": true,
+  "fact": false,
+  "replay": false,
+  "causes": [
+    "streaming-growth",
+    "app-recs",
+    "star-years",
+    "american-hits",
+    "us-pressure"
+  ],
+  "tileWho": {
+    "en": "Check #6 · Canada's streaming law"
+  },
+  "tracker": {
+    "today": 0.435,
+    "ticks": [
+      {
+        "x": 0,
+        "l": "Dec 6"
+      },
+      {
+        "x": 0.4768360864040661,
+        "l": "2027"
+      },
+      {
+        "x": 0.7226429479034308,
+        "l": "2028"
+      },
+      {
+        "x": 0.9691232528589582,
+        "l": "2029"
+      }
+    ],
+    "events": [
+      {
+        "x": 0,
+        "when": "Dec 6",
+        "est": 50,
+        "band": 34,
+        "why": "The question opens. We start at 50: we don't know yet."
+      },
+      {
+        "x": 0.3,
+        "when": "Dec 6",
+        "est": 5,
+        "band": 12,
+        "why": "No music rule from the law is in force yet, so it cannot have helped so far."
+      }
+    ],
+    "crowdNow": 0
+  }
+}

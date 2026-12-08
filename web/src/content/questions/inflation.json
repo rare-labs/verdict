@@ -1,0 +1,33 @@
+{
+  "id": "inflation",
+  "story": "tax-hike",
+  "place": "Montréal",
+  "title": {
+    "en": "Is the hike three times inflation?",
+    "fr": "La hausse vaut-elle trois fois l'inflation?"
+  },
+  "short": {
+    "en": "Three times inflation"
+  },
+  "keywords": "inflation three times prices broken promise trois fois prix promesse",
+  "status": "checked",
+  "statusText": {
+    "en": "Checked",
+    "fr": "Vérifiée"
+  },
+  "standalone": false,
+  "fact": true,
+  "replay": false,
+  "causes": [
+    "inflation-c"
+  ],
+  "tileWho": {
+    "en": "Ericka Alneus, leader of Projet Montréal, La Presse"
+  },
+  "quote": {
+    "fr": "« Trois fois l'inflation, c'est trois fois une promesse brisée. »",
+    "en": "\"Three times inflation is three times a broken promise.\"",
+    "source": "Ericka Alneus, Projet Montréal, quoted in La Presse+, Nov 2026",
+    "sourceId": "lpplus"
+  }
+}

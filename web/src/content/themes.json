@@ -1,0 +1,86 @@
+[
+  {
+    "id": "environment",
+    "order": 0,
+    "name": {
+      "en": "Environment",
+      "fr": "Environnement"
+    },
+    "blurb": {
+      "en": "Emissions, electric cars, heat pumps, and the climate targets provinces set for themselves."
+    },
+    "hub": false
+  },
+  {
+    "id": "money",
+    "order": 1,
+    "name": {
+      "en": "Money",
+      "fr": "Argent"
+    },
+    "blurb": {
+      "en": "Taxes, prices and public programs. What they really do to people and shops."
+    },
+    "hub": false
+  },
+  {
+    "id": "housing",
+    "order": 2,
+    "name": {
+      "en": "Housing",
+      "fr": "Logement"
+    },
+    "blurb": {
+      "en": "Where people live, what homes cost, and how they are heated."
+    },
+    "hub": false
+  },
+  {
+    "id": "transport",
+    "order": 3,
+    "name": {
+      "en": "Transport",
+      "fr": "Transport"
+    },
+    "blurb": {
+      "en": "Cars, bikes and streets."
+    },
+    "hub": false
+  },
+  {
+    "id": "family",
+    "order": 4,
+    "name": {
+      "en": "Family and work",
+      "fr": "Famille et travail"
+    },
+    "blurb": {
+      "en": "Childcare, jobs and the programs in between."
+    },
+    "hub": false
+  },
+  {
+    "id": "sports",
+    "order": 5,
+    "name": {
+      "en": "Sports",
+      "fr": "Sports"
+    },
+    "blurb": {
+      "en": "Leagues, teams and rules. What they really do to who plays and who watches."
+    },
+    "hub": true
+  },
+  {
+    "id": "music",
+    "order": 6,
+    "name": {
+      "en": "Music",
+      "fr": "Musique"
+    },
+    "blurb": {
+      "en": "Awards, streams and laws. What really moves an artist's audience, and who gets played and paid."
+    },
+    "hub": true
+  }
+]
