@@ -33,11 +33,13 @@ Other commands: `pnpm build` (type check + build), `pnpm lint`, `pnpm test` (Pla
 
 ## Votes
 
+- Guess first: readers see how others voted only after they vote. Every ballot has a "Not sure" choice that unlocks the results but stays out of the split.
 - Readers vote once per question per browser. The browser gets a random id in an httpOnly cookie; the database stores only an HMAC of it (`VOTE_SECRET`), never the cookie, an IP or an account.
 - One table in Cloudflare D1 (`web/migrations/0001_votes.sql`). A second vote from the same browser is ignored.
 - The split is hidden until a question has 20 votes (`VOTE_MIN_TO_SHOW`), in the page and in the API response.
 - A Cloudflare rate limit allows 12 vote requests per minute per IP, so a script can't mint a new cookie per vote.
-- Limits, plainly: someone can vote again from another browser or a private window. That's fine for "guess first", which is labelled as not a poll. Stronger options if needed: Cloudflare Turnstile on the vote, or sign-in.
+- Cloudflare Turnstile checks each vote's browser in the background. Votes that fail (no token, a rejected token, or Turnstile unreachable) still count, but in a separate "Votes we couldn't verify" line, shown once there are 20 of them (3 on dev). A lopsided split there usually means someone tried to stuff the ballot.
+- Limits, plainly: someone can vote again from another browser or a private window. Only sign-in would stop that.
 
 ## Environments
 
@@ -70,8 +72,11 @@ In Cloudflare, under Workers & Pages, choose Create, then Import a repository, a
 | Production branch | `main` | `main` |
 | Non-production branch builds | off | on, command `npx wrangler versions upload` |
 | Secret `VOTE_SECRET` | a long random string | a different long random string |
+| Secret `TURNSTILE_SECRET` | the widget's secret key | the same secret key |
 
-Set the secret under the Worker's Settings, then Variables and Secrets. Previews post their URL on each pull request. New database migrations: add a file to `web/migrations/`, then run `pnpm db:migrate:dev` before merging and `pnpm db:migrate:prod` after.
+Set the secrets under the Worker's Settings, then Variables and Secrets.
+
+Turnstile: in Cloudflare, open Turnstile, add a widget in Managed mode, and list the site's hostnames (the custom domain and both `workers.dev` addresses). Put its site key in `web/src/site-config.ts` and its secret key as `TURNSTILE_SECRET` on both Workers. Until then the code uses Cloudflare's test keys, which only work together: a real secret with the test site key would mark every vote unverified. Previews post their URL on each pull request. New database migrations: add a file to `web/migrations/`, then run `pnpm db:migrate:dev` before merging and `pnpm db:migrate:prod` after.
 
 ## Port status
 

@@ -65,6 +65,14 @@ const en = {
     "The chart of how our estimate moved is being rebuilt. The log below has every move and its reason.",
   "ballot.legend": "Guess first",
   "ballot.hint": "Vote to see how other readers guessed.",
+  "ballot.notSure": "Not sure",
+  "ballot.notSureOne": "{n} reader wasn't sure",
+  "ballot.notSureMany": "{n} readers weren't sure",
+  "ballot.unverifiedTitle": "Votes we couldn't verify",
+  "ballot.unverifiedNote":
+    "{votes} failed our check for automated traffic, so they're kept out of the split above. A lopsided split here usually means someone tried to push an answer.",
+  "ballot.unverifiedYou":
+    "We couldn't verify your browser, so your vote is counted with the unverified votes.",
   "ballot.vote": "Vote",
   "ballot.yourGuess": "your guess",
   "ballot.dataSays": "the data points here",
@@ -186,6 +194,14 @@ const fr: Dict = {
     "Le graphique de l'évolution de notre estimation est en reconstruction. Le journal ci-dessous donne chaque changement et sa raison.",
   "ballot.legend": "Devinez d'abord",
   "ballot.hint": "Votez pour voir ce que les autres lecteurs ont choisi.",
+  "ballot.notSure": "Je ne sais pas",
+  "ballot.notSureOne": "{n} lecteur ne savait pas",
+  "ballot.notSureMany": "{n} lecteurs ne savaient pas",
+  "ballot.unverifiedTitle": "Votes qu'on n'a pas pu vérifier",
+  "ballot.unverifiedNote":
+    "{votes} n'ont pas passé notre vérification anti-robots, alors on les garde hors de la répartition ci-dessus. Une répartition très inégale ici veut souvent dire que quelqu'un a tenté de pousser une réponse.",
+  "ballot.unverifiedYou":
+    "On n'a pas pu vérifier votre navigateur, alors votre vote est compté avec les votes non vérifiés.",
   "ballot.vote": "Voter",
   "ballot.yourGuess": "votre choix",
   "ballot.dataSays": "les données pointent ici",

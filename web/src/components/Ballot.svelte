@@ -1,11 +1,13 @@
 <script lang="ts">
 import { actions } from "astro:actions";
 import { onMount, tick } from "svelte";
+import { loadTurnstile } from "../lib/turnstile-client";
 
 type Option = { id: string; label: string; lang: string };
 type Strings = {
   legend: string;
   hint: string;
+  notSure: string;
   yourGuess: string;
   dataSays: string;
   results: string;
@@ -13,6 +15,11 @@ type Strings = {
   voteOne: string;
   voteMany: string;
   tooFew: string;
+  notSureOne: string;
+  notSureMany: string;
+  unverifiedTitle: string;
+  unverifiedNote: string;
+  unverifiedYou: string;
   error: string;
   sending: string;
   thanks: string;
@@ -29,6 +36,7 @@ let {
   badge,
   verdict,
   verdictLang,
+  sitekey,
   s,
 }: {
   question: string;
@@ -40,27 +48,54 @@ let {
   badge: string;
   verdict: string;
   verdictLang: string;
+  sitekey: string;
   s: Strings;
 } = $props();
 
-type Tally = { counts: Record<string, number>; total: number; min: number; mine: string | null };
+const NOT_SURE = "not-sure";
+type Split = { counts: Record<string, number>; total: number; min: number };
+type Tally = Split & {
+  notSure: number;
+  mine: string | null;
+  myVerified: boolean | null;
+  unverified: Split | null;
+};
 
 let phase: "ask" | "sending" | "done" = $state("ask");
 let tally: Tally | null = $state(null);
 let message = $state("");
 let failed = $state(false);
 let resultsHeading: HTMLElement | undefined = $state();
+let widgetBox: HTMLElement | undefined = $state();
+
+// Turnstile token for this vote. Null while the check runs, or if it failed.
+let token: string | null = null;
+let checkDone = false;
+let waiters: (() => void)[] = [];
+const settle = () => {
+  checkDone = true;
+  for (const w of waiters) w();
+  waiters = [];
+};
+/** Waits for the browser check, at most a few seconds. Voting never blocks on it. */
+const checked = (ms: number) =>
+  checkDone
+    ? Promise.resolve()
+    : new Promise<void>((r) => {
+        waiters.push(r);
+        setTimeout(r, ms);
+      });
 
 const fill = (tpl: string, vars: Record<string, string | number>) =>
   tpl.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 const nf = new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA");
 const pct = (n: number) => (lang === "fr" ? `${Math.round(n)}\u00a0%` : `${Math.round(n)}%`);
 const plural = new Intl.PluralRules(lang === "fr" ? "fr-CA" : "en-CA");
-const votes = (n: number) => fill(plural.select(n) === "one" ? s.voteOne : s.voteMany, { n: nf.format(n) });
-const share = (id: string) => {
-  if (!tally || tally.total < tally.min) return null;
-  return ((tally.counts[id] ?? 0) / tally.total) * 100;
-};
+const many = (n: number, one: string, other: string) =>
+  fill(plural.select(n) === "one" ? one : other, { n: nf.format(n) });
+const votes = (n: number) => many(n, s.voteOne, s.voteMany);
+const share = (split: Split, id: string) =>
+  split.total < split.min ? null : ((split.counts[id] ?? 0) / split.total) * 100;
 
 async function reveal(t: Tally, note: string) {
   tally = t;
@@ -76,6 +111,30 @@ onMount(async () => {
   if (data?.mine) {
     tally = data;
     phase = "done";
+    return;
+  }
+  try {
+    const ts = await loadTurnstile();
+    if (!widgetBox) return settle();
+    ts.render(widgetBox, {
+      sitekey,
+      action: "vote",
+      appearance: "interaction-only",
+      language: lang,
+      callback: (t: string) => {
+        token = t;
+        settle();
+      },
+      "expired-callback": () => {
+        token = null;
+      },
+      "error-callback": () => {
+        settle();
+        return true;
+      },
+    });
+  } catch {
+    settle(); // Script blocked or offline: the vote goes in unverified.
   }
 });
 
@@ -84,14 +143,17 @@ async function vote(option: string) {
   phase = "sending";
   failed = false;
   message = s.sending;
-  const { data, error } = await actions.vote({ question, option, lang });
+  await checked(5000);
+  const { data, error } = await actions.vote({ question, option, lang, token: token ?? undefined });
   if (error || !data) {
     phase = "ask";
     failed = true;
     message = s.error;
     return;
   }
-  await reveal(data, data.status === "already" ? s.already : s.thanks);
+  const note =
+    data.status === "already" ? s.already : data.myVerified ? s.thanks : `${s.thanks} ${s.unverifiedYou}`;
+  await reveal(data, note);
 }
 </script>
 
@@ -111,14 +173,19 @@ async function vote(option: string) {
             </button>
           </li>
         {/each}
+        <li>
+          <button type="button" class="opt unsure" onclick={() => vote(NOT_SURE)}>{s.notSure}</button>
+        </li>
       </ul>
     </fieldset>
+    <!-- Turnstile shows something here only if it needs the reader to click. -->
+    <div class="ts" bind:this={widgetBox}></div>
   {:else if tally}
     <section class="results" aria-labelledby="res-{question}">
       <h3 id="res-{question}" tabindex="-1" bind:this={resultsHeading}>{s.results}</h3>
       <ul class="bars">
         {#each options as o (o.id)}
-          {@const p = share(o.id)}
+          {@const p = share(tally, o.id)}
           <li class:mine={tally.mine === o.id} class:data={supported.includes(o.id)}>
             <span class="lab">
               <span lang={o.lang !== lang ? o.lang : undefined}>{o.label}</span>
@@ -136,7 +203,27 @@ async function vote(option: string) {
         {tally.total >= tally.min
           ? `${votes(tally.total)}. ${s.notPoll}`
           : fill(s.tooFew, { votes: votes(tally.total), min: tally.min })}
+        {#if tally.notSure > 0 || tally.mine === NOT_SURE}
+          <br /><span class:mine-text={tally.mine === NOT_SURE}>
+            {many(tally.notSure, s.notSureOne, s.notSureMany)}{#if tally.mine === NOT_SURE}<em> · {s.yourGuess}</em>{/if}
+          </span>
+        {/if}
       </p>
+      {#if tally.unverified && tally.unverified.total >= tally.unverified.min}
+        {@const u = tally.unverified}
+        <div class="unverified">
+          <h4>{s.unverifiedTitle}</h4>
+          <p>{fill(s.unverifiedNote, { votes: votes(u.total) })}</p>
+          <ul>
+            {#each options as o (o.id)}
+              <li>
+                <span lang={o.lang !== lang ? o.lang : undefined}>{o.label}</span>
+                <span class="un">{pct(share(u, o.id) ?? 0)}</span>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
       <div class="verdict">
         <p class="vb">{badge}</p>
         <p lang={verdictLang !== lang ? verdictLang : undefined}>{verdict}</p>
@@ -302,5 +389,54 @@ async function vote(option: string) {
       grid-column: 1 / -1;
       grid-row: 2;
     }
+  }
+  .opt.unsure {
+    border-style: dashed;
+    border-color: var(--muted-2);
+    color: var(--muted);
+    transform: none;
+    box-shadow: none;
+  }
+  .ts:empty {
+    display: none;
+  }
+  .ts {
+    margin-top: 0.75rem;
+  }
+  .mine-text em {
+    font-style: normal;
+    color: var(--blue);
+  }
+  .unverified {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1.6px dashed var(--muted-2);
+    border-radius: 4px 8px 5px 7px;
+    background: var(--soft);
+  }
+  .unverified h4 {
+    font-size: 1.05rem;
+  }
+  .unverified p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.3rem 0 0.5rem;
+  }
+  .unverified ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  .unverified li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  .un {
+    font: 600 1rem var(--font-label);
+    color: var(--muted);
   }
 </style>

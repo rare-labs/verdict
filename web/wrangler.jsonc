@@ -21,9 +21,12 @@
   "ratelimits": [{ "name": "VOTE_LIMITER", "namespace_id": "1001", "simple": { "limit": 12, "period": 60 } }],
   "vars": {
     // Below this many votes, the ballot shows the count but not the split.
-    "VOTE_MIN_TO_SHOW": "20"
+    "VOTE_MIN_TO_SHOW": "20",
+    // Votes that fail the Turnstile check get their own line once there are this many.
+    "UNVERIFIED_MIN_TO_SHOW": "20"
   },
-  // Secret, not in this file: VOTE_SECRET, set on each Worker (README). Locally: .dev.vars
+  // Secrets, not in this file: VOTE_SECRET and TURNSTILE_SECRET, set on each Worker (README).
+  // Locally: .dev.vars
   "env": {
     "dev": {
       // Bindings and vars are not inherited by environments, so all three are repeated.
@@ -40,7 +43,7 @@
         { "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
       ],
       // Show the split from 3 votes so testers see results on previews.
-      "vars": { "VOTE_MIN_TO_SHOW": "3" }
+      "vars": { "VOTE_MIN_TO_SHOW": "3", "UNVERIFIED_MIN_TO_SHOW": "3" }
     }
   }
 }
