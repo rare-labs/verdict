@@ -7,7 +7,8 @@
     "fr": "Les subventions expliquent-elles l'avance des Maritimes en thermopompes?"
   },
   "short": {
-    "en": "Rebates drove heat pumps"
+    "en": "Rebates drove heat pumps",
+    "fr": "Les subventions ont lancé les thermopompes"
   },
   "keywords": "heat pump heat pumps heating maritimes pei nova scotia new brunswick rebate thermopompe thermopompes chauffage maritimes subvention",
   "status": "open",
@@ -24,47 +25,55 @@
     "fuel-prices"
   ],
   "tileWho": {
-    "en": "Our question · 36% of PEI homes heat with one"
+    "en": "Our question · 36% of PEI homes heat with one",
+    "fr": "Notre question · 36 % des maisons de l'Î.-P.-É. se chauffent ainsi"
   },
   "whyAsk": {
     "text": {
-      "en": "In 2023, a heat pump was the main heating in 36% of homes in Prince Edward Island, 27% in New Brunswick and 25% in Nova Scotia. For Canada as a whole it was 8%. Was it the rebates, or something else?"
+      "en": "In 2023, a heat pump was the main heating in 36% of homes in Prince Edward Island, 27% in New Brunswick and 25% in Nova Scotia. For Canada as a whole it was 8%. Was it the rebates, or something else?",
+      "fr": "En 2023, une thermopompe était le chauffage principal de 36 % des maisons de l'Île-du-Prince-Édouard, de 27 % au Nouveau-Brunswick et de 25 % en Nouvelle-Écosse. Pour l'ensemble du Canada, c'était 8 %. Est-ce grâce aux subventions, ou à autre chose?"
     },
     "source": "hp"
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: why do the Maritimes lead on heat pumps?"
+      "en": "Before you see what we found: why do the Maritimes lead on heat pumps?",
+      "fr": "Avant de voir ce qu'on a trouvé : pourquoi les Maritimes sont-elles en tête pour les thermopompes?"
     },
     "options": [
       {
         "id": "rebates",
         "label": {
-          "en": "Rebates"
+          "en": "Rebates",
+          "fr": "Les subventions"
         }
       },
       {
         "id": "oil",
         "label": {
-          "en": "Getting off heating oil"
+          "en": "Getting off heating oil",
+          "fr": "Sortir du mazout"
         }
       },
       {
         "id": "power",
         "label": {
-          "en": "Electricity prices"
+          "en": "Electricity prices",
+          "fr": "Le prix de l'électricité"
         }
       },
       {
         "id": "winter",
         "label": {
-          "en": "Milder winters"
+          "en": "Milder winters",
+          "fr": "Des hivers plus doux"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -74,10 +83,12 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "We have not tested this one yet. The lead is real and large. What caused it is open."
+      "en": "We have not tested this one yet. The lead is real and large. What caused it is open.",
+      "fr": "On n'a pas encore testé celle-ci. L'avance est réelle et grande. Ce qui l'a causée reste ouvert."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. We test it next."
+      "en": "You were with the {pct}% who said {label}. We test it next.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. On la teste ensuite."
     }
   },
   "tracker": {
@@ -108,7 +119,8 @@
         "band": 34,
         "crowd": 56,
         "why": "The question opens. We start at 50: we don't know yet.",
-        "src": "hp"
+        "src": "hp",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
@@ -117,7 +129,8 @@
         "band": 34,
         "crowd": 55,
         "why": "Not tested yet. We need each province's rebate start dates next to the survey, which runs every two years. Other things may matter as much, like how homes were heated before.",
-        "src": "hp"
+        "src": "hp",
+        "whyFr": "Pas encore testée. Il nous faut les dates de début des subventions de chaque province, à côté de l'enquête, qui a lieu aux deux ans. D'autres facteurs peuvent compter autant, comme la façon dont les maisons étaient chauffées avant."
       }
     ],
     "future": [
@@ -126,7 +139,9 @@
         "when": "2027",
         "what": "Next results of the household survey behind these numbers (it runs every two years).",
         "sure": "expected, date not announced",
-        "src": "hp"
+        "src": "hp",
+        "whatFr": "Prochains résultats de l'enquête auprès des ménages derrière ces chiffres (elle a lieu aux deux ans).",
+        "sureFr": "attendu, date non annoncée"
       }
     ],
     "annotations": [
@@ -134,7 +149,8 @@
         "i": 0,
         "t": "Dec 6: question opens",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "6 déc. : la question s'ouvre"
       }
     ],
     "yLabel": "How sure we are rebates explain the lead",
@@ -156,7 +172,8 @@
         2015,
         2017
       ],
-      "note": "Faint bars: Statistics Canada says use with caution. From 2023 the survey also counts mini-split heat pumps separately (another 5% in PEI, not added here). Source: Statistics Canada, table 38-10-0286-01."
+      "note": "Faint bars: Statistics Canada says use with caution. From 2023 the survey also counts mini-split heat pumps separately (another 5% in PEI, not added here). Source: Statistics Canada, table 38-10-0286-01.",
+      "titleFr": "À quoi ressemblent les données : maisons de l'Île-du-Prince-Édouard dont le chauffage principal est une thermopompe"
     },
     "diagram": "hp",
     "follow": {

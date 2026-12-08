@@ -7,7 +7,8 @@
     "fr": "Les garderies à 5 $ ont-elles fait travailler plus de mères au Québec?"
   },
   "short": {
-    "en": "Daycare worked"
+    "en": "Daycare worked",
+    "fr": "La garderie a fonctionné"
   },
   "keywords": "daycare childcare moms mothers women jobs work employment cpe garderie garderies mères femmes emploi travail",
   "status": "called",
@@ -23,7 +24,8 @@
     "economy"
   ],
   "tileWho": {
-    "en": "Replay · Federal Budget 2021 claim"
+    "en": "Replay · Federal Budget 2021 claim",
+    "fr": "Reprise · Affirmation du budget fédéral 2021"
   },
   "quote": {
     "en": "\"At the time the Québec Educational Childcare Act was instituted in 1997, women's labour force participation rate in Quebec was four percentage points lower than the rest of Canada. Today it is four points higher.\"",
@@ -32,37 +34,43 @@
   },
   "ballot": {
     "ask": {
-      "en": "Before the replay: what got more Québec moms into jobs after 1997?"
+      "en": "Before the replay: what got more Québec moms into jobs after 1997?",
+      "fr": "Avant la reprise : qu'est-ce qui a amené plus de mères québécoises au travail après 1997?"
     },
     "options": [
       {
         "id": "daycare",
         "label": {
-          "en": "Cheap daycare"
+          "en": "Cheap daycare",
+          "fr": "Les garderies pas chères"
         }
       },
       {
         "id": "kinder",
         "label": {
-          "en": "Full-day kindergarten"
+          "en": "Full-day kindergarten",
+          "fr": "La maternelle à temps plein"
         }
       },
       {
         "id": "school",
         "label": {
-          "en": "More women finishing school"
+          "en": "More women finishing school",
+          "fr": "Plus de femmes diplômées"
         }
       },
       {
         "id": "economy",
         "label": {
-          "en": "A good economy"
+          "en": "A good economy",
+          "fr": "Une bonne économie"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -74,13 +82,16 @@
       "fr": "PROBABLEMENT CAUSAL"
     },
     "verdict": {
-      "en": "Cheap daycare helped: about 5 extra moms out of 100 had a job. But full-day kindergarten came in the same 1997 plan, so it shares the credit. Like two pills taken the same morning."
+      "en": "Cheap daycare helped: about 5 extra moms out of 100 had a job. But full-day kindergarten came in the same 1997 plan, so it shares the credit. Like two pills taken the same morning.",
+      "fr": "Les garderies pas chères ont aidé : environ 5 mères de plus sur 100 avaient un emploi. Mais la maternelle à temps plein est arrivée dans le même plan de 1997, alors elle partage le mérite. Comme deux pilules prises le même matin."
     },
     "shareYes": {
-      "en": "You were with the {pct}% who said cheap daycare. The data agrees, with a catch."
+      "en": "You were with the {pct}% who said cheap daycare. The data agrees, with a catch.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit les garderies pas chères. Les données vont dans ce sens, avec une nuance."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. The data points to cheap daycare, sharing credit with kindergarten."
+      "en": "You were with the {pct}% who said {label}. The data points to cheap daycare, sharing credit with kindergarten.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. Les données pointent vers les garderies pas chères, qui partagent le mérite avec la maternelle."
     }
   },
   "tracker": {
@@ -123,7 +134,8 @@
         "band": 34,
         "crowd": 60,
         "why": "Québec makes daycare $5 a day. Before this, Québec was 2 or 3 moms out of 100 behind the rest of Canada. We start at 50.",
-        "src": "statcan"
+        "src": "statcan",
+        "whyFr": "Le Québec fixe la garderie à 5 $ par jour. Avant, le Québec avait 2 ou 3 mères sur 100 de retard sur le reste du Canada. On part de 50."
       },
       {
         "x": 0.1016949152542373,
@@ -132,7 +144,8 @@
         "band": 30,
         "crowd": 66,
         "why": "Québec catches up. The gap with the rest of Canada closes.",
-        "src": "statcan"
+        "src": "statcan",
+        "whyFr": "Le Québec rattrape. L'écart avec le reste du Canada se referme."
       },
       {
         "x": 0.1694915254237288,
@@ -141,7 +154,8 @@
         "band": 26,
         "crowd": 72,
         "why": "Québec pulls ahead: about 3 more moms out of 100 have a job than in the rest of Canada.",
-        "src": "statcan"
+        "src": "statcan",
+        "whyFr": "Le Québec passe devant : environ 3 mères de plus sur 100 ont un emploi que dans le reste du Canada."
       },
       {
         "x": 0.2711864406779661,
@@ -150,7 +164,8 @@
         "band": 22,
         "crowd": 77,
         "why": "Daycare has reached most young kids. Québec is about 5 moms out of 100 ahead.",
-        "src": "statcan"
+        "src": "statcan",
+        "whyFr": "La garderie rejoint la plupart des jeunes enfants. Le Québec a environ 5 mères sur 100 d'avance."
       },
       {
         "x": 0.3728813559322034,
@@ -159,7 +174,8 @@
         "band": 15,
         "crowd": 81,
         "why": "Two careful studies, using detail on real families, find more Québec moms working because of the program.",
-        "src": "bgm"
+        "src": "bgm",
+        "whyFr": "Deux études rigoureuses, à partir de données sur de vraies familles, trouvent plus de mères québécoises au travail grâce au programme."
       },
       {
         "x": 0.6779661016949152,
@@ -168,7 +184,8 @@
         "band": 11,
         "crowd": 84,
         "why": "An economist finds the program explains about 60% of the rise in work for Québec women aged 20 to 44. Real, but not all of it.",
-        "src": "fortin"
+        "src": "fortin",
+        "whyFr": "Un économiste trouve que le programme explique environ 60 % de la hausse de l'emploi chez les Québécoises de 20 à 44 ans. Réel, mais pas tout."
       },
       {
         "x": 0.8135593220338984,
@@ -177,7 +194,8 @@
         "band": 11,
         "crowd": 87,
         "why": "The federal budget gives daycare all the credit. A claim is not evidence. The line does not move.",
-        "src": "budget21"
+        "src": "budget21",
+        "whyFr": "Le budget fédéral donne tout le mérite aux garderies. Une affirmation n'est pas une preuve. La ligne ne bouge pas."
       },
       {
         "x": 0.9966101694915285,
@@ -186,7 +204,8 @@
         "band": 7,
         "crowd": 88,
         "why": "Our own check: about 5 extra moms out of 100 had a job, compared with other provinces in the same years. Moms of older kids did not jump the same way. Line crosses 90%.",
-        "src": "statcan"
+        "src": "statcan",
+        "whyFr": "Notre propre vérification : environ 5 mères de plus sur 100 avaient un emploi, comparé aux autres provinces pendant les mêmes années. Les mères d'enfants plus âgés n'ont pas fait le même bond. La ligne dépasse 90 %."
       }
     ],
     "future": [],
@@ -195,32 +214,37 @@
         "i": 0,
         "t": "1997: $5 daycare starts",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "1997 : début des garderies à 5 $"
       },
       {
         "i": 4,
         "t": "2008: careful studies agree",
         "a": "start",
-        "y": 64
+        "y": 64,
+        "tFr": "2008 : des études rigoureuses concordent"
       },
       {
         "i": 5,
         "t": "2017: about 60% of the rise",
         "a": "end",
-        "y": 74
+        "y": 74,
+        "tFr": "2017 : environ 60 % de la hausse"
       },
       {
         "i": 6,
         "t": "2021: speech only",
         "a": "start",
-        "y": 74
+        "y": 74,
+        "tFr": "2021 : seulement un discours"
       }
     ],
     "yLabel": "How sure we are cheap daycare helped",
     "axisNote": "Replay: the line we would have drawn, year by year, set with hindsight.",
     "strip": {
       "title": "What the data looks like: extra Québec moms with a job, out of 100, compared with the rest of Canada",
-      "kind": "gap"
+      "kind": "gap",
+      "titleFr": "À quoi ressemblent les données : mères québécoises de plus en emploi, sur 100, comparé au reste du Canada"
     },
     "diagram": "daycare",
     "follow": {

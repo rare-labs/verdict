@@ -16,14 +16,32 @@ interface Props {
 }
 const { lang, id, diagram } = Astro.props;
 const { t } = useT(lang);
-const D = (diagrams as unknown as Record<string, Diagram>)[diagram];
-if (!D) throw new Error(`No diagram "${diagram}" for question ${id}`);
+type Fr = { lFr?: string[]; subFr?: string; capFr?: string };
+const raw = (diagrams as unknown as Record<string, Diagram>)[diagram];
+if (!raw) throw new Error(`No diagram "${diagram}" for question ${id}`);
+// French labels and captions sit next to the English ones (lFr, subFr, capFr).
+function fr<T>(x: unknown, key: keyof Fr, fallback: T): T {
+  return ((x as Fr)[key] as T | undefined) ?? fallback;
+}
+const D: Diagram =
+  lang === "en"
+    ? raw
+    : {
+        ...raw,
+        ...(raw.tray ? { tray: { ...raw.tray, cap: fr(raw.tray, "capFr", raw.tray.cap) } } : {}),
+        nodes: raw.nodes.map((n) => ({
+          ...n,
+          l: fr(n, "lFr", n.l),
+          ...(n.sub ? { sub: fr(n, "subFr", n.sub) } : {}),
+        })),
+        steps: raw.steps.map((s) => ({ ...s, cap: fr(s, "capFr", s.cap) })),
+      };
 const seed = seedOf(`${id}:diagram`);
 const tested = t("dg.tested");
 const svg = await renderFigure(seed, (host) => drawDiagram(host, D, tested));
 const name = new Map(D.nodes.map((n) => [n.id, n.l.join(" ")]));
-// Diagram labels are English until the content is translated.
-const contentLang = lang === "en" ? undefined : "en";
+// Mark the text English where a French version is still missing.
+const contentLang = lang === "en" || raw.steps.every((s) => (s as Fr).capFr) ? undefined : "en";
 const keys: [DEdge["type"], string][] = [
   ["tested", t("dg.keyTested")],
   ["other", t("dg.keyOther")],

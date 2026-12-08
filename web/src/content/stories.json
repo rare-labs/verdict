@@ -11,7 +11,8 @@
       "housing"
     ],
     "blurb": {
-      "en": "Four claims about the hike, followed like an election night tracker."
+      "en": "Four claims about the hike, followed like an election night tracker.",
+      "fr": "Quatre affirmations sur la hausse, suivies comme une soirée électorale."
     }
   },
   {
@@ -26,7 +27,8 @@
       "money"
     ],
     "blurb": {
-      "en": "A finished question: how the line would have moved from 1997 to today."
+      "en": "A finished question: how the line would have moved from 1997 to today.",
+      "fr": "Une question terminée : comment la ligne aurait bougé de 1997 à aujourd'hui."
     }
   },
   {
@@ -41,7 +43,8 @@
       "money"
     ],
     "blurb": {
-      "en": "Do new lanes hurt the shops on the street? Not tested yet."
+      "en": "Do new lanes hurt the shops on the street? Not tested yet.",
+      "fr": "Les nouvelles pistes nuisent-elles aux commerces de la rue? Pas encore testé."
     }
   },
   {
@@ -55,7 +58,8 @@
       "environment"
     ],
     "blurb": {
-      "en": "Each province against the goal it set for itself, using the latest national inventory."
+      "en": "Each province against the goal it set for itself, using the latest national inventory.",
+      "fr": "Chaque province face à la cible qu'elle s'est fixée, selon le plus récent inventaire national."
     }
   },
   {
@@ -71,7 +75,8 @@
       "money"
     ],
     "blurb": {
-      "en": "Electric cars went from under 2% to 31% of new vehicles in Québec. Then the rebates shrank."
+      "en": "Electric cars went from under 2% to 31% of new vehicles in Québec. Then the rebates shrank.",
+      "fr": "Les voitures électriques sont passées de moins de 2 % à 31 % des véhicules neufs au Québec. Puis les subventions ont diminué."
     }
   },
   {
@@ -86,7 +91,8 @@
       "housing"
     ],
     "blurb": {
-      "en": "Prince Edward Island heats more homes with heat pumps than any other province."
+      "en": "Prince Edward Island heats more homes with heat pumps than any other province.",
+      "fr": "L'Île-du-Prince-Édouard chauffe plus de maisons à la thermopompe que toute autre province."
     }
   },
   {
@@ -101,7 +107,8 @@
       "family"
     ],
     "blurb": {
-      "en": "Did the PWHL get more girls into hockey? Girls were already signing up faster before the league began."
+      "en": "Did the PWHL get more girls into hockey? Girls were already signing up faster before the league began.",
+      "fr": "La LPHF a-t-elle amené plus de filles au hockey? Les inscriptions de filles augmentaient déjà plus vite avant le lancement de la ligue."
     }
   },
   {
@@ -115,7 +122,8 @@
       "music"
     ],
     "blurb": {
-      "en": "Félix and Juno wins against nominees who lost. A short spike is real. A lasting boost is not shown."
+      "en": "Félix and Juno wins against nominees who lost. A short spike is real. A lasting boost is not shown.",
+      "fr": "Les gagnants des Félix et des Juno comparés aux finalistes qui ont perdu. Un pic de courte durée est réel. Un effet durable n'est pas démontré."
     }
   },
   {
@@ -129,7 +137,8 @@
       "music"
     ],
     "blurb": {
-      "en": "Did the 2023 Online Streaming Act help Canadian artists? Too early to say: no music rule has started."
+      "en": "Did the 2023 Online Streaming Act help Canadian artists? Too early to say: no music rule has started.",
+      "fr": "La Loi sur la diffusion continue en ligne de 2023 a-t-elle aidé les artistes canadiens? Trop tôt pour le dire : aucune règle sur la musique n'est encore en vigueur."
     }
   }
 ]

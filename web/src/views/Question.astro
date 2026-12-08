@@ -9,6 +9,7 @@ import QuestionList from "../components/QuestionList.astro";
 import T from "../components/T.astro";
 import insightsByQ from "../data/legacy/insights.json";
 import { legacyQ } from "../draw/adapt";
+import { localDate, localField } from "../i18n/dates";
 import { href, type Lang, other } from "../i18n/routes";
 import { pick, tx } from "../i18n/text";
 import { useT } from "../i18n/ui";
@@ -32,8 +33,11 @@ const claims = g.claimsOfQuestion(q);
 const related = g.related(q);
 const tone = estimateTone(q);
 
-// The tracker log is English-only for now; mark it so screen readers read it in English.
-const logLang = lang === "en" ? undefined : "en";
+// The log has French versions (whyFr, whatFr…). Mark English only where one is missing.
+const allFr = (d.tracker?.events ?? []).every((e) => typeof (e as { whyFr?: unknown }).whyFr === "string");
+const logLang = lang === "en" || allFr ? undefined : "en";
+// The infographic panels from the prototype are still English.
+const panelLang = lang === "en" ? undefined : "en";
 const events = (d.tracker?.events ?? []).map((e, i, all) => ({
   ...e,
   delta: i === 0 ? null : e.est - (all[i - 1]?.est ?? e.est),
@@ -50,7 +54,8 @@ const sources = [...srcIds].map((s) => g.source(s)).filter((s) => s !== undefine
 const tracker = d.tracker as unknown as
   | (import("../draw/estimate").Tracker & { diagram?: string })
   | undefined;
-const strip = (d.tracker as { strip?: { title: string } } | undefined)?.strip;
+const rawStrip = (d.tracker as { strip?: { title: string; titleFr?: string } } | undefined)?.strip;
+const strip = rawStrip && { title: localField(rawStrip, "title", lang) };
 const lq = legacyQ(q);
 // The prototype's infographic panels for this question, with their drawing.
 const INS_DRAW: Record<string, string> = {
@@ -156,9 +161,9 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
         {
           events.map((e, i) => (
             <li data-i={i}>
-              <span class="when">{e.when}</span>
+              <span class="when">{localDate(e.when, lang)}</span>
               <span class="move num tone-open">{e.delta === null ? `${e.est}` : signed(e.delta)}</span>
-              <span class="why">{e.why}</span>
+              <span class="why">{localField(e, "why", lang)}</span>
             </li>
           ))
         }
@@ -170,10 +175,10 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
             <ul class="log next" lang={logLang}>
               {d.tracker.future.map((f) => (
                 <li>
-                  <span class="when">{f.when}</span>
+                  <span class="when">{localDate(f.when, lang)}</span>
                   <span class="why">
-                    {f.what}
-                    {f.sure && <span class="tag"> · {f.sure}</span>}
+                    {localField(f, "what", lang)}
+                    {f.sure && <span class="tag"> · {localField(f, "sure", lang)}</span>}
                   </span>
                 </li>
               ))}
@@ -188,7 +193,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
       <section class="wrap stripsec" aria-labelledby="strip-h">
         <div class="sec-h">
           <p class="kick">{t("strip.data")}</p>
-          <h2 id="strip-h" lang={logLang}>{strip.title.replace(/^What the data looks like: /, "")}</h2>
+          <h2 id="strip-h" lang={logLang}>{strip.title.replace(/^(What the data looks like|À quoi ressemblent les données)[ \u00a0]?: /, "")}</h2>
         </div>
         <Drawing name="strip" seed={q.id} data={{ q: lq }} animate label={strip.title} labelLang={logLang} />
       </section>
@@ -196,7 +201,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
   }
   {
     insights.map((ins) => (
-      <section class:list={["wrap ins", ins.cls]} lang={logLang}>
+      <section class:list={["wrap ins", ins.cls]} lang={panelLang}>
         <Fragment set:html={ins.before} />
         {ins.name && <Drawing name={ins.name} seed={q.id} data={{ q: lq }} animate class="iart" />}
         <Fragment set:html={ins.after} />

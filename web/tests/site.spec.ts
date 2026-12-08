@@ -211,3 +211,12 @@ test("long-form checks show the full write-up with its charts and method notes",
     await expect(page.locator("#method summary")).toBeVisible();
   }
 });
+
+test("French question pages read in French: log, dates and diagram", async ({ page }) => {
+  await page.goto("/fr/questions/families/");
+  await expect(page.locator(".log").first()).not.toHaveAttribute("lang", "en");
+  await expect(page.locator(".log li .when").first()).toContainText("nov.");
+  await expect(page.locator(".log li .why").first()).toContainText("La question s'ouvre");
+  await page.locator(".astext summary").first().click();
+  await expect(page.locator(".astext ol li").first()).toContainText("On part de ce qu'on observe");
+});

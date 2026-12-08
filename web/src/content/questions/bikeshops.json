@@ -7,7 +7,8 @@
     "fr": "Les nouvelles pistes cyclables nuisent-elles aux commerces de la rue?"
   },
   "short": {
-    "en": "Bike lanes hurt shops"
+    "en": "Bike lanes hurt shops",
+    "fr": "Les pistes nuisent aux commerces"
   },
   "keywords": "bike lanes bikes cycling bicycle rev saint-denis shops parking street vélo vélos piste pistes cyclables commerces stationnement rue",
   "status": "open",
@@ -25,47 +26,55 @@
     "pandemic"
   ],
   "tileWho": {
-    "en": "Our question · Montréal streets"
+    "en": "Our question · Montréal streets",
+    "fr": "Notre question · Les rues de Montréal"
   },
   "whyAsk": {
     "text": {
-      "en": "When a street gets a bike lane, some shop owners worry about losing parking and customers. Others say more people walk and bike by. We want to test it street by street."
+      "en": "When a street gets a bike lane, some shop owners worry about losing parking and customers. Others say more people walk and bike by. We want to test it street by street.",
+      "fr": "Quand une rue obtient une piste cyclable, certains commerçants craignent de perdre stationnement et clients. D'autres disent que plus de gens passent à pied et à vélo. On veut le tester rue par rue."
     },
     "source": "vdm"
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: what empties shops on a Montréal street?"
+      "en": "Before you see what we found: what empties shops on a Montréal street?",
+      "fr": "Avant de voir ce qu'on a trouvé : qu'est-ce qui vide les commerces d'une rue de Montréal?"
     },
     "options": [
       {
         "id": "lane",
         "label": {
-          "en": "The bike lane"
+          "en": "The bike lane",
+          "fr": "La piste cyclable"
         }
       },
       {
         "id": "rent",
         "label": {
-          "en": "Rent"
+          "en": "Rent",
+          "fr": "Le loyer"
         }
       },
       {
         "id": "online",
         "label": {
-          "en": "Online shopping"
+          "en": "Online shopping",
+          "fr": "Les achats en ligne"
         }
       },
       {
         "id": "works",
         "label": {
-          "en": "Road work"
+          "en": "Road work",
+          "fr": "Les travaux routiers"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -75,10 +84,12 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "We have not tested this one yet. Your vote helps us pick what to test first."
+      "en": "We have not tested this one yet. Your vote helps us pick what to test first.",
+      "fr": "On n'a pas encore testé celle-ci. Votre vote nous aide à choisir quoi tester en premier."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. We test it next."
+      "en": "You were with the {pct}% who said {label}. We test it next.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. On la teste ensuite."
     }
   },
   "tracker": {
@@ -109,7 +120,8 @@
         "band": 34,
         "crowd": 62,
         "why": "The question opens. We start at 50: we don't know yet.",
-        "src": "vdm"
+        "src": "vdm",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
@@ -118,7 +130,8 @@
         "band": 34,
         "crowd": 61,
         "why": "Not tested yet. We need empty shop counts by street and year, before and after each lane.",
-        "src": "vdm"
+        "src": "vdm",
+        "whyFr": "Pas encore testée. Il nous faut le nombre de commerces vides par rue et par année, avant et après chaque piste."
       }
     ],
     "future": [
@@ -127,7 +140,9 @@
         "when": "2027",
         "what": "City's survey of empty shop spaces (yearly since 2021). Lets us compare streets with and without a new lane.",
         "sure": "expected, date not announced",
-        "src": "vdm"
+        "src": "vdm",
+        "whatFr": "Le relevé des locaux commerciaux vacants de la Ville (chaque année depuis 2021). Il permet de comparer les rues avec et sans nouvelle piste.",
+        "sureFr": "attendu, date non annoncée"
       }
     ],
     "annotations": [
@@ -135,7 +150,8 @@
         "i": 0,
         "t": "Dec 6: question opens",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "6 déc. : la question s'ouvre"
       }
     ],
     "yLabel": "How sure we are new lanes close shops",

@@ -6,7 +6,8 @@
       "y": 280,
       "w": 340,
       "h": 180,
-      "cap": "Here all along: these explain the steady flow"
+      "cap": "Here all along: these explain the steady flow",
+      "capFr": "Là depuis toujours : ils expliquent le flux régulier"
     },
     "nodes": [
       {
@@ -19,6 +20,10 @@
         "l": [
           "Families leave",
           "Montréal"
+        ],
+        "lFr": [
+          "Les familles quittent",
+          "Montréal"
         ]
       },
       {
@@ -30,6 +35,9 @@
         "h": 64,
         "l": [
           "2027 tax hike"
+        ],
+        "lFr": [
+          "Hausse de taxes 2027"
         ]
       },
       {
@@ -42,6 +50,10 @@
         "l": [
           "Years of",
           "unpaid repairs"
+        ],
+        "lFr": [
+          "Des années de",
+          "réparations reportées"
         ]
       },
       {
@@ -54,6 +66,10 @@
         "l": [
           "Cheaper, bigger homes",
           "in the suburbs"
+        ],
+        "lFr": [
+          "Des maisons plus grandes et",
+          "moins chères en banlieue"
         ]
       },
       {
@@ -65,6 +81,9 @@
         "h": 50,
         "l": [
           "Working from home"
+        ],
+        "lFr": [
+          "Le télétravail"
         ]
       },
       {
@@ -77,6 +96,10 @@
         "l": [
           "Money pressure",
           "on everyone"
+        ],
+        "lFr": [
+          "La pression financière",
+          "sur tout le monde"
         ]
       }
     ],
@@ -123,7 +146,8 @@
         "show": [
           "out"
         ],
-        "cap": "Start with what we watch: families leaving Montréal. About 24,000 people a year."
+        "cap": "Start with what we watch: families leaving Montréal. About 24,000 people a year.",
+        "capFr": "On part de ce qu'on observe : les familles qui quittent Montréal. Environ 24 000 personnes par année."
       },
       {
         "show": [
@@ -131,14 +155,16 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: the 2027 hike. $341 more a year for the average home. Read each arrow as \"this can push that.\""
+        "cap": "The link we test: the 2027 hike. $341 more a year for the average home. Read each arrow as \"this can push that.\"",
+        "capFr": "Le lien qu'on teste : la hausse de 2027. 341 $ de plus par année pour la maison moyenne. Lisez chaque flèche comme « ceci peut pousser cela »."
       },
       {
         "show": [
           "rep",
           "e2"
         ],
-        "cap": "Why the hike exists: $11.6 billion of repairs. It pushes the hike, not families, so its arrow stops at the hike."
+        "cap": "Why the hike exists: $11.6 billion of repairs. It pushes the hike, not families, so its arrow stops at the hike.",
+        "capFr": "Pourquoi la hausse existe : 11,6 milliards $ de réparations. Elles poussent la hausse, pas les familles, alors leur flèche s'arrête à la hausse."
       },
       {
         "show": [
@@ -148,7 +174,8 @@
           "e3",
           "e4"
         ],
-        "cap": "Here all along: cheaper, bigger homes, and working from home. They explain the steady 24,000 a year."
+        "cap": "Here all along: cheaper, bigger homes, and working from home. They explain the steady 24,000 a year.",
+        "capFr": "Là depuis toujours : des maisons plus grandes et moins chères, et le télétravail. Ils expliquent les 24 000 départs réguliers par année."
       },
       {
         "show": [
@@ -156,7 +183,8 @@
           "e5",
           "e6"
         ],
-        "cap": "Our biggest worry: hard times push both boxes. We only compare Montréal to its own past, so we can't take this out."
+        "cap": "Our biggest worry: hard times push both boxes. We only compare Montréal to its own past, so we can't take this out.",
+        "capFr": "Notre plus grande crainte : les temps durs poussent les deux boîtes. On compare Montréal seulement à son propre passé, alors on ne peut pas l'enlever."
       },
       {
         "dim": [
@@ -169,7 +197,8 @@
           "e2"
         ],
         "glow": "e1",
-        "cap": "Set aside: the steady causes explain the usual flow, not a jump. After past big hikes there was no jump. So the blue link looks small."
+        "cap": "Set aside: the steady causes explain the usual flow, not a jump. After past big hikes there was no jump. So the blue link looks small.",
+        "capFr": "Mis de côté : les causes régulières expliquent le flux habituel, pas un bond. Après les grosses hausses passées, il n'y a pas eu de bond. Le lien bleu semble donc petit."
       }
     ],
     "propSlots": [
@@ -198,7 +227,8 @@
       "y": 300,
       "w": 340,
       "h": 160,
-      "cap": "Mostly taken out by lining Québec up against other provinces in the same years"
+      "cap": "Mostly taken out by lining Québec up against other provinces in the same years",
+      "capFr": "Surtout retirées en comparant le Québec aux autres provinces pendant les mêmes années"
     },
     "nodes": [
       {
@@ -210,6 +240,9 @@
         "h": 64,
         "l": [
           "Moms with a job"
+        ],
+        "lFr": [
+          "Mères en emploi"
         ]
       },
       {
@@ -221,6 +254,9 @@
         "h": 64,
         "l": [
           "1997 family plan"
+        ],
+        "lFr": [
+          "Plan familial de 1997"
         ]
       },
       {
@@ -232,6 +268,9 @@
         "h": 60,
         "l": [
           "$5 daycare"
+        ],
+        "lFr": [
+          "Garderies à 5 $"
         ]
       },
       {
@@ -243,6 +282,9 @@
         "h": 60,
         "l": [
           "Full-day kindergarten"
+        ],
+        "lFr": [
+          "Maternelle à temps plein"
         ]
       },
       {
@@ -254,6 +296,9 @@
         "h": 50,
         "l": [
           "More women finishing school"
+        ],
+        "lFr": [
+          "Plus de femmes diplômées"
         ]
       },
       {
@@ -265,6 +310,9 @@
         "h": 50,
         "l": [
           "The economy"
+        ],
+        "lFr": [
+          "L'économie"
         ]
       },
       {
@@ -277,6 +325,10 @@
         "l": [
           "Other provinces",
           "catching up"
+        ],
+        "lFr": [
+          "Rattrapage des",
+          "autres provinces"
         ]
       }
     ],
@@ -329,7 +381,8 @@
         "show": [
           "out"
         ],
-        "cap": "Start with what we watch: moms of young kids who have a job."
+        "cap": "Start with what we watch: moms of young kids who have a job.",
+        "capFr": "On part de ce qu'on observe : les mères de jeunes enfants qui ont un emploi."
       },
       {
         "show": [
@@ -337,7 +390,8 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: $5 daycare. About 5 extra moms out of 100 had a job."
+        "cap": "The link we test: $5 daycare. About 5 extra moms out of 100 had a job.",
+        "capFr": "Le lien qu'on teste : les garderies à 5 $. Environ 5 mères de plus sur 100 avaient un emploi."
       },
       {
         "show": [
@@ -347,7 +401,8 @@
           "e3",
           "e4"
         ],
-        "cap": "The same 1997 plan also brought full-day kindergarten. Two pills the same morning: we can't split their credit."
+        "cap": "The same 1997 plan also brought full-day kindergarten. Two pills the same morning: we can't split their credit.",
+        "capFr": "Le même plan de 1997 a aussi amené la maternelle à temps plein. Deux pilules le même matin : on ne peut pas partager leur mérite."
       },
       {
         "show": [
@@ -357,7 +412,8 @@
           "e5",
           "e6"
         ],
-        "cap": "More schooling and the economy changed all over Canada, not only in Québec."
+        "cap": "More schooling and the economy changed all over Canada, not only in Québec.",
+        "capFr": "Les études et l'économie ont changé partout au Canada, pas seulement au Québec."
       },
       {
         "dim": [
@@ -368,14 +424,16 @@
           "e6"
         ],
         "glow": "e1",
-        "cap": "Lining Québec up against other provinces in the same years takes those shared changes out. They fade."
+        "cap": "Lining Québec up against other provinces in the same years takes those shared changes out. They fade.",
+        "capFr": "Comparer le Québec aux autres provinces pendant les mêmes années retire ces changements communs. Ils s'effacent."
       },
       {
         "show": [
           "catch",
           "e7"
         ],
-        "cap": "One leftover worry: some poorer provinces caught up with no cheap daycare. That is why the gain shrinks when we check harder."
+        "cap": "One leftover worry: some poorer provinces caught up with no cheap daycare. That is why the gain shrinks when we check harder.",
+        "capFr": "Une crainte reste : des provinces plus pauvres ont rattrapé sans garderies pas chères. C'est pourquoi le gain rétrécit quand on vérifie plus à fond."
       }
     ],
     "propSlots": [
@@ -410,6 +468,10 @@
         "l": [
           "Shops cut back",
           "or close"
+        ],
+        "lFr": [
+          "Les commerces réduisent",
+          "ou ferment"
         ]
       },
       {
@@ -421,6 +483,9 @@
         "h": 64,
         "l": [
           "Shop tax +5.4%"
+        ],
+        "lFr": [
+          "Taxe des commerces +5,4 %"
         ]
       }
     ],
@@ -437,7 +502,8 @@
         "show": [
           "out"
         ],
-        "cap": "What the claim is about: shops cutting back or closing."
+        "cap": "What the claim is about: shops cutting back or closing.",
+        "capFr": "Ce dont parle l'affirmation : des commerces qui réduisent ou ferment."
       },
       {
         "show": [
@@ -445,7 +511,8 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link to test: shop and office taxes up 5.4%. We have not drawn the other causes yet. Suggest one below."
+        "cap": "The link to test: shop and office taxes up 5.4%. We have not drawn the other causes yet. Suggest one below.",
+        "capFr": "Le lien à tester : les taxes des commerces et bureaux en hausse de 5,4 %. On n'a pas encore dessiné les autres causes. Proposez-en une plus bas."
       }
     ],
     "propSlots": [
@@ -480,6 +547,10 @@
         "l": [
           "Size of the",
           "2027 hike"
+        ],
+        "lFr": [
+          "Ampleur de la",
+          "hausse 2027"
         ]
       },
       {
@@ -492,6 +563,10 @@
         "l": [
           "Years of",
           "unpaid repairs"
+        ],
+        "lFr": [
+          "Des années de",
+          "réparations reportées"
         ]
       },
       {
@@ -504,6 +579,10 @@
         "l": [
           "Day-to-day budget",
           "+3.8%"
+        ],
+        "lFr": [
+          "Budget courant",
+          "+3,8 %"
         ]
       }
     ],
@@ -526,7 +605,8 @@
         "show": [
           "out"
         ],
-        "cap": "What we watch: how big the hike is. Now 6.5% for homes."
+        "cap": "What we watch: how big the hike is. Now 6.5% for homes.",
+        "capFr": "Ce qu'on observe : l'ampleur de la hausse. Maintenant 6,5 % pour les maisons."
       },
       {
         "show": [
@@ -534,14 +614,16 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link to test: the repair backlog. Its own fund is 1.8 of the 6.5 points."
+        "cap": "The link to test: the repair backlog. Its own fund is 1.8 of the 6.5 points.",
+        "capFr": "Le lien à tester : le retard d'entretien. Son propre fonds représente 1,8 des 6,5 points."
       },
       {
         "show": [
           "spend",
           "e2"
         ],
-        "cap": "Another push: the day-to-day budget grows 3.8%, to $7.95 billion."
+        "cap": "Another push: the day-to-day budget grows 3.8%, to $7.95 billion.",
+        "capFr": "Une autre poussée : le budget courant augmente de 3,8 %, à 7,95 milliards $."
       }
     ],
     "propSlots": [
@@ -576,6 +658,10 @@
         "l": [
           "Electric share",
           "of new cars"
+        ],
+        "lFr": [
+          "Part électrique",
+          "des voitures neuves"
         ]
       },
       {
@@ -587,6 +673,9 @@
         "h": 60,
         "l": [
           "Québec rebate"
+        ],
+        "lFr": [
+          "Subvention du Québec"
         ]
       },
       {
@@ -598,6 +687,9 @@
         "h": 60,
         "l": [
           "Federal rebate"
+        ],
+        "lFr": [
+          "Subvention fédérale"
         ]
       },
       {
@@ -609,6 +701,9 @@
         "h": 52,
         "l": [
           "Gas prices"
+        ],
+        "lFr": [
+          "Prix de l'essence"
         ]
       },
       {
@@ -620,6 +715,9 @@
         "h": 52,
         "l": [
           "Cheaper models"
+        ],
+        "lFr": [
+          "Modèles moins chers"
         ]
       },
       {
@@ -632,6 +730,10 @@
         "l": [
           "Rules for",
           "carmakers"
+        ],
+        "lFr": [
+          "Règles pour les",
+          "constructeurs"
         ]
       }
     ],
@@ -672,7 +774,8 @@
         "show": [
           "out"
         ],
-        "cap": "What we watch: the share of new vehicles that are electric."
+        "cap": "What we watch: the share of new vehicles that are electric.",
+        "capFr": "Ce qu'on observe : la part des véhicules neufs qui sont électriques."
       },
       {
         "show": [
@@ -680,14 +783,16 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: Québec's rebate, $7,000 in 2024, $0 in 2027."
+        "cap": "The link we test: Québec's rebate, $7,000 in 2024, $0 in 2027.",
+        "capFr": "Le lien qu'on teste : la subvention du Québec, 7 000 $ en 2024, 0 $ en 2027."
       },
       {
         "show": [
           "fed",
           "e2"
         ],
-        "cap": "Tied: the federal rebate stopped in January 2025, the same year Québec cut its own. Hard to split the credit."
+        "cap": "Tied: the federal rebate stopped in January 2025, the same year Québec cut its own. Hard to split the credit.",
+        "capFr": "Liées : la subvention fédérale a cessé en janvier 2025, l'année où le Québec a réduit la sienne. Difficile de partager le mérite."
       },
       {
         "show": [
@@ -696,14 +801,16 @@
           "e3",
           "e4"
         ],
-        "cap": "Also in play: gas prices and how many cheaper models were for sale."
+        "cap": "Also in play: gas prices and how many cheaper models were for sale.",
+        "capFr": "Aussi en jeu : le prix de l'essence et le nombre de modèles moins chers en vente."
       },
       {
         "show": [
           "rules",
           "e5"
         ],
-        "cap": "Our worry: Québec also has rules that push carmakers to sell electric. They change slowly, so they are hard to see."
+        "cap": "Our worry: Québec also has rules that push carmakers to sell electric. They change slowly, so they are hard to see.",
+        "capFr": "Notre crainte : le Québec a aussi des règles qui poussent les constructeurs à vendre de l'électrique. Elles changent lentement, donc elles sont difficiles à voir."
       }
     ],
     "propSlots": [
@@ -737,6 +844,9 @@
         "h": 64,
         "l": [
           "BC emissions"
+        ],
+        "lFr": [
+          "Émissions de la C.-B."
         ]
       },
       {
@@ -749,6 +859,10 @@
         "l": [
           "Carbon tax",
           "2008 to 2025"
+        ],
+        "lFr": [
+          "Taxe carbone",
+          "2008 à 2025"
         ]
       },
       {
@@ -760,6 +874,9 @@
         "h": 52,
         "l": [
           "The economy"
+        ],
+        "lFr": [
+          "L'économie"
         ]
       },
       {
@@ -771,6 +888,9 @@
         "h": 52,
         "l": [
           "Fuel prices"
+        ],
+        "lFr": [
+          "Prix des carburants"
         ]
       },
       {
@@ -783,6 +903,10 @@
         "l": [
           "Cleaner technology",
           "everywhere"
+        ],
+        "lFr": [
+          "Technologies plus propres",
+          "partout"
         ]
       }
     ],
@@ -817,7 +941,8 @@
         "show": [
           "out"
         ],
-        "cap": "What we watch: BC's yearly emissions."
+        "cap": "What we watch: BC's yearly emissions.",
+        "capFr": "Ce qu'on observe : les émissions annuelles de la C.-B."
       },
       {
         "show": [
@@ -825,7 +950,8 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: the carbon tax, from July 2008 to April 2025."
+        "cap": "The link we test: the carbon tax, from July 2008 to April 2025.",
+        "capFr": "Le lien qu'on teste : la taxe carbone, de juillet 2008 à avril 2025."
       },
       {
         "show": [
@@ -834,14 +960,16 @@
           "e2",
           "e3"
         ],
-        "cap": "Also in play: good and bad years for the economy, and fuel prices."
+        "cap": "Also in play: good and bad years for the economy, and fuel prices.",
+        "capFr": "Aussi en jeu : les bonnes et mauvaises années de l'économie, et le prix des carburants."
       },
       {
         "show": [
           "tech",
           "e4"
         ],
-        "cap": "Our worry: cleaner cars and furnaces arrived everywhere, tax or not. Comparing BC with other provinces helps take that out."
+        "cap": "Our worry: cleaner cars and furnaces arrived everywhere, tax or not. Comparing BC with other provinces helps take that out.",
+        "capFr": "Notre crainte : des voitures et des fournaises plus propres sont arrivées partout, taxe ou non. Comparer la C.-B. aux autres provinces aide à l'enlever."
       }
     ],
     "propSlots": [
@@ -876,6 +1004,10 @@
         "l": [
           "Homes heated by",
           "a heat pump"
+        ],
+        "lFr": [
+          "Maisons chauffées",
+          "à la thermopompe"
         ]
       },
       {
@@ -887,6 +1019,9 @@
         "h": 60,
         "l": [
           "Rebates"
+        ],
+        "lFr": [
+          "Subventions"
         ]
       },
       {
@@ -898,6 +1033,9 @@
         "h": 52,
         "l": [
           "Fuel prices"
+        ],
+        "lFr": [
+          "Prix de l'énergie"
         ]
       },
       {
@@ -910,6 +1048,10 @@
         "l": [
           "How homes were",
           "heated before"
+        ],
+        "lFr": [
+          "Comment les maisons",
+          "étaient chauffées avant"
         ]
       }
     ],
@@ -938,7 +1080,8 @@
         "show": [
           "out"
         ],
-        "cap": "What we watch: homes whose main heating is a heat pump."
+        "cap": "What we watch: homes whose main heating is a heat pump.",
+        "capFr": "Ce qu'on observe : les maisons dont le chauffage principal est une thermopompe."
       },
       {
         "show": [
@@ -946,21 +1089,24 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: rebates for buying one."
+        "cap": "The link we test: rebates for buying one.",
+        "capFr": "Le lien qu'on teste : les subventions à l'achat."
       },
       {
         "show": [
           "fuel",
           "e2"
         ],
-        "cap": "Also in play: what oil, gas and electricity cost."
+        "cap": "Also in play: what oil, gas and electricity cost.",
+        "capFr": "Aussi en jeu : le prix du mazout, du gaz et de l'électricité."
       },
       {
         "show": [
           "before",
           "e3"
         ],
-        "cap": "Our worry: homes that burned oil had more to gain from switching, rebate or not."
+        "cap": "Our worry: homes that burned oil had more to gain from switching, rebate or not.",
+        "capFr": "Notre crainte : les maisons au mazout avaient plus à gagner à changer, subvention ou non."
       }
     ],
     "propSlots": [
@@ -995,6 +1141,10 @@
         "l": [
           "Empty shops",
           "on the street"
+        ],
+        "lFr": [
+          "Commerces vides",
+          "sur la rue"
         ]
       },
       {
@@ -1006,6 +1156,9 @@
         "h": 60,
         "l": [
           "New bike lane"
+        ],
+        "lFr": [
+          "Nouvelle piste cyclable"
         ]
       },
       {
@@ -1017,6 +1170,9 @@
         "h": 52,
         "l": [
           "Rent"
+        ],
+        "lFr": [
+          "Le loyer"
         ]
       },
       {
@@ -1028,6 +1184,9 @@
         "h": 52,
         "l": [
           "Online shopping"
+        ],
+        "lFr": [
+          "Les achats en ligne"
         ]
       },
       {
@@ -1039,6 +1198,9 @@
         "h": 60,
         "l": [
           "The pandemic"
+        ],
+        "lFr": [
+          "La pandémie"
         ]
       }
     ],
@@ -1073,7 +1235,8 @@
         "show": [
           "out"
         ],
-        "cap": "What we watch: empty shops on a street."
+        "cap": "What we watch: empty shops on a street.",
+        "capFr": "Ce qu'on observe : les commerces vides d'une rue."
       },
       {
         "show": [
@@ -1081,7 +1244,8 @@
           "e1"
         ],
         "glow": "e1",
-        "cap": "The link we test: a new bike lane on that street."
+        "cap": "The link we test: a new bike lane on that street.",
+        "capFr": "Le lien qu'on teste : une nouvelle piste cyclable sur cette rue."
       },
       {
         "show": [
@@ -1090,14 +1254,16 @@
           "e2",
           "e3"
         ],
-        "cap": "Also in play: rent, and sales moving online."
+        "cap": "Also in play: rent, and sales moving online.",
+        "capFr": "Aussi en jeu : le loyer et les ventes qui passent en ligne."
       },
       {
         "show": [
           "pan",
           "e4"
         ],
-        "cap": "Our worry: some lanes opened during the pandemic, which hit shops everywhere at once."
+        "cap": "Our worry: some lanes opened during the pandemic, which hit shops everywhere at once.",
+        "capFr": "Notre crainte : certaines pistes ont ouvert pendant la pandémie, qui a frappé les commerces partout en même temps."
       }
     ],
     "propSlots": [

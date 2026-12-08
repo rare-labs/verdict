@@ -7,7 +7,8 @@
     "fr": "La loi canadienne sur la diffusion continue en ligne a-t-elle aidé les artistes canadiens?"
   },
   "short": {
-    "en": "Streaming law helped"
+    "en": "Streaming law helped",
+    "fr": "La loi sur le streaming a aidé"
   },
   "keywords": "streaming law online streaming act bill c-11 c11 crtc canadian content cancon music artists spotify streams share royalties base contribution netflix tax discoverability radio quota french loi diffusion continue en ligne musique artistes canadiens québec adisq spotify redevances quota radio contenu canadien",
   "status": "open",
@@ -27,7 +28,8 @@
     "us-pressure"
   ],
   "tileWho": {
-    "en": "Check #6 · Canada's streaming law"
+    "en": "Check #6 · Canada's streaming law",
+    "fr": "Vérification no 6 · La loi canadienne sur la diffusion en continu"
   },
   "tracker": {
     "today": 0.435,
@@ -55,14 +57,16 @@
         "when": "Dec 6",
         "est": 50,
         "band": 34,
-        "why": "The question opens. We start at 50: we don't know yet."
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
         "when": "Dec 6",
         "est": 5,
         "band": 12,
-        "why": "No music rule from the law is in force yet, so it cannot have helped so far."
+        "why": "No music rule from the law is in force yet, so it cannot have helped so far.",
+        "whyFr": "Aucune règle de la loi sur la musique n'est encore en vigueur, alors elle n'a pas pu aider jusqu'ici."
       }
     ],
     "crowdNow": 0

@@ -7,7 +7,8 @@
     "fr": "Le retard d'entretien des infrastructures explique-t-il la hausse?"
   },
   "short": {
-    "en": "Repairs drive it"
+    "en": "Repairs drive it",
+    "fr": "Les réparations l'expliquent"
   },
   "keywords": "repairs repair backlog infrastructure pipes roads maintenance budget entretien infrastructures retard tuyaux routes réparations budget",
   "status": "open",
@@ -24,7 +25,8 @@
     "inflation-c"
   ],
   "tileWho": {
-    "en": "Mayor Soraya Martinez Ferrada, City of Montréal"
+    "en": "Mayor Soraya Martinez Ferrada, City of Montréal",
+    "fr": "La mairesse Soraya Martinez Ferrada, Ville de Montréal"
   },
   "quote": {
     "fr": "« Les années de retard dans l'entretien de nos infrastructures nous rattrapent. »",
@@ -34,37 +36,43 @@
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: what is the hike mostly paying for?"
+      "en": "Before you see what we found: what is the hike mostly paying for?",
+      "fr": "Avant de voir ce qu'on a trouvé : à quoi sert surtout la hausse?"
     },
     "options": [
       {
         "id": "repairs",
         "label": {
-          "en": "Repairs"
+          "en": "Repairs",
+          "fr": "Les réparations"
         }
       },
       {
         "id": "costs",
         "label": {
-          "en": "Rising costs"
+          "en": "Rising costs",
+          "fr": "La hausse des coûts"
         }
       },
       {
         "id": "debt",
         "label": {
-          "en": "Debt"
+          "en": "Debt",
+          "fr": "La dette"
         }
       },
       {
         "id": "services",
         "label": {
-          "en": "New services"
+          "en": "New services",
+          "fr": "De nouveaux services"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -77,13 +85,16 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "Partly repairs. Before the cut, repairs were more than half the hike. After the cut, the repair fund is 1.8 of the 6.5 points. The rest also covers general costs and water."
+      "en": "Partly repairs. Before the cut, repairs were more than half the hike. After the cut, the repair fund is 1.8 of the 6.5 points. The rest also covers general costs and water.",
+      "fr": "En partie les réparations. Avant la réduction, les réparations comptaient pour plus de la moitié de la hausse. Après la réduction, le fonds des réparations représente 1,8 des 6,5 points. Le reste couvre aussi les coûts généraux et l'eau."
     },
     "shareYes": {
-      "en": "You were with the {pct}% who picked a big part of it. It is partly true."
+      "en": "You were with the {pct}% who picked a big part of it. It is partly true.",
+      "fr": "Vous étiez avec les {pct} % qui ont choisi une grande partie. C'est en partie vrai."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. The data says repairs and rising costs."
+      "en": "You were with the {pct}% who said {label}. The data says repairs and rising costs.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. Les données disent : les réparations et la hausse des coûts."
     }
   },
   "tracker": {
@@ -122,7 +133,8 @@
         "band": 32,
         "crowd": 46,
         "why": "The question opens. We start at 50.",
-        "src": "city24"
+        "src": "city24",
+        "whyFr": "La question s'ouvre. On part de 50."
       },
       {
         "x": 0.05,
@@ -131,7 +143,8 @@
         "band": 27,
         "crowd": 49,
         "why": "The City is $11.6 billion behind on repairs. A new repair tax made up 5.1 of the 9.8 points. More than half.",
-        "src": "muni"
+        "src": "muni",
+        "whyFr": "La Ville a 11,6 milliards $ de retard en réparations. Une nouvelle taxe pour les réparations représentait 5,1 des 9,8 points. Plus de la moitié."
       },
       {
         "x": 0.1,
@@ -140,7 +153,8 @@
         "band": 26,
         "crowd": 51,
         "why": "After the cut, only 1.8 of the 6.5 points go to the repair fund. That fund drops from $139 million to $49 million.",
-        "src": "city4"
+        "src": "city4",
+        "whyFr": "Après la réduction, seulement 1,8 des 6,5 points vont au fonds des réparations. Ce fonds passe de 139 millions $ à 49 millions $."
       },
       {
         "x": 0.28,
@@ -149,7 +163,8 @@
         "band": 25,
         "crowd": 52,
         "why": "Other parts of the bill can also pay for repairs. The City's ten-year plan puts 76.5% of its building money into fixing what exists.",
-        "src": "city24"
+        "src": "city24",
+        "whyFr": "D'autres parties du compte peuvent aussi payer des réparations. Le plan décennal de la Ville consacre 76,5 % de ses investissements à réparer ce qui existe."
       }
     ],
     "future": [
@@ -158,7 +173,9 @@
         "when": "Dec 14, 2026",
         "what": "Council votes. The final split of the hike becomes official.",
         "sure": "real date",
-        "src": "ld4"
+        "src": "ld4",
+        "whatFr": "Le conseil vote. La répartition finale de la hausse devient officielle.",
+        "sureFr": "date réelle"
       }
     ],
     "annotations": [
@@ -166,13 +183,15 @@
         "i": 1,
         "t": "Nov 24: repair tax is 5.1 of 9.8 points",
         "a": "start",
-        "y": 80
+        "y": 80,
+        "tFr": "24 nov. : la taxe de réparation fait 5,1 des 9,8 points"
       },
       {
         "i": 2,
         "t": "Dec 4: repair fund cut to 1.8 of 6.5",
         "a": "start",
-        "y": 24
+        "y": 24,
+        "tFr": "4 déc. : fonds des réparations réduit à 1,8 sur 6,5"
       }
     ],
     "yLabel": "How sure we are repairs are the main reason",

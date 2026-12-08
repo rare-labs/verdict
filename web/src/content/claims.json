@@ -12,7 +12,8 @@
     "url": "https://www.journaldemontreal.com/2026/11/26/a-partir-dun-certain-seuil-taxer-cest-voler",
     "date": "2026-11-25",
     "verdict": {
-      "en": "Unclear, leaning no (our estimate: 27%)"
+      "en": "Unclear, leaning no (our estimate: 27%)",
+      "fr": "Incertain, penche vers non (notre estimation : 27 %)"
     },
     "outcome": "open"
   },
@@ -29,7 +30,8 @@
     "url": "https://www.noovo.info/nouvelles/economie/article/assez-cest-assez-des-citoyens-veulent-voir-montreal-sous-tutelle/",
     "date": "2026-11-24",
     "verdict": {
-      "en": "Open, not tested yet (our estimate: 50%)"
+      "en": "Open, not tested yet (our estimate: 50%)",
+      "fr": "Ouverte, pas encore testée (notre estimation : 50 %)"
     },
     "outcome": "open"
   },
@@ -46,7 +48,8 @@
     "url": "https://presse.refmedia.ca/montreal-budget-responsable-preparer-avenir/",
     "date": "2026-11-24",
     "verdict": {
-      "en": "Open (our estimate: 48%)"
+      "en": "Open (our estimate: 48%)",
+      "fr": "Ouverte (notre estimation : 48 %)"
     },
     "outcome": "open"
   },
@@ -63,7 +66,8 @@
     "url": "https://plus.lapresse.ca/screens/5bd6f0ef-4d59-4083-afbb-ba26d5e90c19|_0.html",
     "date": "2026-11-01",
     "verdict": {
-      "en": "Checked as a fact: close to true for the first plan (about 2.9 times), about twice after the cut"
+      "en": "Checked as a fact: close to true for the first plan (about 2.9 times), about twice after the cut",
+      "fr": "Vérifié comme fait : presque vrai pour le premier plan (environ 2,9 fois), environ deux fois après la réduction"
     },
     "outcome": "mixed"
   },
@@ -77,7 +81,8 @@
     "url": "https://budget.canada.ca/2021/report-rapport/p2-en.html",
     "date": "2021-04-19",
     "verdict": {
-      "en": "Called: yes (our estimate: 91%, a replay of a finished question)"
+      "en": "Called: yes (our estimate: 91%, a replay of a finished question)",
+      "fr": "Tranchée : oui (notre estimation : 91 %, une reprise d'une question terminée)"
     },
     "outcome": "held"
   },
@@ -88,13 +93,15 @@
     "lang": "fr",
     "quote": "« L'impact est significatif. »",
     "translation": {
-      "en": "\"The impact is significant.\""
+      "en": "\"The impact is significant.\"",
+      "fr": "« L'impact est significatif. »"
     },
     "source": "Journal de Québec",
     "url": "https://www.journaldequebec.com/2025/11/20/impact-significatif--plus-de-25-000-nouveaux-auditeurs-pour-lou-adriane-cassidy-sur-spotify-apres-ses-12-felix-a-ladisq",
     "date": "2025-11-20",
     "verdict": {
-      "en": "Unclear, leaning no (our estimate: 25%)"
+      "en": "Unclear, leaning no (our estimate: 25%)",
+      "fr": "Incertain, penche vers non (notre estimation : 25 %)"
     },
     "outcome": "open"
   },
@@ -108,7 +115,8 @@
     "url": "https://www.cbc.ca/news/canada/windsor/girls-hockey-ontario-popularity-pwhl-windsor-essex-women-9.7064148",
     "date": "2026-01-29",
     "verdict": {
-      "en": "Unclear, leaning a little yes (our estimate: 55%)"
+      "en": "Unclear, leaning a little yes (our estimate: 55%)",
+      "fr": "Incertain, penche un peu vers oui (notre estimation : 55 %)"
     },
     "outcome": "open"
   },
@@ -122,7 +130,8 @@
     "url": "https://www.canada.ca/en/canadian-heritage/corporate/transparency/open-government/standing-committee/appearance-miller-pch-fina-feb2026/hot-items.html",
     "date": "2025-12-01",
     "verdict": {
-      "en": "Unclear: too early to tell (our estimate: 5%)"
+      "en": "Unclear: too early to tell (our estimate: 5%)",
+      "fr": "Incertain : trop tôt pour le dire (notre estimation : 5 %)"
     },
     "outcome": "open"
   }

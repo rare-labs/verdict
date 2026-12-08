@@ -7,7 +7,8 @@
     "fr": "La hausse vaut-elle trois fois l'inflation?"
   },
   "short": {
-    "en": "Three times inflation"
+    "en": "Three times inflation",
+    "fr": "Trois fois l'inflation"
   },
   "keywords": "inflation three times prices broken promise trois fois prix promesse",
   "status": "checked",
@@ -22,7 +23,8 @@
     "inflation-c"
   ],
   "tileWho": {
-    "en": "Ericka Alneus, leader of Projet Montréal, La Presse"
+    "en": "Ericka Alneus, leader of Projet Montréal, La Presse",
+    "fr": "Ericka Alneus, cheffe de Projet Montréal, La Presse"
   },
   "quote": {
     "fr": "« Trois fois l'inflation, c'est trois fois une promesse brisée. »",

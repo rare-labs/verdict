@@ -7,7 +7,8 @@
     "fr": "La LPHF a-t-elle fait jouer plus de filles au hockey?"
   },
   "short": {
-    "en": "Pro league, more girls"
+    "en": "Pro league, more girls",
+    "fr": "Ligue pro, plus de filles"
   },
   "keywords": "pwhl lphf women hockey league girls registration hockey canada inscriptions filles hockey féminin ligue professionnelle victoire montréal toronto ottawa sports participation",
   "status": "open",
@@ -28,7 +29,8 @@
     "pandemic"
   ],
   "tileWho": {
-    "en": "Check #4 · Women's pro hockey"
+    "en": "Check #4 · Women's pro hockey",
+    "fr": "Vérification no 4 · Hockey professionnel féminin"
   },
   "tracker": {
     "today": 0.435,
@@ -56,14 +58,16 @@
         "when": "Dec 6",
         "est": 50,
         "band": 34,
-        "why": "The question opens. We start at 50: we don't know yet."
+        "why": "The question opens. We start at 50: we don't know yet.",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
         "when": "Dec 6",
         "est": 55,
         "band": 30,
-        "why": "Girls' sign-ups grew faster in the provinces with a team after the league began, but they were already rising before it."
+        "why": "Girls' sign-ups grew faster in the provinces with a team after the league began, but they were already rising before it.",
+        "whyFr": "Les inscriptions de filles ont augmenté plus vite dans les provinces avec une équipe après le début de la ligue, mais elles augmentaient déjà avant."
       }
     ],
     "crowdNow": 0

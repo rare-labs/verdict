@@ -7,7 +7,8 @@
       "fr": "Environnement"
     },
     "blurb": {
-      "en": "Emissions, electric cars, heat pumps, and the climate targets provinces set for themselves."
+      "en": "Emissions, electric cars, heat pumps, and the climate targets provinces set for themselves.",
+      "fr": "Les émissions, les voitures électriques, les thermopompes et les cibles climatiques que les provinces se sont fixées."
     },
     "hub": false
   },
@@ -19,7 +20,8 @@
       "fr": "Argent"
     },
     "blurb": {
-      "en": "Taxes, prices and public programs. What they really do to people and shops."
+      "en": "Taxes, prices and public programs. What they really do to people and shops.",
+      "fr": "Les taxes, les prix et les programmes publics. Ce qu'ils font vraiment aux gens et aux commerces."
     },
     "hub": false
   },
@@ -31,7 +33,8 @@
       "fr": "Logement"
     },
     "blurb": {
-      "en": "Where people live, what homes cost, and how they are heated."
+      "en": "Where people live, what homes cost, and how they are heated.",
+      "fr": "Où les gens vivent, ce que coûtent les maisons et comment elles sont chauffées."
     },
     "hub": false
   },
@@ -43,7 +46,8 @@
       "fr": "Transport"
     },
     "blurb": {
-      "en": "Cars, bikes and streets."
+      "en": "Cars, bikes and streets.",
+      "fr": "Les voitures, les vélos et les rues."
     },
     "hub": false
   },
@@ -55,7 +59,8 @@
       "fr": "Famille et travail"
     },
     "blurb": {
-      "en": "Childcare, jobs and the programs in between."
+      "en": "Childcare, jobs and the programs in between.",
+      "fr": "Les services de garde, l'emploi et les programmes entre les deux."
     },
     "hub": false
   },
@@ -67,7 +72,8 @@
       "fr": "Sports"
     },
     "blurb": {
-      "en": "Leagues, teams and rules. What they really do to who plays and who watches."
+      "en": "Leagues, teams and rules. What they really do to who plays and who watches.",
+      "fr": "Les ligues, les équipes et les règles. Ce qu'elles changent vraiment à qui joue et qui regarde."
     },
     "hub": true
   },
@@ -79,7 +85,8 @@
       "fr": "Musique"
     },
     "blurb": {
-      "en": "Awards, streams and laws. What really moves an artist's audience, and who gets played and paid."
+      "en": "Awards, streams and laws. What really moves an artist's audience, and who gets played and paid.",
+      "fr": "Les prix, l'écoute en ligne et les lois. Ce qui fait vraiment bouger le public d'un artiste, et qui se fait jouer et payer."
     },
     "hub": true
   }
