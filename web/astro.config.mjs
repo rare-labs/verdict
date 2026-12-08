@@ -11,6 +11,8 @@ export default defineConfig({
   // language redirect at "/" run on demand, on Cloudflare Workers.
   output: "static",
   adapter: cloudflare(),
+  // No Astro sessions: votes use their own cookie. Without this the adapter adds a KV namespace.
+  session: false,
   integrations: [svelte()],
   i18n: {
     locales: ["fr", "en"],

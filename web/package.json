@@ -6,14 +6,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:dev": "CLOUDFLARE_ENV=dev astro build",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "import:prototype": "node scripts/import-prototype.mjs",
-    "db:migrate:local": "wrangler d1 migrations apply verdict --local",
-    "db:migrate:remote": "wrangler d1 migrations apply verdict --remote",
     "test": "playwright test",
+    "db:migrate:local": "wrangler d1 migrations apply verdict --local --config wrangler.jsonc",
+    "db:migrate:dev": "wrangler d1 migrations apply verdict-dev --remote --env dev --config wrangler.jsonc",
+    "db:migrate:prod": "wrangler d1 migrations apply verdict --remote --config wrangler.jsonc",
+    "import:prototype": "node scripts/import-prototype.mjs",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
