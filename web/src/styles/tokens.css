@@ -25,9 +25,10 @@
   --who-tint: #fff3f1;
 
   /* type */
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-label: "Oswald Variable", "Arial Narrow", sans-serif;
+  /* Source Serif 4 for headlines, Source Sans 3 for everything else, numbers included. */
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
+  --font-body: "Source Sans 3 Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: var(--font-body);
 
   --step--1: 0.84rem;
   --step-0: 1.0625rem; /* 17px body */

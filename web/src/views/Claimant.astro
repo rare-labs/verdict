@@ -81,7 +81,7 @@ const role = pick(c.data.role, lang);
               <T as="p" class="vt" t={x.data.verdict} lang={lang} />
               <p class="kick">{t("who.check")}</p>
               <a class="qlink" href={href(lang, "questions", q.id)}><T t={q.data.title} lang={lang} /> →</a>
-              <ul class="chips plain">
+              <ul class="chips bare">
                 <li><a class="chip" href={href(lang, "stories", story.id)}>{tx(story.data.name, lang)}</a></li>
                 {g.themesOfStory(story).map((th) => (
                   <li><a class="chip theme" href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a></li>
@@ -186,7 +186,7 @@ const role = pick(c.data.role, lang);
   .qlink:hover {
     text-decoration: underline;
   }
-  .plain {
+  .bare {
     list-style: none;
     margin: 0.6rem 0 0;
     padding: 0;

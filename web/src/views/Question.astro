@@ -152,7 +152,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
 
   <section class="wrap" aria-labelledby="rel-h">
     <div class="sec-h"><h2 id="rel-h">{t("q.connected")}</h2><p>{t("q.connectedNote")}</p></div>
-    <ul class="chips plain">
+    <ul class="chips bare">
       {g.causesOf(q).map((c) => <li><a class="chip cause" href={href(lang, "causes", c.id)}>{tx(c.data.name, lang)}</a></li>)}
     </ul>
     {
@@ -299,7 +299,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
     max-width: 44rem;
     margin: 0;
   }
-  .plain {
+  .bare {
     list-style: none;
     margin: 0 0 1rem;
     padding: 0;

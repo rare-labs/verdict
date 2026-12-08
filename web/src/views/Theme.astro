@@ -38,7 +38,7 @@ const causes = g.causesOfTheme(th);
       causes.length > 0 && (
         <>
           <h2 class="sm-h">{t("theme.causes")}</h2>
-          <ul class="chips plain">
+          <ul class="chips bare">
             {causes.map((c) => (
               <li><a class="chip cause" href={href(lang, "causes", c.id)}>{tx(c.data.name, lang)}</a></li>
             ))}
@@ -63,7 +63,7 @@ const causes = g.causesOfTheme(th);
   </section>
 </Base>
 <style>
-  .plain {
+  .bare {
     list-style: none;
     margin: 0;
     padding: 0;
