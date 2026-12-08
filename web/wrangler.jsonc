@@ -43,7 +43,24 @@
         { "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
       ],
       // Show the split from 3 votes so testers see results on previews.
-      "vars": { "VOTE_MIN_TO_SHOW": "3", "UNVERIFIED_MIN_TO_SHOW": "3" }
+      "vars": { "VOTE_MIN_TO_SHOW": "3", "UNVERIFIED_MIN_TO_SHOW": "3" },
+      // Pull request previews (`npx wrangler preview`, run by Workers Builds on every branch but main).
+      // Previews inherit nothing from the Worker, so they repeat the dev bindings: same dev database.
+      // Preview secrets are separate too: `wrangler preview base-config` or the dashboard (README).
+      "previews": {
+        "d1_databases": [
+          {
+            "binding": "DB",
+            "database_name": "verdict-dev",
+            "database_id": "03c57824-2b1f-4bb7-8330-0eb378f9a830",
+            "migrations_dir": "migrations"
+          }
+        ],
+        "ratelimits": [
+          { "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
+        ],
+        "vars": { "VOTE_MIN_TO_SHOW": "3", "UNVERIFIED_MIN_TO_SHOW": "3" }
+      }
     }
   }
 }
