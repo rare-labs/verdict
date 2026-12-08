@@ -34,7 +34,7 @@ const kinds = ["politician", "commentator", "voice"] as const;
         members.length > 0 && (
           <section class="wrap" aria-labelledby={`g-${k}`}>
             <div class="sec-h"><h2 id={`g-${k}`}>{t(`who.group.${k}`)}</h2></div>
-            <ul class="grid-cards plain">
+            <ul class="grid-cards bare">
               {members.map((c) => (
                 <li>
                   <a class="card who" href={href(lang, "who", c.id)}>
@@ -55,7 +55,7 @@ const kinds = ["politician", "commentator", "voice"] as const;
   .rules-wrap {
     margin-top: 1.25rem;
   }
-  .plain {
+  .bare {
     list-style: none;
     margin: 0;
     padding: 0;

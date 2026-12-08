@@ -59,7 +59,7 @@ const featuredWho = ["bock-cote", "martinez-ferrada", "sergakis", "freeland"].ma
         {t("home.whoNote")} <a href={href(lang, "who")}>{t("home.whoAll", { n: g.claimants.length })} →</a>
       </p>
     </div>
-    <ul class="grid-cards plain">
+    <ul class="grid-cards bare">
       {
         featuredWho.map((c) => (
           <li>
@@ -105,7 +105,7 @@ const featuredWho = ["bock-cote", "martinez-ferrada", "sergakis", "freeland"].ma
     margin-top: 1.75rem;
   }
   .themes,
-  .plain {
+  .bare {
     list-style: none;
     margin: 0;
     padding: 0;

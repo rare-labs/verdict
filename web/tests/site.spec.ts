@@ -1,6 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+// Cloudflare's script can't load in CI sandboxes; this stand-in behaves like the test site key.
+const TURNSTILE_STUB = `window.turnstile = { render(el, o) { setTimeout(() => o.callback("XXXX.DUMMY.TOKEN.XXXX"), 50); return "w"; } };`;
+
+test.beforeEach(async ({ context }) => {
+  await context.route("https://challenges.cloudflare.com/turnstile/**", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: TURNSTILE_STUB }),
+  );
+});
+
+const ACTION = { "Content-Type": "application/json", Origin: "http://localhost:4321" };
+
 const PAGES = [
   "/fr/",
   "/en/",
@@ -67,6 +78,7 @@ test("a vote counts once and the results stay after reload", async ({ page }, in
   const results = page.getByRole("heading", { name: /Readers' guesses|Les choix des lecteurs/ });
   await expect(results).toBeFocused();
   await expect(page.getByRole("status")).toContainText(/Vote counted|Vote compté/);
+  await expect(page.getByRole("status")).not.toContainText(/couldn't verify|pas pu vérifier/);
   await expect(page.locator(".bars li.mine")).toHaveCount(1);
   await page.reload();
   await expect(page.locator(".bars li.mine")).toHaveCount(1);
@@ -89,9 +101,43 @@ test("the split stays hidden from anyone who has not voted", async ({ page, requ
   await expect(page.getByRole("heading", { name: /Readers' guesses|Les choix des lecteurs/ })).toHaveCount(0);
   // The API withholds the split too, not just the page.
   const res = await request.post("/_actions/tally/", {
-    headers: { "Content-Type": "application/json", Origin: "http://localhost:4321" },
+    headers: ACTION,
     data: { question: "evrebate" },
   });
   expect(res.ok()).toBe(true);
   expect(await res.text()).not.toMatch(/"rebate":/);
+});
+
+test("Not sure unlocks the results and stays out of the split", async ({ page }, info) => {
+  await page.goto(info.project.name === "mobile" ? "/fr/questions/families/" : "/en/questions/families/");
+  await page.getByRole("button", { name: /^(Not sure|Je ne sais pas)$/ }).click();
+  await expect(page.getByRole("heading", { name: /Readers' guesses|Les choix des lecteurs/ })).toBeFocused();
+  await expect(page.locator(".bars li.mine")).toHaveCount(0);
+  await expect(page.locator(".mine-text")).toContainText(/wasn't sure|weren't sure|ne savai/);
+});
+
+test("votes without a valid Turnstile token get their own line", async ({
+  page,
+  playwright,
+  baseURL,
+}, info) => {
+  const [question, a, b] =
+    info.project.name === "mobile" ? ["shops", "online", "tax"] : ["repairs", "repairs", "costs"];
+  // 20 scripted votes: no cookie jar, no token, each from a different address.
+  for (let i = 0; i < 20; i++) {
+    const bot = await playwright.request.newContext({ baseURL: baseURL ?? "http://localhost:4321" });
+    const res = await bot.post("/_actions/vote/", {
+      headers: { ...ACTION, "cf-connecting-ip": `203.0.113.${i + 1}` },
+      data: { question, option: i % 4 === 0 ? b : a, lang: "en" },
+    });
+    expect(res.ok()).toBe(true);
+    await bot.dispose();
+  }
+  await page.goto(`/en/questions/${question}/`);
+  await page.locator(".opts button").first().click();
+  await expect(page.getByRole("status")).toContainText("Vote counted.");
+  await expect(page.getByRole("status")).not.toContainText("couldn't verify");
+  const box = page.locator(".unverified");
+  await expect(box.getByRole("heading", { name: "Votes we couldn't verify" })).toBeVisible();
+  await expect(box).toContainText(/\b(20|[2-9]\d) votes failed/);
 });

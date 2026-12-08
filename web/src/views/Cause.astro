@@ -34,11 +34,11 @@ const themes = [...new Map(stories.flatMap((s) => g.themesOfStory(s)).map((x) =>
   <Hero kick={`${t("kick.cause")} · ${tx(c.data.name, other(lang))}`} title={name.text} titleLang={name.lang} lede={blurb.text} ledeLang={blurb.lang} pageLang={lang}>
     <p class="count">{t("cause.lede", { q: qs.length, s: stories.length })}</p>
     <h2 class="sm-h">{t("cause.themes")}</h2>
-    <ul class="chips plain">
+    <ul class="chips bare">
       {themes.map((th) => <li><a class="chip theme" href={href(lang, "themes", th.id)}>{tx(th.data.name, lang)}</a></li>)}
     </ul>
     <h2 class="sm-h">{t("cause.stories")}</h2>
-    <ul class="chips plain">
+    <ul class="chips bare">
       {stories.map((s) => <li><a class="chip" href={href(lang, "stories", s.id)}>{tx(s.data.name, lang)}</a></li>)}
     </ul>
   </Hero>
@@ -48,6 +48,6 @@ const themes = [...new Map(stories.flatMap((s) => g.themesOfStory(s)).map((x) =>
   </section>
 </Base>
 <style>
-  .plain { list-style: none; margin: 0; padding: 0; }
+  .bare { list-style: none; margin: 0; padding: 0; }
   .count { margin: 0.5rem 0 0; color: var(--muted); }
 </style>

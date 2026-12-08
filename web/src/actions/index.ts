@@ -6,7 +6,13 @@ const id = z.string().regex(/^[a-z0-9-]{1,64}$/);
 
 export const server = {
   vote: defineAction({
-    input: z.object({ question: id, option: id, lang: z.enum(["en", "fr"]) }),
+    input: z.object({
+      question: id,
+      option: id,
+      lang: z.enum(["en", "fr"]),
+      /** Turnstile token; missing or invalid means the vote is counted as unverified. */
+      token: z.string().max(2048).optional(),
+    }),
     handler: (input, ctx) => castVote(input, ctx.cookies, ctx.request),
   }),
   tally: defineAction({

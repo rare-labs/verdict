@@ -72,7 +72,11 @@ const corrections = defineCollection({
 });
 
 const BallotOption = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
+  // "not-sure" is built into every ballot.
+  id: z
+    .string()
+    .regex(/^[a-z0-9-]+$/)
+    .refine((id) => id !== "not-sure", "not-sure is reserved"),
   label: Text,
 });
 

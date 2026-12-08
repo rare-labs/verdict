@@ -2,20 +2,30 @@ import { ActionError } from "astro:actions";
 import { getEntry } from "astro:content";
 import { env } from "cloudflare:workers";
 import type { AstroCookies } from "astro";
+import { verifyHuman } from "./turnstile";
 
 const COOKIE = "vid";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-export type Tally = {
-  /**
-   * Votes per option. Empty until this browser has voted (guess first), and
-   * until `total` reaches `min`, so a small split is never shown or sent.
-   */
+/** Built into every ballot. Unlocks the results, stays out of the split. */
+export const NOT_SURE = "not-sure";
+
+export type Split = {
+  /** Votes per option. Empty until `total` reaches `min`, so a small split is never shown or sent. */
   counts: Record<string, number>;
   total: number;
   min: number;
-  /** The option this browser picked, if any. */
+};
+
+export type Tally = Split & {
+  /** Verified readers who answered "Not sure". */
+  notSure: number;
+  /** The option this browser picked, if any. Nothing else is revealed until it has voted. */
   mine: string | null;
+  /** Whether this browser's vote passed the Turnstile check. */
+  myVerified: boolean | null;
+  /** Votes that failed the check, shown apart. Null until this browser has voted. */
+  unverified: Split | null;
 };
 
 /**
@@ -56,23 +66,38 @@ async function ballotOf(questionId: string) {
 
 async function tally(questionId: string, voter: string | null): Promise<Tally> {
   const min = Number(env.VOTE_MIN_TO_SHOW ?? 20);
+  const minUnverified = Number(env.UNVERIFIED_MIN_TO_SHOW ?? 20);
   const { results } = await env.DB.prepare(
-    "SELECT option_id, COUNT(*) AS n FROM votes WHERE question_id = ?1 GROUP BY option_id",
+    "SELECT option_id, verified, COUNT(*) AS n FROM votes WHERE question_id = ?1 GROUP BY option_id, verified",
   )
     .bind(questionId)
-    .all<{ option_id: string; n: number }>();
-  const total = results.reduce((s, r) => s + r.n, 0);
+    .all<{ option_id: string; verified: number; n: number }>();
+  const decided = results.filter((r) => r.verified === 1 && r.option_id !== NOT_SURE);
+  const flagged = results.filter((r) => r.verified === 0 && r.option_id !== NOT_SURE);
+  const total = decided.reduce((s, r) => s + r.n, 0);
   const mineRow = voter
-    ? await env.DB.prepare("SELECT option_id FROM votes WHERE question_id = ?1 AND voter = ?2")
+    ? await env.DB.prepare("SELECT option_id, verified FROM votes WHERE question_id = ?1 AND voter = ?2")
         .bind(questionId, voter)
-        .first<{ option_id: string }>()
+        .first<{ option_id: string; verified: number }>()
     : null;
-  const mine = mineRow?.option_id ?? null;
+  if (!mineRow) {
+    // Guess first: before voting, only the number of votes is public.
+    return { counts: {}, total, min, notSure: 0, mine: null, myVerified: null, unverified: null };
+  }
+  const flaggedTotal = flagged.reduce((s, r) => s + r.n, 0);
+  const split = (rows: typeof results) => Object.fromEntries(rows.map((r) => [r.option_id, r.n]));
   return {
-    counts: mine && total >= min ? Object.fromEntries(results.map((r) => [r.option_id, r.n])) : {},
+    counts: total >= min ? split(decided) : {},
     total,
     min,
-    mine,
+    notSure: results.find((r) => r.verified === 1 && r.option_id === NOT_SURE)?.n ?? 0,
+    mine: mineRow.option_id,
+    myVerified: mineRow.verified === 1,
+    unverified: {
+      counts: flaggedTotal >= minUnverified ? split(flagged) : {},
+      total: flaggedTotal,
+      min: minUnverified,
+    },
   };
 }
 
@@ -93,21 +118,22 @@ async function checkRate(request: Request): Promise<void> {
 }
 
 export async function castVote(
-  input: { question: string; option: string; lang: "en" | "fr" },
+  input: { question: string; option: string; lang: "en" | "fr"; token?: string | undefined },
   cookies: AstroCookies,
   request: Request,
 ): Promise<Tally & { status: "counted" | "already" }> {
   await checkRate(request);
   const ballot = await ballotOf(input.question);
-  if (!ballot.options.some((o) => o.id === input.option))
+  if (input.option !== NOT_SURE && !ballot.options.some((o) => o.id === input.option))
     throw new ActionError({ code: "BAD_REQUEST", message: "Unknown option" });
+  const verified = await verifyHuman(input.token, request);
   const voter = await voterKey(cookies, true);
   if (!voter) throw new ActionError({ code: "INTERNAL_SERVER_ERROR" });
   // One vote per browser per question. A second vote is ignored, not overwritten.
   const res = await env.DB.prepare(
-    "INSERT OR IGNORE INTO votes (question_id, option_id, voter, lang) VALUES (?1, ?2, ?3, ?4)",
+    "INSERT OR IGNORE INTO votes (question_id, option_id, voter, lang, verified) VALUES (?1, ?2, ?3, ?4, ?5)",
   )
-    .bind(input.question, input.option, voter, input.lang)
+    .bind(input.question, input.option, voter, input.lang, verified ? 1 : 0)
     .run();
   const status = res.meta.changes > 0 ? "counted" : "already";
   return { status, ...(await tally(input.question, voter)) };
