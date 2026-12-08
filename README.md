@@ -70,7 +70,7 @@ In Cloudflare, under Workers & Pages, choose Create, then Import a repository, a
 | Deploy command | `npx wrangler deploy` | `npx wrangler deploy` |
 | Build variable | none | `CLOUDFLARE_ENV` = `dev` |
 | Production branch | `main` | `main` |
-| Non-production branch builds | off | on, command `npx wrangler versions upload` |
+| Non-production branch builds | off | on, preview command `npx wrangler preview`, same root directory, build command and `CLOUDFLARE_ENV` as above |
 | Secret `VOTE_SECRET` | a long random string | a different long random string |
 | Secret `TURNSTILE_SECRET` | the widget's secret key | the same secret key |
 
