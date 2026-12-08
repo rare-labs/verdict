@@ -14,7 +14,7 @@ TURNSTILE_TEST_SECRET="1x0000000000000000000000000000000AA"
 wr() { npx --no-install wrangler "$@" --config wrangler.jsonc; }
 
 for env in prod dev; do
-  flags=()
+  flags=(--env=)  # top-level config = prod; wrangler warns if no env is named
   [ "$env" = dev ] && flags=(--env dev)
   echo "== $env"
   existing="$(wr secret list "${flags[@]}" 2>/dev/null || true)"

@@ -12,9 +12,9 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "playwright test",
-    "db:migrate:local": "wrangler d1 migrations apply verdict --local --config wrangler.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply verdict --local --env= --config wrangler.jsonc",
     "db:migrate:dev": "wrangler d1 migrations apply verdict-dev --remote --env dev --config wrangler.jsonc",
-    "db:migrate:prod": "wrangler d1 migrations apply verdict --remote --config wrangler.jsonc",
+    "db:migrate:prod": "wrangler d1 migrations apply verdict --remote --env= --config wrangler.jsonc",
     "cf-typegen": "wrangler types",
     "setup:cloudflare": "bash scripts/setup-cloudflare.sh"
   },
