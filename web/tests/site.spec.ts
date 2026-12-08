@@ -81,3 +81,17 @@ test("pages fit a phone screen without sideways scrolling", async ({ page, isMob
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("the split stays hidden from anyone who has not voted", async ({ page, request }) => {
+  await page.goto("/en/questions/evrebate/");
+  await expect(page.locator(".opts button").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /skip|passer/i })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Readers' guesses|Les choix des lecteurs/ })).toHaveCount(0);
+  // The API withholds the split too, not just the page.
+  const res = await request.post("/_actions/tally/", {
+    headers: { "Content-Type": "application/json", Origin: "http://localhost:4321" },
+    data: { question: "evrebate" },
+  });
+  expect(res.ok()).toBe(true);
+  expect(await res.text()).not.toMatch(/"rebate":/);
+});

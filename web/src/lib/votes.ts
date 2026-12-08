@@ -7,7 +7,10 @@ const COOKIE = "vid";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export type Tally = {
-  /** Votes per option. Empty until `total` reaches `min`, so a small split is never shown or sent. */
+  /**
+   * Votes per option. Empty until this browser has voted (guess first), and
+   * until `total` reaches `min`, so a small split is never shown or sent.
+   */
   counts: Record<string, number>;
   total: number;
   min: number;
@@ -64,11 +67,12 @@ async function tally(questionId: string, voter: string | null): Promise<Tally> {
         .bind(questionId, voter)
         .first<{ option_id: string }>()
     : null;
+  const mine = mineRow?.option_id ?? null;
   return {
-    counts: total >= min ? Object.fromEntries(results.map((r) => [r.option_id, r.n])) : {},
+    counts: mine && total >= min ? Object.fromEntries(results.map((r) => [r.option_id, r.n])) : {},
     total,
     min,
-    mine: mineRow?.option_id ?? null,
+    mine,
   };
 }
 

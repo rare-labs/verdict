@@ -36,7 +36,9 @@
           "migrations_dir": "migrations"
         }
       ],
-      "ratelimits": [{ "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }],
+      "ratelimits": [
+        { "name": "VOTE_LIMITER", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
+      ],
       // Show the split from 3 votes so testers see results on previews.
       "vars": { "VOTE_MIN_TO_SHOW": "3" }
     }

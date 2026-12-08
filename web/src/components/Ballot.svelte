@@ -6,7 +6,6 @@ type Option = { id: string; label: string; lang: string };
 type Strings = {
   legend: string;
   hint: string;
-  skip: string;
   yourGuess: string;
   dataSays: string;
   results: string;
@@ -94,11 +93,6 @@ async function vote(option: string) {
   }
   await reveal(data, data.status === "already" ? s.already : s.thanks);
 }
-
-async function skip() {
-  const { data } = await actions.tally({ question });
-  await reveal(data ?? { counts: {}, total: 0, min: 0, mine: null }, "");
-}
 </script>
 
 <div class="ballot">
@@ -118,7 +112,6 @@ async function skip() {
           </li>
         {/each}
       </ul>
-      <button type="button" class="skip" onclick={skip}>{s.skip}</button>
     </fieldset>
   {:else if tally}
     <section class="results" aria-labelledby="res-{question}">
@@ -211,17 +204,6 @@ async function skip() {
   fieldset:disabled .opt {
     cursor: progress;
     opacity: 0.7;
-  }
-  .skip {
-    margin-top: 0.9rem;
-    background: none;
-    border: 0;
-    padding: 0.5rem 0;
-    min-height: 44px;
-    color: var(--muted);
-    font: 0.9rem var(--font-body);
-    text-decoration: underline;
-    cursor: pointer;
   }
   .results h3 {
     font-size: var(--step-1);
