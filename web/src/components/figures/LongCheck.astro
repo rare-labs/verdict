@@ -1,0 +1,57 @@
+---
+/**
+ * The full write-up of a long-form check, as it was in the prototype: its article, its own
+ * styles (scoped to .chk-<id>) and its chart script, which uses the prototype's toolkit.
+ * Both scripts are served from public/checks and load only on these pages.
+ */
+import { href, type Lang } from "../../i18n/routes";
+import { useT } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const { t } = useT(lang);
+const articles = import.meta.glob<string>("../../data/legacy/checks/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const notes = import.meta.glob<{ Content: (props: Record<string, never>) => unknown }>(
+  "../../data/legacy/checks/*.md",
+  {
+    eager: true,
+  },
+);
+const raw = articles[`../../data/legacy/checks/${id}.html`];
+const Notes = notes[`../../data/legacy/checks/${id}.md`]?.Content;
+// Prototype links point at its flat file names; send them to this site's pages instead.
+const html = raw
+  ?.replace(/href="notes\/[^"]+"/g, 'href="#method"')
+  .replace(/href="q-([a-z0-9-]+)\.html"/g, (_, x) => `href="${href(lang, "questions", x)}"`)
+  .replace(/href="story-([a-z0-9-]+)\.html"/g, (_, x) => `href="${href(lang, "stories", x)}"`)
+  .replace(/href="who-([a-z0-9-]+)\.html"/g, (_, x) => `href="${href(lang, "who", x)}"`)
+  .replace(/href="cause-([a-z0-9-]+)\.html"/g, (_, x) => `href="${href(lang, "causes", x)}"`);
+const contentLang = lang === "en" ? undefined : "en";
+---
+{
+  html && (
+    <>
+      <link rel="stylesheet" href={`/checks/chk-${id}.css`} />
+      <section class="wrap longcheck" aria-label={t("check.full")} lang={contentLang}>
+        <Fragment set:html={html} />
+        {Notes && (
+          <details id="method" class="astext">
+            <summary lang={contentLang ? lang : undefined}>{t("check.method")}</summary>
+            <div class="notes">
+              <Notes />
+            </div>
+          </details>
+        )}
+      </section>
+      <script is:inline src="/checks/doodle.js" />
+      <script is:inline src={`/checks/chk-${id}.js`} />
+    </>
+  )
+}

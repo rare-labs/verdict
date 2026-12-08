@@ -38,7 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <svg class="dd-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-      <defs set:html={defsMarkup()} />
+      <defs id="gdefs" set:html={defsMarkup()} />
     </svg>
     <a class="skip" href="#main">{t("skip")}</a>
     <SiteHeader lang={lang} alt={alt} current={section} />
