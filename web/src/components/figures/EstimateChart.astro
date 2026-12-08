@@ -5,6 +5,7 @@
  */
 import { type ChartData, drawEstimate, type Tracker } from "../../draw/estimate";
 import { renderFigure, seedOf } from "../../draw/server";
+import { localDate, localField } from "../../i18n/dates";
 import type { Lang } from "../../i18n/routes";
 import { useT } from "../../i18n/ui";
 
@@ -18,9 +19,22 @@ interface Props {
 const { lang, id, tracker, replay } = Astro.props;
 const { t } = useT(lang);
 const { call, ...rest } = tracker;
+// French pages: French dates and the French versions of the log, notes and labels.
+const loc = <T extends Record<string, unknown>>(o: T, key: keyof T & string) => localField(o, key, lang);
+const local = {
+  ...rest,
+  ticks: rest.ticks.map((tk) => ({ ...tk, l: localDate(loc(tk, "l"), lang) })),
+  events: rest.events.map((e) => ({ ...e, when: localDate(e.when, lang), why: loc(e, "why") })),
+  ...(rest.future
+    ? { future: rest.future.map((f) => ({ ...f, when: localDate(f.when, lang), what: loc(f, "what") })) }
+    : {}),
+  ...(rest.annotations
+    ? { annotations: rest.annotations.map((a) => ({ ...a, t: localDate(loc(a, "t"), lang) })) }
+    : {}),
+};
 const data: ChartData = {
   tracker: {
-    ...rest,
+    ...local,
     ...(call ? { call: { x: call.x, text: (lang === "fr" && call.text.fr) || call.text.en } } : {}),
   },
   replay,
@@ -31,7 +45,9 @@ const data: ChartData = {
     today: t("chart.today"),
     ourEstimate: t("chart.ourEstimate"),
     called: t("chart.calledYes"),
-    monthly: t("chart.monthly"),
+    monthly: rest.monthly
+      ? localField(rest.monthly as Record<string, unknown>, "what", lang) || t("chart.monthly")
+      : t("chart.monthly"),
   },
 };
 const seed = seedOf(id);

@@ -7,7 +7,8 @@
     "fr": "La hausse de taxes poussera-t-elle les familles vers les banlieues?"
   },
   "short": {
-    "en": "Families leave"
+    "en": "Families leave",
+    "fr": "Les familles partent"
   },
   "keywords": "families family leave flee suburbs suburb move moving exodus laval tax hike familles fuir quitter banlieue banlieues déménager exode taxes foncières",
   "status": "leaning",
@@ -27,7 +28,8 @@
     "unpaid-repairs"
   ],
   "tileWho": {
-    "en": "Mathieu Bock-Côté, Journal de Montréal"
+    "en": "Mathieu Bock-Côté, Journal de Montréal",
+    "fr": "Mathieu Bock-Côté, Journal de Montréal"
   },
   "quote": {
     "fr": "« Évidemment, les familles fuiront vers les banlieues. »",
@@ -37,37 +39,43 @@
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: why do you think families leave Montréal?"
+      "en": "Before you see what we found: why do you think families leave Montréal?",
+      "fr": "Avant de voir ce qu'on a trouvé : selon vous, pourquoi les familles quittent-elles Montréal?"
     },
     "options": [
       {
         "id": "taxes",
         "label": {
-          "en": "Taxes"
+          "en": "Taxes",
+          "fr": "Les taxes"
         }
       },
       {
         "id": "housing",
         "label": {
-          "en": "Housing prices"
+          "en": "Housing prices",
+          "fr": "Le prix des maisons"
         }
       },
       {
         "id": "space",
         "label": {
-          "en": "Family-size homes"
+          "en": "Family-size homes",
+          "fr": "Des maisons assez grandes pour une famille"
         }
       },
       {
         "id": "jobs",
         "label": {
-          "en": "Jobs and remote work"
+          "en": "Jobs and remote work",
+          "fr": "L'emploi et le télétravail"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -80,13 +88,16 @@
       "fr": "INCERTAINE, PENCHE VERS NON"
     },
     "verdict": {
-      "en": "Families leave mostly because homes cost less outside Montréal. They have for 25 years. After past big hikes, fewer people left, not more. We can't rule out a small extra push. We just can't see one yet."
+      "en": "Families leave mostly because homes cost less outside Montréal. They have for 25 years. After past big hikes, fewer people left, not more. We can't rule out a small extra push. We just can't see one yet.",
+      "fr": "Les familles partent surtout parce que les maisons coûtent moins cher hors de Montréal. C'est le cas depuis 25 ans. Après les grosses hausses passées, moins de gens sont partis, pas plus. On ne peut pas exclure une petite poussée de plus. On n'en voit simplement pas encore."
     },
     "shareYes": {
-      "en": "You were with the {pct}% who said ${p===50?\"housing prices\":\"bigger homes\"}. The data agrees."
+      "en": "You were with the {pct}% who said {label}. The data agrees.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. Les données vont dans ce sens."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. The data so far points to housing prices."
+      "en": "You were with the {pct}% who said {label}. The data so far points to housing prices.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. Pour l'instant, les données pointent vers le prix des maisons."
     }
   },
   "tracker": {
@@ -106,7 +117,8 @@
         "bracket": [
           0.15,
           0.41
-        ]
+        ],
+        "lFr": "Dec 6: notre première recherche"
       },
       {
         "x": 0.4768360864040661,
@@ -129,7 +141,8 @@
         "band": 32,
         "crowd": 71,
         "why": "The question opens. A columnist writes that families will obviously leave. We start at 50: we don't know yet.",
-        "src": "jdm"
+        "src": "jdm",
+        "whyFr": "La question s'ouvre. Un chroniqueur écrit que les familles vont évidemment partir. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.1,
@@ -138,7 +151,8 @@
         "band": 30,
         "crowd": 69,
         "why": "The hike is cut from 9.8% to 6.5%. That is about $341 a year for the average home, or $28 a month. A smaller push.",
-        "src": "rc4"
+        "src": "rc4",
+        "whyFr": "La hausse passe de 9,8 % à 6,5 %. C'est environ 341 $ par année pour la maison moyenne, ou 28 $ par mois. Une poussée plus petite."
       },
       {
         "x": 0.16,
@@ -147,7 +161,8 @@
         "band": 27,
         "crowd": 67,
         "why": "Families were already leaving. Montréal loses about 24,000 people a year to other regions. It has for 25 years, long before this hike.",
-        "src": "isq"
+        "src": "isq",
+        "whyFr": "Les familles partaient déjà. Montréal perd environ 24 000 personnes par année au profit d'autres régions. C'est le cas depuis 25 ans, bien avant cette hausse."
       },
       {
         "x": 0.21,
@@ -156,7 +171,8 @@
         "band": 24,
         "crowd": 64,
         "why": "A typical house on the island costs $811,000. In Laval, $630,000. That is $181,000 less. The $341 is 0.2% of that gap.",
-        "src": "qpareb"
+        "src": "qpareb",
+        "whyFr": "Une maison typique sur l'île coûte 811 000 $. À Laval, 630 000 $. C'est 181 000 $ de moins. Les 341 $ représentent 0,2 % de cet écart."
       },
       {
         "x": 0.26,
@@ -165,7 +181,8 @@
         "band": 22,
         "crowd": 62,
         "why": "2010 had the biggest hike in 22 years (5.3%). The next year, fewer people left: 22,207, down from 23,640.",
-        "src": "isq10"
+        "src": "isq10",
+        "whyFr": "2010 a connu la plus forte hausse en 22 ans (5,3 %). L'année suivante, moins de gens sont partis : 22 207, contre 23 640."
       },
       {
         "x": 0.31,
@@ -174,7 +191,8 @@
         "band": 20,
         "crowd": 60,
         "why": "After the 2023 and 2024 hikes (4.1% and 4.9%), fewer people left each next year too.",
-        "src": "isq"
+        "src": "isq",
+        "whyFr": "Après les hausses de 2023 et 2024 (4,1 % et 4,9 %), moins de gens sont partis chaque année suivante aussi."
       },
       {
         "x": 0.36,
@@ -183,7 +201,8 @@
         "band": 20,
         "crowd": 59,
         "why": "The worst year ever (48,257 left, 2020 to 2021) came with a small 2.1% hike. That was the pandemic. Other causes can be far bigger than taxes.",
-        "src": "isq"
+        "src": "isq",
+        "whyFr": "La pire année (48 257 départs, de 2020 à 2021) est venue avec une petite hausse de 2,1 %. C'était la pandémie. D'autres causes peuvent peser bien plus que les taxes."
       },
       {
         "x": 0.41,
@@ -192,7 +211,8 @@
         "band": 20,
         "crowd": 58,
         "why": "Older Canadian studies find people lean a little toward lower-tax places. So a small push is possible. The line ticks back up.",
-        "src": "islam"
+        "src": "islam",
+        "whyFr": "D'anciennes études canadiennes trouvent que les gens penchent un peu vers les endroits moins taxés. Une petite poussée est donc possible. La ligne remonte un peu."
       }
     ],
     "future": [
@@ -201,28 +221,36 @@
         "when": "Dec 14, 2026",
         "what": "Council votes on the budget.",
         "sure": "real date",
-        "src": "ld4"
+        "src": "ld4",
+        "whatFr": "Le conseil vote le budget.",
+        "sureFr": "date réelle"
       },
       {
         "x": 0.4896315120711563,
         "when": "Jan 2027",
         "what": "Québec statistics office: moves for July 2025 to June 2026. Before the hike, so it sets the normal level.",
         "sure": "expected",
-        "src": "isq"
+        "src": "isq",
+        "whatFr": "Institut de la statistique du Québec : déménagements de juillet 2025 à juin 2026. Avant la hausse, donc ça fixe le niveau normal.",
+        "sureFr": "attendu"
       },
       {
         "x": 0.735438373570521,
         "when": "Jan 2028",
         "what": "Moves for July 2026 to June 2027. Includes the first six months of the hike.",
         "sure": "expected",
-        "src": "isq"
+        "src": "isq",
+        "whatFr": "Déménagements de juillet 2026 à juin 2027. Comprend les six premiers mois de la hausse.",
+        "sureFr": "attendu"
       },
       {
         "x": 0.9819186785260483,
         "when": "Jan 2029",
         "what": "Moves for July 2027 to June 2028. The first full year after the hike. The big test.",
         "sure": "expected",
-        "src": "isq"
+        "src": "isq",
+        "whatFr": "Déménagements de juillet 2027 à juin 2028. La première année complète après la hausse. Le grand test.",
+        "sureFr": "attendu"
       }
     ],
     "annotations": [
@@ -230,31 +258,36 @@
         "i": 0,
         "t": "Nov 25: question opens",
         "a": "start",
-        "y": 36
+        "y": 36,
+        "tFr": "25 nov. : la question s'ouvre"
       },
       {
         "i": 1,
         "t": "Dec 4: hike cut to 6.5%",
         "a": "start",
-        "y": 55
+        "y": 55,
+        "tFr": "4 déc. : hausse réduite à 6,5 %"
       },
       {
         "i": 3,
         "t": "Dec 6: house prices gap",
         "a": "end",
-        "y": 16
+        "y": 16,
+        "tFr": "6 déc. : l'écart du prix des maisons"
       },
       {
         "i": 6,
         "t": "2020: pandemic",
         "a": "end",
-        "y": 12
+        "y": 12,
+        "tFr": "2020 : la pandémie"
       },
       {
         "i": 7,
         "t": "Older studies: a small push",
         "a": "end",
-        "y": 45
+        "y": 45,
+        "tFr": "Études anciennes : une petite poussée"
       }
     ],
     "yLabel": "How sure we are the hike pushes families out",
@@ -287,11 +320,13 @@
         0.95430749682338
       ],
       "what": "Home sales and prices, every month (Québec real estate brokers)",
-      "sure": "expected monthly"
+      "sure": "expected monthly",
+      "whatFr": "Ventes et prix des maisons, chaque mois (courtiers immobiliers du Québec)"
     },
     "strip": {
       "title": "What the data looks like: people Montréal lost to other regions each year",
-      "kind": "isq"
+      "kind": "isq",
+      "titleFr": "À quoi ressemblent les données : personnes que Montréal a perdues au profit d'autres régions chaque année"
     },
     "diagram": "tax",
     "follow": {

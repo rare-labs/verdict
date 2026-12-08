@@ -7,7 +7,8 @@
     "fr": "La taxe carbone de la Colombie-Britannique a-t-elle réduit les émissions?"
   },
   "short": {
-    "en": "Carbon tax cut emissions"
+    "en": "Carbon tax cut emissions",
+    "fr": "La taxe carbone a réduit les émissions"
   },
   "keywords": "carbon tax bc british columbia emissions greenhouse ghg climate taxe carbone colombie-britannique émissions ges climat",
   "status": "open",
@@ -24,47 +25,55 @@
     "economy"
   ],
   "tileWho": {
-    "en": "Our question · BC ended the consumer tax April 1, 2025"
+    "en": "Our question · BC ended the consumer tax April 1, 2025",
+    "fr": "Notre question · La C.-B. a aboli la taxe aux consommateurs le 1er avril 2025"
   },
   "whyAsk": {
     "text": {
-      "en": "BC put a tax on carbon in fuel in 2008, one of the first in North America. On April 1, 2025 it set the consumer tax to zero. Did 17 years of it make a difference?"
+      "en": "BC put a tax on carbon in fuel in 2008, one of the first in North America. On April 1, 2025 it set the consumer tax to zero. Did 17 years of it make a difference?",
+      "fr": "La C.-B. a taxé le carbone des carburants en 2008, parmi les premières en Amérique du Nord. Le 1er avril 2025, elle a ramené la taxe aux consommateurs à zéro. Est-ce que 17 ans de taxe ont fait une différence?"
     },
     "source": "bcend"
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: what moved BC's emissions most since 2008?"
+      "en": "Before you see what we found: what moved BC's emissions most since 2008?",
+      "fr": "Avant de voir ce qu'on a trouvé : qu'est-ce qui a le plus fait bouger les émissions de la C.-B. depuis 2008?"
     },
     "options": [
       {
         "id": "tax",
         "label": {
-          "en": "The carbon tax"
+          "en": "The carbon tax",
+          "fr": "La taxe carbone"
         }
       },
       {
         "id": "economy",
         "label": {
-          "en": "The economy"
+          "en": "The economy",
+          "fr": "L'économie"
         }
       },
       {
         "id": "tech",
         "label": {
-          "en": "Cleaner technology"
+          "en": "Cleaner technology",
+          "fr": "Des technologies plus propres"
         }
       },
       {
         "id": "hydro",
         "label": {
-          "en": "Clean electricity"
+          "en": "Clean electricity",
+          "fr": "L'électricité propre"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -74,10 +83,12 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "Not called. A review of earlier studies says the tax cut emissions by about 5% to 15%. That moves our line to 60%. We have not run our own test yet, and the end of the tax in 2025 gives us a second natural test."
+      "en": "Not called. A review of earlier studies says the tax cut emissions by about 5% to 15%. That moves our line to 60%. We have not run our own test yet, and the end of the tax in 2025 gives us a second natural test.",
+      "fr": "Pas tranchée. Une revue d'études antérieures dit que la taxe a réduit les émissions d'environ 5 % à 15 %. Ça place notre ligne à 60 %. On n'a pas encore fait notre propre test, et la fin de la taxe en 2025 offre un deuxième test naturel."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. Still open."
+      "en": "You were with the {pct}% who said {label}. Still open.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. Toujours ouverte."
     }
   },
   "tracker": {
@@ -108,7 +119,8 @@
         "band": 34,
         "crowd": 58,
         "why": "The question opens. We start at 50: we don't know yet.",
-        "src": "bcend"
+        "src": "bcend",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
@@ -117,7 +129,8 @@
         "band": 28,
         "crowd": 57,
         "why": "A 2015 review of the studies found BC's emissions were about 5% to 15% lower than they would have been with no tax. Real evidence, but mostly about the first years, and one review. So the line moves up a little, not a lot.",
-        "src": "murray"
+        "src": "murray",
+        "whyFr": "Une revue des études de 2015 conclut que les émissions de la C.-B. étaient d'environ 5 % à 15 % plus basses que sans taxe. De vraies preuves, mais surtout sur les premières années, et une seule revue. La ligne monte donc un peu, pas beaucoup."
       }
     ],
     "future": [
@@ -126,7 +139,9 @@
         "when": "Spring 2027",
         "what": "National Inventory Report with 2025 numbers: the first year after BC ended the consumer tax.",
         "sure": "expected, date not announced",
-        "src": "nir"
+        "src": "nir",
+        "whatFr": "Rapport d'inventaire national avec les chiffres de 2025 : la première année après la fin de la taxe aux consommateurs en C.-B.",
+        "sureFr": "attendu, date non annoncée"
       }
     ],
     "annotations": [
@@ -134,13 +149,15 @@
         "i": 0,
         "t": "Dec 6: opens at 50",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "6 déc. : ouvre à 50"
       },
       {
         "i": 1,
         "t": "2015 review: 5% to 15% lower",
         "a": "end",
-        "y": 80
+        "y": 80,
+        "tFr": "Revue de 2015 : de 5 % à 15 % plus bas"
       }
     ],
     "yLabel": "How sure we are the tax cut BC's emissions",
@@ -185,7 +202,8 @@
           "tax starts"
         ]
       ],
-      "note": "Blue: years with the carbon tax (from July 2008). The consumer tax ended April 1, 2025, after these numbers. Source: National Inventory Report 2026."
+      "note": "Blue: years with the carbon tax (from July 2008). The consumer tax ended April 1, 2025, after these numbers. Source: National Inventory Report 2026.",
+      "titleFr": "À quoi ressemblent les données : les émissions de gaz à effet de serre de la C.-B. chaque année, en millions de tonnes"
     },
     "diagram": "bc",
     "follow": {

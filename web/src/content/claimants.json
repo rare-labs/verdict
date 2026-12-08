@@ -4,7 +4,8 @@
     "name": "Mathieu Bock-Côté",
     "kind": "commentator",
     "role": {
-      "en": "Media commentator, Journal de Montréal"
+      "en": "Media commentator, Journal de Montréal",
+      "fr": "Chroniqueur, Journal de Montréal"
     }
   },
   {
@@ -12,7 +13,8 @@
     "name": "Peter Sergakis",
     "kind": "voice",
     "role": {
-      "en": "Property owners' group (Union des payeurs de taxes foncières), as named by Noovo"
+      "en": "Property owners' group (Union des payeurs de taxes foncières), as named by Noovo",
+      "fr": "Groupe de propriétaires (Union des payeurs de taxes foncières), tel que nommé par Noovo"
     }
   },
   {
@@ -20,7 +22,8 @@
     "name": "Soraya Martinez Ferrada",
     "kind": "politician",
     "role": {
-      "en": "Mayor of Montréal"
+      "en": "Mayor of Montréal",
+      "fr": "Mairesse de Montréal"
     }
   },
   {
@@ -28,7 +31,8 @@
     "name": "Ericka Alneus",
     "kind": "politician",
     "role": {
-      "en": "Leader of Projet Montréal, as named by La Presse+"
+      "en": "Leader of Projet Montréal, as named by La Presse+",
+      "fr": "Cheffe de Projet Montréal, telle que nommée par La Presse+"
     }
   },
   {
@@ -36,7 +40,8 @@
     "name": "Chrystia Freeland",
     "kind": "politician",
     "role": {
-      "en": "Federal finance minister when Budget 2021 was tabled"
+      "en": "Federal finance minister when Budget 2021 was tabled",
+      "fr": "Ministre fédérale des Finances lors du dépôt du budget 2021"
     }
   },
   {
@@ -44,7 +49,8 @@
     "name": "Canadian Heritage",
     "kind": "politician",
     "role": {
-      "en": "Federal government department (briefing note for the minister)"
+      "en": "Federal government department (briefing note for the minister)",
+      "fr": "Ministère fédéral (note d'information pour la ministre)"
     }
   },
   {
@@ -52,7 +58,8 @@
     "name": "Emilie Darveau",
     "kind": "voice",
     "role": {
-      "en": "Bravo Musique, label of Lou-Adriane Cassidy"
+      "en": "Bravo Musique, label of Lou-Adriane Cassidy",
+      "fr": "Bravo Musique, étiquette de Lou-Adriane Cassidy"
     }
   },
   {
@@ -60,7 +67,8 @@
     "name": "CBC News",
     "kind": "commentator",
     "role": {
-      "en": "News outlet (a headline, no named author)"
+      "en": "News outlet (a headline, no named author)",
+      "fr": "Média (un titre, sans auteur nommé)"
     }
   }
 ]

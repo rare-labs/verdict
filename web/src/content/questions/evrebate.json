@@ -7,7 +7,8 @@
     "fr": "La subvention Roulez vert a-t-elle causé le boom des voitures électriques au Québec?"
   },
   "short": {
-    "en": "Rebate drove electric cars"
+    "en": "Rebate drove electric cars",
+    "fr": "La subvention a lancé l'auto électrique"
   },
   "keywords": "electric car cars ev evs vehicle vehicles rebate subsidy roulez vert izev voiture voitures électrique électriques véhicule subvention rabais",
   "status": "open",
@@ -24,47 +25,55 @@
     "fuel-prices"
   ],
   "tileWho": {
-    "en": "Our question · Roulez vert ends Dec 31, 2026"
+    "en": "Our question · Roulez vert ends Dec 31, 2026",
+    "fr": "Notre question · Roulez vert prend fin le 31 décembre 2026"
   },
   "whyAsk": {
     "text": {
-      "en": "Québec paid up to $7,000 back on a new electric car in 2024. That fell to $4,000 in 2025 and $2,000 in 2026. On January 1, 2027 it drops to $0. A natural test is coming."
+      "en": "Québec paid up to $7,000 back on a new electric car in 2024. That fell to $4,000 in 2025 and $2,000 in 2026. On January 1, 2027 it drops to $0. A natural test is coming.",
+      "fr": "Le Québec remboursait jusqu'à 7 000 $ sur une voiture électrique neuve en 2024. C'est tombé à 4 000 $ en 2025 et à 2 000 $ en 2026. Le 1er janvier 2027, ce sera 0 $. Un test naturel s'en vient."
     },
     "source": "rv"
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: what got Québec drivers into electric cars?"
+      "en": "Before you see what we found: what got Québec drivers into electric cars?",
+      "fr": "Avant de voir ce qu'on a trouvé : qu'est-ce qui a amené les conducteurs québécois à l'électrique?"
     },
     "options": [
       {
         "id": "rebate",
         "label": {
-          "en": "The rebates"
+          "en": "The rebates",
+          "fr": "Les subventions"
         }
       },
       {
         "id": "power",
         "label": {
-          "en": "Cheap clean electricity"
+          "en": "Cheap clean electricity",
+          "fr": "L'électricité propre et pas chère"
         }
       },
       {
         "id": "gas",
         "label": {
-          "en": "Gas prices"
+          "en": "Gas prices",
+          "fr": "Le prix de l'essence"
         }
       },
       {
         "id": "rules",
         "label": {
-          "en": "Rules for carmakers"
+          "en": "Rules for carmakers",
+          "fr": "Les règles pour les constructeurs"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -74,10 +83,12 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "We have not tested this one yet. What we know: when the rebates shrank in 2025, the electric share of new vehicles in Québec fell from 30.9% to 16.8%. Other things changed that year too. The cleanest test comes in 2027, with no Québec rebate at all."
+      "en": "We have not tested this one yet. What we know: when the rebates shrank in 2025, the electric share of new vehicles in Québec fell from 30.9% to 16.8%. Other things changed that year too. The cleanest test comes in 2027, with no Québec rebate at all.",
+      "fr": "On n'a pas encore testé celle-ci. Ce qu'on sait : quand les subventions ont diminué en 2025, la part des véhicules neufs électriques au Québec est passée de 30,9 % à 16,8 %. D'autres choses ont changé cette année-là aussi. Le test le plus net viendra en 2027, sans aucune subvention québécoise."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. We test it in 2027."
+      "en": "You were with the {pct}% who said {label}. We test it in 2027.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. On la teste en 2027."
     }
   },
   "tracker": {
@@ -108,7 +119,8 @@
         "band": 34,
         "crowd": 64,
         "why": "The question opens. We start at 50: we don't know yet.",
-        "src": "rv"
+        "src": "rv",
+        "whyFr": "La question s'ouvre. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.3,
@@ -117,7 +129,8 @@
         "band": 34,
         "crowd": 62,
         "why": "In 2024, 30.9% of new vehicles registered in Québec were electric or plug-in. In 2025 it was 16.8%. That year Québec cut its rebate from $7,000 to $4,000 and paused it for two months, and the federal $5,000 rebate stopped in January. Two rebates changed at once, so this alone does not say which one mattered. The line stays put until we test it.",
-        "src": "zev"
+        "src": "zev",
+        "whyFr": "En 2024, 30,9 % des véhicules neufs immatriculés au Québec étaient électriques ou hybrides rechargeables. En 2025, c'était 16,8 %. Cette année-là, le Québec a réduit sa subvention de 7 000 $ à 4 000 $ et l'a suspendue deux mois, et la subvention fédérale de 5 000 $ a cessé en janvier. Deux subventions ont changé en même temps, alors ça seul ne dit pas laquelle a compté. La ligne ne bouge pas tant qu'on ne l'a pas testé."
       }
     ],
     "future": [
@@ -126,14 +139,18 @@
         "when": "Jan 1, 2027",
         "what": "Roulez vert is over. No Québec rebate on new electric cars.",
         "sure": "real date",
-        "src": "rv"
+        "src": "rv",
+        "whatFr": "Roulez vert est terminé. Plus de subvention du Québec sur les voitures électriques neuves.",
+        "sureFr": "date réelle"
       },
       {
         "x": 0.5879542566709022,
         "when": "Mid 2027",
         "what": "Statistics Canada registrations for early 2027: the first months with no Québec rebate.",
         "sure": "expected, date not announced",
-        "src": "zev"
+        "src": "zev",
+        "whatFr": "Immatriculations de Statistique Canada pour le début de 2027 : les premiers mois sans subvention du Québec.",
+        "sureFr": "attendu, date non annoncée"
       }
     ],
     "annotations": [
@@ -141,13 +158,15 @@
         "i": 0,
         "t": "Dec 6: question opens",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "6 déc. : la question s'ouvre"
       },
       {
         "i": 1,
         "t": "Rebate cut in 2025: share fell",
         "a": "start",
-        "y": 66
+        "y": 66,
+        "tFr": "Subvention réduite en 2025 : la part a chuté"
       }
     ],
     "yLabel": "How sure we are the rebate caused most of the boom",
@@ -180,7 +199,8 @@
           "rebates cut"
         ]
       ],
-      "note": "Red: 2025, the year both rebates were cut. Dashed: 2026, January to June only. Source: Statistics Canada, table 20-10-0025-01. Electric means battery electric plus plug-in hybrid."
+      "note": "Red: 2025, the year both rebates were cut. Dashed: 2026, January to June only. Source: Statistics Canada, table 20-10-0025-01. Electric means battery electric plus plug-in hybrid.",
+      "titleFr": "À quoi ressemblent les données : part des véhicules neufs au Québec qui étaient électriques ou hybrides rechargeables, chaque année"
     },
     "diagram": "ev",
     "follow": {

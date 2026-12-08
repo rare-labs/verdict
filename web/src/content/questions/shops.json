@@ -7,7 +7,8 @@
     "fr": "La hausse forcera-t-elle des commerces à réduire leurs activités ou à fermer?"
   },
   "short": {
-    "en": "Shops close"
+    "en": "Shops close",
+    "fr": "Les commerces ferment"
   },
   "keywords": "shops shop stores store close closing business retail commercial tax commerces commerce fermer fermeture magasins boutiques taxe",
   "status": "open",
@@ -27,7 +28,8 @@
     "inflation-c"
   ],
   "tileWho": {
-    "en": "Peter Sergakis, property owners' group, Noovo"
+    "en": "Peter Sergakis, property owners' group, Noovo",
+    "fr": "Peter Sergakis, groupe de propriétaires, Noovo"
   },
   "quote": {
     "fr": "« Les commerçants déjà fragilisés pourraient être contraints de réduire leurs activités ou de fermer. »",
@@ -37,37 +39,43 @@
   },
   "ballot": {
     "ask": {
-      "en": "Before you see what we found: what closes shops on a Montréal street?"
+      "en": "Before you see what we found: what closes shops on a Montréal street?",
+      "fr": "Avant de voir ce qu'on a trouvé : qu'est-ce qui fait fermer les commerces d'une rue de Montréal?"
     },
     "options": [
       {
         "id": "tax",
         "label": {
-          "en": "The tax hike"
+          "en": "The tax hike",
+          "fr": "La hausse de taxes"
         }
       },
       {
         "id": "online",
         "label": {
-          "en": "Online shopping"
+          "en": "Online shopping",
+          "fr": "Les achats en ligne"
         }
       },
       {
         "id": "rent",
         "label": {
-          "en": "Rent"
+          "en": "Rent",
+          "fr": "Le loyer"
         }
       },
       {
         "id": "traffic",
         "label": {
-          "en": "Fewer people walking by"
+          "en": "Fewer people walking by",
+          "fr": "Moins de passants"
         }
       },
       {
         "id": "other",
         "label": {
-          "en": "Other"
+          "en": "Other",
+          "fr": "Autre"
         }
       }
     ],
@@ -77,10 +85,12 @@
       "fr": "OUVERTE"
     },
     "verdict": {
-      "en": "We have not tested this one yet. The shop tax goes up 5.4%. Whether that closes shops is still an open question. Your vote helps us pick what to test first."
+      "en": "We have not tested this one yet. The shop tax goes up 5.4%. Whether that closes shops is still an open question. Your vote helps us pick what to test first.",
+      "fr": "On n'a pas encore testé celle-ci. La taxe des commerces augmente de 5,4 %. Si elle fait fermer des commerces, ça reste une question ouverte. Votre vote nous aide à choisir quoi tester en premier."
     },
     "shareNo": {
-      "en": "You were with the {pct}% who said {label}. We test it next."
+      "en": "You were with the {pct}% who said {label}. We test it next.",
+      "fr": "Vous étiez avec les {pct} % qui ont dit {label}. On la teste ensuite."
     }
   },
   "tracker": {
@@ -115,7 +125,8 @@
         "band": 34,
         "crowd": 66,
         "why": "The question opens. Shop and office taxes would rise 6.2%. We start at 50: we don't know yet.",
-        "src": "noovo"
+        "src": "noovo",
+        "whyFr": "La question s'ouvre. Les taxes des commerces et bureaux augmenteraient de 6,2 %. On part de 50 : on ne sait pas encore."
       },
       {
         "x": 0.1,
@@ -124,7 +135,8 @@
         "band": 34,
         "crowd": 65,
         "why": "Shop and office taxes cut to +5.4%. This changes the push, not what we know about shops. The line stays put.",
-        "src": "rc4"
+        "src": "rc4",
+        "whyFr": "Taxes des commerces et bureaux réduites à +5,4 %. Ça change la poussée, pas ce qu'on sait des commerces. La ligne ne bouge pas."
       },
       {
         "x": 0.41,
@@ -133,7 +145,8 @@
         "band": 34,
         "crowd": 64,
         "why": "Not tested yet. We need counts of empty shops by street and year.",
-        "src": "vdm"
+        "src": "vdm",
+        "whyFr": "Pas encore testée. Il nous faut le nombre de commerces vides par rue et par année."
       }
     ],
     "future": [
@@ -142,14 +155,18 @@
         "when": "Dec 14, 2026",
         "what": "Council votes on the budget.",
         "sure": "real date",
-        "src": "ld4"
+        "src": "ld4",
+        "whatFr": "Le conseil vote le budget.",
+        "sureFr": "date réelle"
       },
       {
         "x": 0.6404828462515884,
         "when": "2027",
         "what": "City's shop-by-shop survey of empty spaces (yearly since 2021). Lets us compare streets before and after.",
         "sure": "expected, date not announced",
-        "src": "vdm"
+        "src": "vdm",
+        "whatFr": "Le relevé local par local des espaces vacants de la Ville (chaque année depuis 2021). Il permet de comparer les rues avant et après.",
+        "sureFr": "attendu, date non annoncée"
       }
     ],
     "annotations": [
@@ -157,19 +174,22 @@
         "i": 0,
         "t": "Nov 24: question opens",
         "a": "start",
-        "y": 34
+        "y": 34,
+        "tFr": "24 nov. : la question s'ouvre"
       },
       {
         "i": 1,
         "t": "Dec 4: shop tax cut to 5.4%",
         "a": "start",
-        "y": 64
+        "y": 64,
+        "tFr": "4 déc. : taxe des commerces réduite à 5,4 %"
       },
       {
         "i": 2,
         "t": "Dec 6: not tested yet",
         "a": "end",
-        "y": 34
+        "y": 34,
+        "tFr": "6 déc. : pas encore testée"
       }
     ],
     "yLabel": "How sure we are the hike closes shops",
