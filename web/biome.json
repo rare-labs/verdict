@@ -8,7 +8,9 @@
       "!.wrangler",
       "!worker-configuration.d.ts",
       "!src/content",
-      "!src/data"
+      "!src/data",
+      "!src/draw/legacy",
+      "!test-results"
     ]
   },
   "formatter": {

@@ -3,6 +3,7 @@ import { href, type Lang } from "../i18n/routes";
 import { pct, tx } from "../i18n/text";
 import { useT } from "../i18n/ui";
 import { estimateTone, type Graph, type Story } from "../lib/graph";
+import Drawing from "./figures/Drawing.astro";
 import T from "./T.astro";
 
 interface Props {
@@ -21,6 +22,7 @@ const { t } = useT(lang);
       const also = g.themesOfStory(s).filter((x) => x.id !== from);
       return (
         <li class="scard">
+          <Drawing name="story" seed={s.id} data={{ id: s.id }} class="sart" />
           <p class="kick">{s.data.place}</p>
           <h3><a href={href(lang, "stories", s.id)}><T t={s.data.name} lang={lang} /></a></h3>
           <T as="p" class="blurb" t={s.data.blurb} lang={lang} />

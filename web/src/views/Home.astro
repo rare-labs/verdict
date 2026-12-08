@@ -1,5 +1,6 @@
 ---
 import BallotBlock from "../components/BallotBlock.astro";
+import Drawing from "../components/figures/Drawing.astro";
 import QuestionList from "../components/QuestionList.astro";
 import T from "../components/T.astro";
 import { href, type Lang, other } from "../i18n/routes";
@@ -30,6 +31,36 @@ const featuredWho = ["bock-cote", "martinez-ferrada", "sergakis", "freeland"].ma
       <h2 id="called-h" class="kick">{t("home.called")}</h2>
       <QuestionList lang={lang} g={g} qs={called} />
     </aside>
+  </section>
+
+  <section class="wrap how" aria-labelledby="how-h">
+    <div class="sec-h"><h2 id="how-h">{t("how.title")}</h2></div>
+    <Drawing
+      name="how"
+      seed="home"
+      animate
+      data={{
+        labels: {
+          s1a: t("how.s1a"),
+          s1b: t("how.s1b"),
+          s2a: t("how.s2a"),
+          s2b: t("how.s2b"),
+          s3a: t("how.s3a"),
+          s3b: t("how.s3b"),
+          s4a: t("how.s4a"),
+          s4b: t("how.s4b"),
+          yes: t("how.yes"),
+          dontKnow: t("how.dontKnow"),
+          called: t("how.called"),
+        },
+      }}
+    />
+    <ol class="visually-hidden">
+      <li>{t("how.s1a")} {t("how.s1b")}</li>
+      <li>{t("how.s2a")} {t("how.s2b")}</li>
+      <li>{t("how.s3a")} {t("how.s3b")}</li>
+      <li>{t("how.s4a")} {t("how.s4b")}</li>
+    </ol>
   </section>
 
   <section class="wrap" aria-labelledby="themes-h">

@@ -35,7 +35,7 @@ const data: ChartData = {
   },
 };
 const seed = seedOf(id);
-const svg = renderFigure(seed, (host) => drawEstimate(host, data, false));
+const svg = await renderFigure(seed, (host) => drawEstimate(host, data, false));
 const first = tracker.events[0];
 const last = tracker.events.at(-1);
 const hasFuture = (tracker.future ?? []).some((f) => typeof f.x === "number");
