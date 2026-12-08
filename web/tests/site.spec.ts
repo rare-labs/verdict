@@ -26,6 +26,7 @@ const PAGES = [
   "/en/who-said-it/bock-cote/",
   "/fr/corrections/",
   "/fr/carte/",
+  "/en/questions/pwhl-girls/",
   "/en/search/",
 ];
 
@@ -199,4 +200,14 @@ test("the map links every theme, story and question", async ({ page }) => {
     await expect(page.locator(`.gm a.gn-${kind}`).first()).toHaveAttribute("href", /^\/en\//);
   await page.locator(".mp-tog input[data-k='cause']").uncheck();
   await expect(page.locator(".gm a.gn-cause").first()).toBeHidden();
+});
+
+test("long-form checks show the full write-up with its charts and method notes", async ({ page }) => {
+  for (const id of ["pwhl-girls", "streamact", "award-streams"]) {
+    await page.goto(`/en/questions/${id}/`);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(`.longcheck .chk-${id}`)).toBeVisible();
+    await expect(page.locator(".longcheck svg").first()).toBeAttached();
+    await expect(page.locator("#method summary")).toBeVisible();
+  }
 });

@@ -10,7 +10,8 @@
       "!src/content",
       "!src/data",
       "!src/draw/legacy",
-      "!test-results"
+      "!test-results",
+      "!public/checks"
     ]
   },
   "formatter": {

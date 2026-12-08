@@ -4,6 +4,7 @@ import EstimateMeter from "../components/EstimateMeter.astro";
 import CausalDiagram from "../components/figures/CausalDiagram.astro";
 import Drawing from "../components/figures/Drawing.astro";
 import EstimateChart from "../components/figures/EstimateChart.astro";
+import LongCheck from "../components/figures/LongCheck.astro";
 import QuestionList from "../components/QuestionList.astro";
 import T from "../components/T.astro";
 import insightsByQ from "../data/legacy/insights.json";
@@ -203,6 +204,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n === 0 ? "0" : `${n}`.replace(
     ))
   }
   {tracker?.diagram && <CausalDiagram lang={lang} id={q.id} diagram={tracker.diagram} />}
+  <LongCheck lang={lang} id={q.id} />
   </>
     )
   }

@@ -284,3 +284,12 @@ svg.dd {
 .gm.hl path[data-a]:not(.on) {
   opacity: 0.08;
 }
+
+/* Long-form checks keep their own styles (public/checks); only spacing here. */
+.longcheck {
+  margin-top: var(--section-gap);
+}
+.longcheck .notes {
+  max-width: 75ch;
+  font-size: var(--step-0);
+}
