@@ -55,6 +55,17 @@ Both Workers come from `web/wrangler.jsonc`: the top level is prod, `env.dev` is
 
 ### One-time setup
 
+Secrets and tables for both sites, in one command (sign in first with `npx wrangler login`):
+
+```sh
+cd web
+pnpm setup:cloudflare
+```
+
+It sets `VOTE_SECRET` (random) and `TURNSTILE_SECRET` (Cloudflare's test key) on both sites if they're missing, then creates the vote tables. Rerunning it is safe.
+
+The rest of this section is the manual version and the dashboard settings.
+
 ```sh
 cd web
 npx wrangler d1 create verdict          # paste the id into wrangler.jsonc (top level)
