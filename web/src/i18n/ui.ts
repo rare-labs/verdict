@@ -64,9 +64,8 @@ const en = {
   "q.chartSoon":
     "The chart of how our estimate moved is being rebuilt. The log below has every move and its reason.",
   "ballot.legend": "Guess first",
-  "ballot.hint": "Make up your mind before you see what we found.",
+  "ballot.hint": "Vote to see how other readers guessed.",
   "ballot.vote": "Vote",
-  "ballot.skip": "Skip, just show me",
   "ballot.yourGuess": "your guess",
   "ballot.dataSays": "the data points here",
   "ballot.results": "Readers' guesses",
@@ -186,9 +185,8 @@ const fr: Dict = {
   "q.chartSoon":
     "Le graphique de l'évolution de notre estimation est en reconstruction. Le journal ci-dessous donne chaque changement et sa raison.",
   "ballot.legend": "Devinez d'abord",
-  "ballot.hint": "Faites-vous une idée avant de voir ce qu'on a trouvé.",
+  "ballot.hint": "Votez pour voir ce que les autres lecteurs ont choisi.",
   "ballot.vote": "Voter",
-  "ballot.skip": "Passer, montrez-moi",
   "ballot.yourGuess": "votre choix",
   "ballot.dataSays": "les données pointent ici",
   "ballot.results": "Les choix des lecteurs",
