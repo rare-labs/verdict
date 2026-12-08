@@ -9,7 +9,9 @@ Bilingual (French and English), works on phones and desktops, readers can vote b
 | Folder | What it is |
 | --- | --- |
 | `web/` | The site: Astro 7, Svelte 5 islands, TypeScript, deployed to Cloudflare Workers |
-| `prototype/` | The Dec 6, 2026 prototype, reassembled from the Claude Project. The visual reference while porting. |
+| `renovate.json` | Dependency updates (see below) |
+
+The Dec 6, 2026 prototype this site was ported from lives on the branch `archive/prototype-2026-12-06`.
 
 ## Run it
 
@@ -89,17 +91,25 @@ Next:
 4. French translations of content. Short labels are done; blurbs, questions' text and verdicts are English for now.
 5. Move the analysis code for each check into `research/` once found.
 
-## Prototype gaps
+## Dependency updates
 
-The project held built output, not the full source tree. Missing sources and where their code lives now:
+Renovate opens update PRs on Monday mornings (Montréal time), at least 3 days after a release:
+- Astro, Cloudflare, Svelte, testing and font packages each come as one grouped PR.
+- Dev tooling, GitHub Actions and the monthly lockfile refresh merge themselves once CI passes. Anything that ships to readers waits for a review.
+- Open questions and pending updates are listed in the "Dependency Dashboard" issue.
 
-| Missing source | Where its code lives now |
+It needs the Renovate GitHub app installed on `rare-labs` with access to this repo.
+
+## Porting from the prototype
+
+The prototype's code lives on `archive/prototype-2026-12-06`, under `prototype/`. Its data is already in `web/src/content/` (typed content) and `web/src/data/legacy/` (chart datasets). Still to port from its built files:
+
+| What | Where on the archive branch |
 | --- | --- |
-| `tracker/src/app.js`, `ins.js` (question pages, chart, diagram) | `prototype/assets/tracker.js` |
-| `tracker/src/data.js`, `data2.js`, `src/env.js` (question data) | `prototype/assets/data.js`, now imported into `web/src/content/` |
-| `tracker/src/doodle.js` (hand-drawn SVG renderer) | `prototype/assets/doodle.js` |
-| `tracker/src/style.css` | top half of `prototype/assets/site.css` |
-| `src/site-charts.js` | middle of `prototype/assets/site.js` |
-| `checks/*/` (standalone checks, analysis code, data) | `prototype/assets/chk-*`, `prototype/notes/*.md` |
+| Question pages: tracker chart, causal diagram, insights | `prototype/assets/tracker.js` |
+| Hand-drawn SVG renderer | `prototype/assets/doodle.js` |
+| Story art, theme charts, the map, search | `prototype/assets/site.js` |
+| Prototype styles | `prototype/assets/site.css` |
+| The three long-form checks | `prototype/assets/chk-*`, `prototype/notes/*.md` |
 
-`web/scripts/import-prototype.mjs` converted the prototype data into `web/src/content/` and `web/src/data/legacy/` (chart datasets for the port). Rerunning it overwrites those files.
+The original sources behind those files (`tracker/src/`, `checks/*/` with their analysis code) were never in the Claude Project.

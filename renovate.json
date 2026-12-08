@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "America/Toronto",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "postUpdateOptions": ["pnpmDedupe"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "Astro and its integrations move together",
+      "groupName": "Astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "description": "Wrangler ships often; one PR a week for Cloudflare tooling",
+      "groupName": "Cloudflare",
+      "matchPackageNames": ["wrangler", "@cloudflare/**"]
+    },
+    {
+      "groupName": "Svelte",
+      "matchPackageNames": ["svelte", "@sveltejs/**"]
+    },
+    {
+      "groupName": "Testing",
+      "matchPackageNames": ["@playwright/test", "playwright", "@axe-core/**"]
+    },
+    {
+      "groupName": "Fonts",
+      "matchPackageNames": ["@fontsource-variable/**", "@fontsource/**"]
+    },
+    {
+      "description": "Dev tooling, GitHub Actions and lockfile refreshes merge themselves once CI passes. Anything that ships to readers waits for review.",
+      "matchDepTypes": ["devDependencies", "action"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "lockFileMaintenance"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": true
+    }
+  ]
+}

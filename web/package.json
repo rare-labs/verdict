@@ -15,7 +15,6 @@
     "db:migrate:local": "wrangler d1 migrations apply verdict --local --config wrangler.jsonc",
     "db:migrate:dev": "wrangler d1 migrations apply verdict-dev --remote --env dev --config wrangler.jsonc",
     "db:migrate:prod": "wrangler d1 migrations apply verdict --remote --config wrangler.jsonc",
-    "import:prototype": "node scripts/import-prototype.mjs",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
