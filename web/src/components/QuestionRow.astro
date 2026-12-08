@@ -1,9 +1,11 @@
 ---
+import { legacyQ } from "../draw/adapt";
 import type { Lang } from "../i18n/routes";
 import { href } from "../i18n/routes";
 import { pct } from "../i18n/text";
 import { useT } from "../i18n/ui";
 import { estimateTone, type Graph, type Question } from "../lib/graph";
+import Drawing from "./figures/Drawing.astro";
 import T from "./T.astro";
 
 interface Props {
@@ -29,15 +31,27 @@ const story = g.storyOf(q);
       {q.data.estimate !== undefined && <span class="visually-hidden"> · {t("estimate.ours")} {pct(q.data.estimate, lang)}</span>}
     </span>
   </span>
+  <Drawing name="spark" seed={q.id} data={{ q: legacyQ(q), w: 132, h: 40 }} class="spark" />
 </li>
 <style>
   .qrow {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 4.5rem 1fr 132px;
     gap: 1rem;
     align-items: center;
     padding: 0.8rem 0;
     border-bottom: 1px solid var(--line);
+  }
+  .qrow :global(.spark) {
+    width: 132px;
+  }
+  @media (max-width: 560px) {
+    .qrow {
+      grid-template-columns: 4.5rem 1fr;
+    }
+    .qrow :global(.spark) {
+      display: none;
+    }
   }
   .est {
     font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);

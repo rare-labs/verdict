@@ -1,0 +1,43 @@
+---
+/**
+ * A hand-drawn figure from the prototype (src/draw/registry.ts), drawn finished at build time.
+ * With `animate`, the browser replays it when it scrolls into view.
+ */
+import { DRAWINGS, type DrawingData } from "../../draw/registry";
+import { renderFigure, seedOf } from "../../draw/server";
+
+interface Props {
+  name: string;
+  seed: string;
+  data?: DrawingData;
+  animate?: boolean;
+  class?: string;
+  /** Data charts: names the chart and lets it scroll sideways (and by keyboard) on phones. */
+  label?: string | undefined;
+  labelLang?: string | undefined;
+}
+const { name, seed: key, data = {}, animate = false, class: cls, label, labelLang } = Astro.props;
+const draw = DRAWINGS[name];
+if (!draw) throw new Error(`No drawing named "${name}"`);
+const seed = seedOf(`${name}:${key}`);
+const svg = await renderFigure(seed, (host) => draw(host, data));
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+<div class:list={["drawing", cls, label && "scroll"]} data-draw={name} data-seed={seed} data-animate={animate ? "" : undefined}>
+  {
+    label ? (
+      <div class="canvas" role="region" tabindex="0" aria-label={label} lang={labelLang} set:html={svg} />
+    ) : (
+      <div class="canvas" set:html={svg} />
+    )
+  }
+  {animate && <script type="application/json" class="fig-data" set:html={json} />}
+</div>
+{
+  animate && (
+    <script>
+      import { mountDrawings } from "../../draw/mount";
+      mountDrawings();
+    </script>
+  )
+}

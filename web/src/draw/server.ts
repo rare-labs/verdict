@@ -1,15 +1,29 @@
 import { parseHTML } from "linkedom";
 import { beginFigure, useDocument } from "./core";
 
-/** Draws a figure at build time and returns its SVG markup, so pages ship a finished drawing. */
-export function renderFigure(seed: number, draw: (host: Element) => void): string {
-  const { document } = parseHTML('<!doctype html><html><body><div id="host"></div></body></html>');
-  useDocument(document as unknown as Document);
-  beginFigure(seed);
-  const host = document.getElementById("host");
-  if (!host) throw new Error("renderFigure: no host");
-  draw(host as unknown as Element);
-  return host.innerHTML;
+type Draw = (host: Element) => unknown;
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Draws a figure at build time and returns its SVG markup, so pages ship a finished drawing.
+ * If `draw` returns its animation (a function), that runs too: at build time motion jumps to
+ * its last frame. Figures are drawn one at a time because the toolkit keeps shared state.
+ */
+export function renderFigure(seed: number, draw: Draw): Promise<string> {
+  const job = queue.then(async () => {
+    const { document } = parseHTML('<!doctype html><html><body><div id="host"></div></body></html>');
+    useDocument(document as unknown as Document);
+    beginFigure(seed);
+    const host = document.getElementById("host");
+    if (!host) throw new Error("renderFigure: no host");
+    const out = draw(host as unknown as Element);
+    await (typeof out === "function" ? out() : out);
+    // Let any reveal still queued as a promise settle.
+    await new Promise((r) => setTimeout(r, 0));
+    return host.innerHTML;
+  });
+  queue = job.catch(() => undefined);
+  return job;
 }
 
 /** Same seed on the server and in the browser gives the same wobble. */

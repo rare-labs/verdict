@@ -51,7 +51,7 @@ export const FN = "'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-se
 export const FB = FN;
 
 /* ---------- seeded randomness ---------- */
-function rng(seed: number): () => number {
+export function rng(seed: number): () => number {
   let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;
   return () => {
     s = (s * 16807) % 2147483647;
@@ -314,11 +314,22 @@ export function defsMarkup(): string {
   ].join("");
 }
 
-/* ---------- motion (browser only) ---------- */
-export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/* ---------- motion ---------- */
+/** While the page is built, motion jumps to its last frame, so the drawing ships finished. */
+let instantMode = !isBrowser;
+export const instant = () => instantMode;
+export function setInstant(v: boolean): void {
+  instantMode = v;
+}
+export const sleep = (ms: number) =>
+  instantMode ? Promise.resolve() : new Promise<void>((r) => setTimeout(r, ms));
 export const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 export const easeOut = (t: number) => 1 - (1 - t) ** 3;
 export function tween(ms: number, fn: (t: number) => void, e: (t: number) => number = ease): Promise<void> {
+  if (instantMode) {
+    fn(e(1));
+    return Promise.resolve();
+  }
   return new Promise((res) => {
     const t0 = performance.now();
     const f = (now: number) => {
@@ -335,6 +346,7 @@ type Animatable = Element & { style: CSSStyleDeclaration };
 const css = (e: Element) => e as Animatable;
 
 export function drawOn(p: Element, dur = 900, delay = 0): Promise<void> {
+  if (instantMode) return Promise.resolve();
   p.setAttribute("pathLength", "1");
   const s = css(p).style;
   s.strokeDasharray = "1 1";
@@ -355,6 +367,7 @@ export function drawAll(g: Element, dur = 900, delay = 0, stag = 0): Promise<unk
   return Promise.all([...g.querySelectorAll(".ol, .dr")].map((p, i) => drawOn(p, dur, delay + i * stag)));
 }
 export function pop(e: Element, delay = 0, dur = 460): Promise<unknown> {
+  if (instantMode) return Promise.resolve(e.setAttribute("opacity", "1"));
   const s = css(e).style;
   s.transformBox = "fill-box";
   s.transformOrigin = "center";
@@ -370,6 +383,7 @@ export function pop(e: Element, delay = 0, dur = 460): Promise<unknown> {
 }
 export function fadeIn(e: Element, delay = 0, dur = 500): Promise<unknown> {
   e.setAttribute("opacity", "1");
+  if (instantMode) return Promise.resolve();
   return e.animate([{ opacity: 0 }, { opacity: 1 }], {
     duration: dur,
     delay,
@@ -378,6 +392,11 @@ export function fadeIn(e: Element, delay = 0, dur = 500): Promise<unknown> {
   }).finished;
 }
 export function stampIn(e: Element, delay = 0): Promise<unknown> {
+  if (instantMode) {
+    e.setAttribute("opacity", "1");
+    e.setAttribute("style", "transform-box:fill-box;transform-origin:center;transform:rotate(-4deg)");
+    return Promise.resolve();
+  }
   const s = css(e).style;
   s.transformBox = "fill-box";
   s.transformOrigin = "center";
@@ -428,6 +447,10 @@ export function countUp(t: Element, to: number, dur = 900, fmt = (v: number) => 
 
 /** Runs fn once when the node is at least `th` visible. */
 export function onSeen(node: Element, fn: () => void, th = 0.35): void {
+  if (instantMode) {
+    fn();
+    return;
+  }
   const io = new IntersectionObserver(
     (es) => {
       for (const e of es)

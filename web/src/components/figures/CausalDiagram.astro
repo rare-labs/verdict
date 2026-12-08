@@ -20,7 +20,7 @@ const D = (diagrams as unknown as Record<string, Diagram>)[diagram];
 if (!D) throw new Error(`No diagram "${diagram}" for question ${id}`);
 const seed = seedOf(`${id}:diagram`);
 const tested = t("dg.tested");
-const svg = renderFigure(seed, (host) => drawDiagram(host, D, tested));
+const svg = await renderFigure(seed, (host) => drawDiagram(host, D, tested));
 const name = new Map(D.nodes.map((n) => [n.id, n.l.join(" ")]));
 // Diagram labels are English until the content is translated.
 const contentLang = lang === "en" ? undefined : "en";
